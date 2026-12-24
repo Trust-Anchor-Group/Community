@@ -51,7 +51,9 @@ while !empty(ParentId) do
 		ParentId:=null;
 );
 
-Html:=MarkdownToHtml(PText);
+Html:=MarkdownToHtml("{{Variables[' MarkdownSettings '].AllowInlineScript:=false;PText}}");
+Variables[" MarkdownSettings "].AllowInlineScript:=true;
+
 Event:=
 {
 	ObjectId:Reply.ObjectId,

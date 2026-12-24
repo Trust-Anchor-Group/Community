@@ -34,5 +34,6 @@ Settings.AllowHtml:=false;
 Settings.AllowInlineScript:=false;
 Doc:=Waher.Content.Markdown.MarkdownDocument.CreateAsync(Markdown,Settings,[]);
 PMessage:=Doc.GenerateMarkdown(true);
+PMessage:=Replace(PMessage,"(?![` \\t])(?<=```[` \\t]*)[^\\r\\n:]{0,12}?(async|layout|[^\\t -~\\r\\n])[^\\r\\n:]*","text","i");
 
 SendFormattedMessage(Recipient,PMessage);

@@ -50,7 +50,7 @@ if GW.HttpServer.TryGetFileName("/Community/ReplyInline.md",ReplyFileName) then
 		"ObjectId":Reply.ObjectId,
 		"PostId":Post.ObjectId,
 		"ParentChain":[],
-		"Html":MarkdownToHtml(LoadMarkdown(ReplyFileName))
+		"Html":MarkdownToHtml("{{Variables[' MarkdownSettings '].AllowInlineScript:=false;LoadMarkdown(ReplyFileName)}}")
 	};
 
 	PushEvent("/Community/Index.md","ReplyCreated",Event);

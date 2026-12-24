@@ -7,6 +7,7 @@ Parameter: Author
 
 {{
 if empty(Author) then BadRequest("Author not specified.");
+if !(Request.Header.Resource like "(?i)/Community/Author/.*") then TemporaryRedirect("/Community/Author/"+UrlEncode(Str(Author)));
 
 PostFileName:=null;
 GW:=Waher.IoTGateway.Gateway;

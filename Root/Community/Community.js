@@ -1386,3 +1386,24 @@ async function UpdateReferenceLink()
 
 	document.getElementById("ReferenceLink").value = Response.link;
 }
+
+window.addEventListener("load", function ()
+{
+	// Posts on the front page and the message page are documents of their own. Code in them is colored here.
+
+	if (window.hljs || !document.querySelector("pre > code[class]:not(.nohighlight)"))
+		return;
+
+	var Style = document.createElement("LINK");
+	Style.setAttribute("rel", "stylesheet");
+	Style.setAttribute("href", "/highlight/styles/default.css");
+	document.head.appendChild(Style);
+
+	var Script = document.createElement("SCRIPT");
+	Script.setAttribute("src", "/highlight/highlight.pack.js");
+	Script.onload = function ()
+	{
+		hljs.initHighlighting();
+	};
+	document.head.appendChild(Script);
+});

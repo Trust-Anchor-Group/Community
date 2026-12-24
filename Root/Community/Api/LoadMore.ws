@@ -64,7 +64,7 @@ LoadMore:=count(Posts)=PMaxCount;
 	"posts":[foreach Post in Posts do
 		(
 			{
-				"html":MarkdownToHtml(LoadMarkdown(PostFileName)),
+				"html":MarkdownToHtml("{{Variables[' MarkdownSettings '].AllowInlineScript:=false;LoadMarkdown(PostFileName)}}"),
 				"userName":Post.UserName,
 				"created":Str(Post.Created),
 				"updated":Str(Post.Updated),

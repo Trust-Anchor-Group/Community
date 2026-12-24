@@ -1,4 +1,4 @@
-Title: {{Tag2:=exists(Tag) ? Tag : "Tag"}}
+Title: {{Tag2:=exists(Tag) ? Str(Tag).Replace("\r"," ").Replace("\n"," ") : "Tag"}}
 Description: Page dedicated to posts tagged with #{{Tag2}}.
 Date: 2022-12-22
 Author: Peter Waher
@@ -7,6 +7,7 @@ Parameter: Tag
 
 {{
 if empty(Tag) then BadRequest("Tag not specified.");
+if !(Request.Header.Resource like "(?i)/Community/Tag/.*") then TemporaryRedirect("/Community/Tag/"+UrlEncode(Tag2));
 
 PostFileName:=null;
 GW:=Waher.IoTGateway.Gateway;
@@ -45,12 +46,12 @@ foreach Post in Posts do
 
 ==================
 
-Posts tagged \#{{Tag}}
+Posts tagged \#{{MarkdownEncode(Tag2)}}
 =======================
 
 No more posts with the given tag could be found. You can go back to the main view by selecting *Home* in the menu above.
 
 {{if LoadMore then ]]
-<button id="LoadMoreButton" class='posButton' type="button" onclick='LoadMore(this,((N)),((N)),"","((Tag))")'>Load More</button>
+<button id="LoadMoreButton" class='posButton' type="button" onclick="LoadMore(this,((N)),((N)),'',((HtmlAttributeEncode(JsonEncode(Tag2) ) )))">Load More</button>
 [[}}
 

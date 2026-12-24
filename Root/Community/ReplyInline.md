@@ -1,4 +1,4 @@
-﻿<div id="{{ReplyId:=Reply.ObjectId}}">
+﻿<div id="{{if exists(Request) and UrlDecode(Request.Header.Resource) like "(?i).*(Post|Reply)[^/]*e\\.md.*" then NotFound("Page not found.");ReplyId:=Reply.ObjectId}}">
 <div id="Content{{ReplyId}}">
 
 {{Reply.Markdown}}
@@ -7,9 +7,9 @@
 <hr/>
 <div class='footer'>
 <a href="/Community/Author/{{Reply.UserId}}">
-<img alt='{{Reply.UserName}}' with='64' height='64' src='{{Reply.AvatarUrl}}?Width=64&Height=64'/>
+<img alt="{{HtmlAttributeEncode(Reply.UserName)}}" with='64' height='64' src='{{Reply.AvatarUrl}}?Width=64&Height=64'/>
 <div class='authorInfo'>
-<span class='author'>{{Reply.UserName}}</span>
+<span class='author'>{{MarkdownEncode(Reply.UserName)}}</span>
 <br/>
 <span class='created'>{{Reply.Created.ToLocalTime().ToString()}}</span>
 <span class='updated' id='updated{{ReplyId}}' {{if Reply.Updated=Reply.Created then ]] style="display:none"[[}}>{{Reply.Updated.ToLocalTime().ToString()}}</span>

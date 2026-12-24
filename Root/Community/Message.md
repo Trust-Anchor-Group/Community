@@ -17,10 +17,10 @@ To send a private message to **{{
 if !empty(PLink) then
 (
 	Post:=select top 1 * from Community_Posts where Link=PLink;
-	if !exists(Post) then NotFound("Post not found.");
+	if !exists(Post) or Contains(Post.Link,"{") then NotFound("Post not found.");
 
 	ReplyId:="";
-	Author:=Post.UserName
+	MarkdownEncode(Post.UserName)
 )
 else if !empty(Reply) then
 (
@@ -29,7 +29,7 @@ else if !empty(Reply) then
 	if !exists(Reply) then NotFound("Reply not found.");
 
 	ReplyId:=Reply.ObjectId;
-	Author:=Reply.UserName
+	MarkdownEncode(Reply.UserName)
 )
 else
 	BadRequest("Post Link or Reply not specified.")
@@ -74,7 +74,15 @@ messaging cannot be performed using this service.
 InlineFileName:=null;
 GW:=Waher.IoTGateway.Gateway;
 if !GW.HttpServer.TryGetFileName(empty(PLink) ? "/Community/ReplyInline.md" : "/Community/PostInline.md",InlineFileName) then ServiceUnavailable("Community Service not available.");
-LoadMarkdown(InlineFileName)
+
+PageSettings:=Variables[" MarkdownSettings "];
+InlineSettings:=Create(Waher.Content.Markdown.MarkdownSettings,PageSettings.EmojiSource,false,Variables);
+InlineSettings.AllowInlineScript:=false;
+InlineSettings.HttpxProxy:=PageSettings.HttpxProxy;
+InlineSettings.LocalHttpxResourcePath:=PageSettings.LocalHttpxResourcePath;
+InlineDoc:=Waher.Content.Markdown.MarkdownDocument.CreateAsync(System.IO.File.ReadAllText(InlineFileName),InlineSettings,[]);
+Variables[" MarkdownSettings "]:=PageSettings;
+]]{InlineDoc}[[
 }}
 
 </fieldset>

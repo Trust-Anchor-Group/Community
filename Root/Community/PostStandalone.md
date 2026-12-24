@@ -1,12 +1,12 @@
-﻿Title: {{Post.Title}}
+﻿Title: {{Post.Title.Replace("\r"," ").Replace("\n"," ")}}
 Description: Contains contents of a community post.
 Date: {{Post.Updated}}
-Author: {{Post.UserName}}
+Author: {{Post.UserName.Replace("\r"," ").Replace("\n"," ")}}
 Master: /Community/Master.md
 
 ===========
 
-<div id="{{PostId:=Str(Post.ObjectId);PostId:=Contains(PostId,":") ? Before(PostId,":") : PostId}}">
+<div id="{{if exists(Request) and UrlDecode(Request.Header.Resource) like "(?i).*(Post|Reply)[^/]*e\\.md.*" then NotFound("Page not found.");PostId:=Str(Post.ObjectId);PostId:=Contains(PostId,":") ? Before(PostId,":") : PostId}}">
 <div id="Content{{PostId}}">
 
 {{Post.Markdown}}
@@ -15,9 +15,9 @@ Master: /Community/Master.md
 <hr/>
 <div class='footer'>
 <a href="/Community/Author/{{Post.UserId}}">
-<img alt='{{Post.UserName}}' with='64' height='64' src='{{Post.AvatarUrl}}?Width=64&Height=64'/>
+<img alt="{{HtmlAttributeEncode(Post.UserName)}}" with='64' height='64' src='{{Post.AvatarUrl}}?Width=64&Height=64'/>
 <div class='authorInfo'>
-<span class='author'>{{Post.UserName}}</span>
+<span class='author'>{{MarkdownEncode(Post.UserName)}}</span>
 <br/>
 <span class='created'>{{Post.Created.ToLocalTime().ToString()}}</span>
 <span class='updated' id='updated{{PostId}}' {{if Post.Updated=Post.Created then ]] style="display:none"[[}}>{{Post.Updated.ToLocalTime().ToString()}}</span>

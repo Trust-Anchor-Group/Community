@@ -7,8 +7,10 @@ AuthenticateSession(Request,"QuickLoginUser");
 	"tags":Required(Str(PTags)[])
 }:=Posted) ??? BadRequest("Invalid request.");
 
+PTitle:=Trim(PTitle.Replace("\r"," ").Replace("\n"," "));
 if empty(PTitle) then BadRequest("Empty title not permitted.");
 if empty(PLink) then BadRequest("Empty link not permitted.");
+if !(PLink like "[\\w\\-]+") then BadRequest("Link can only contain letters, digits, hyphens and underscores.");
 if empty(PText) then BadRequest("Empty text not permitted.");
 
 BareJid:=QuickLoginUser.Properties.JID;
@@ -24,7 +26,8 @@ Settings.AllowInlineScript:=false;
 Doc:=Waher.Content.Markdown.MarkdownDocument.CreateAsync(Markdown,Settings,[]);
 PText:=Doc.GenerateMarkdown(true);
 
-Result:="# " + PTitle + "\r\n\r\n" + PText + "\r\n\r\n";
+Doc:=Waher.Content.Markdown.MarkdownDocument.CreateAsync("BodyOnly: 1\r\nAllowScriptTag: false\r\n\r\n# "+PTitle,Settings,[]);
+Result:=Trim(Doc.GenerateMarkdown(true)) + "\r\n\r\n" + PText + "\r\n\r\n";
 
 First:=true;
 foreach Tag in PTags do
@@ -76,7 +79,7 @@ foreach Tag in PTags do
 
 GW:=Waher.IoTGateway.Gateway;
 FullLink:=GW.GetUrl("/Community/Post/"+PLink);
-GW.SendNotification("Community post added ["+PTitle+"]("+FullLink+")");
+GW.SendNotification("Community post added ["+MarkdownEncode(PTitle)+"]("+FullLink+")");
 LogNotice("Community post added.\r\n\r\n"+Result,
 {
 	"Object":PLink,
@@ -90,7 +93,7 @@ LogNotice("Community post added.\r\n\r\n"+Result,
 PostFileName:=null;
 if GW.HttpServer.TryGetFileName("/Community/PostInline.md",PostFileName) then
 (
-	Html:=MarkdownToHtml(LoadMarkdown(PostFileName));
+	Html:=MarkdownToHtml("{{Variables[' MarkdownSettings '].AllowInlineScript:=false;LoadMarkdown(PostFileName)}}");
 
 	Event:=
 	{

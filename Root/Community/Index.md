@@ -23,13 +23,22 @@ Posts:=
 
 LoadMore:=count(Posts)=N;
 
+PageSettings:=Variables[" MarkdownSettings "];
+PostSettings:=Create(Waher.Content.Markdown.MarkdownSettings,PageSettings.EmojiSource,false,Variables);
+PostSettings.AllowInlineScript:=false;
+PostSettings.HttpxProxy:=PageSettings.HttpxProxy;
+PostSettings.LocalHttpxResourcePath:=PageSettings.LocalHttpxResourcePath;
+PostDocs:=[foreach Post in Posts do (Waher.Content.Markdown.MarkdownDocument.CreateAsync(System.IO.File.ReadAllText(PostFileName),PostSettings,[]) ??? "Unable to show this post.")];
+Variables[" MarkdownSettings "]:=PageSettings;
+
+PostNr:=0;
 foreach Post in Posts do
 (
 	]]
 
 ====================
 
-((LoadMarkdown(PostFileName) ))
+{PostDocs[PostNr++]}
 
 [[;
 );
