@@ -74,8 +74,15 @@ function ClearPost()
 	Title.value = "";
 	Title.focus();
 
-	document.getElementById("ReferenceLink").value = "";
-	document.getElementById("Text").value = "";
+	if (document.getElementById("Type").value !== "Message")	// The recipient of a private message is kept.
+		document.getElementById("ReferenceLink").value = "";
+
+	var Text = document.getElementById("Text") || document.getElementById("PostMarkdownEditorInput");
+	Text.value = "";
+
+	if (Text.getAttribute("data-preview"))
+		InitMarkdownEditorPreview(Text);
+
 	document.getElementById("Tag").value = "";
 
 	var Tags = document.getElementById("Tags");
@@ -91,6 +98,8 @@ function ClearPost()
 
 		Loop = Temp;
 	}
+
+	Tags.className = "Tags noTags";
 }
 
 function GetTags(Properties)
@@ -392,10 +401,12 @@ async function QuoteReply(ObjectId, Properties)
 async function SendMessage()
 {
 	var Link = document.getElementById("ReferenceLink").value;
+	var ReplyId = document.getElementById("ReplyId").value;
 	var Text = document.getElementById("Text").value;
 	await CallServer("/Community/Api/SendMessage.ws", 
 		{
 			"link": Link,
+			"replyId": ReplyId,
 			"message": Text
 		});
 

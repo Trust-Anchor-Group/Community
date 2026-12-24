@@ -27,8 +27,6 @@ while !empty(ParentId) do
 	Parent:=select top 1 * from Community_Replies where ObjectId=ParentId;
 	if exists(Parent) then
 	(
-		PushEvent("/Community/Reply/"+Parent.ObjectId,"ReplyDeleted",Event);
-	
 		ParentChain:=join(ParentChain,Parent.ObjectId);
 		ParentId:=Parent.Reply;
 	)
@@ -45,6 +43,9 @@ Event:=
 
 PushEvent("/Community/Index.md","ReplyDeleted",Event);
 PushEvent("/Community/Reply/"+ReplyId,"ReplyDeleted",Event);
+
+foreach ParentId in ParentChain do
+	PushEvent("/Community/Reply/"+ParentId,"ReplyDeleted",Event);
 
 if exists(Post) then
 (

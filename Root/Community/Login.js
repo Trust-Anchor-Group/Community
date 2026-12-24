@@ -107,15 +107,12 @@ function SignatureReceivedBE(Empty)
 {
     window.clearTimeout(LoginTimer);
 
-    var s = window.location.href;
-    var i = s.indexOf("from=");
-    if (i < 0)
-        window.location.href = "/Community/Index.md";
+    var From = new URLSearchParams(window.location.search).get("from");
+
+    if (From && new URL(From, window.location.href).hostname === window.location.hostname)
+        window.location.href = From;
     else
-    {
-        s = s.substring(i + 5);
-        window.location.href = decodeURIComponent(s);
-    }
+        window.location.href = "/Community/Index.md";
 }
 
 var LoginTimer = window.setTimeout(function () { DisplayQuickLogin(); }, 100);

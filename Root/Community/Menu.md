@@ -28,7 +28,7 @@ if !exists(Global.CommunityTags) or Global.CommunityTags.Timestamp.Subtract(Now)
 foreach Tag in Global.CommunityTags.Tags do ]]
 	* [((MarkdownEncode(Tag) ))](/Community/Tag/((Tag)))[[
 }}
-* <div id="large-pagpage-name"><img src="neuro.svg"><p>[%Title]</p> </div>
+* <div id="large-pagpage-name"><img src="/Community/neuro.svg"><p>[%Title]</p> </div>
 * [Actions](#)
 	* [Create New Post](/Community/CreatePost.md)
 	* [Search](/Community/Search.md)

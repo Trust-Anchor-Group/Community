@@ -11,7 +11,7 @@ Neuron: {{
 
 if exists(from) then
 (
-	if len(from)>256 || !Waher.IoTGateway.LocalContent.IsLocal(from,true) then
+	if !empty(from) and (len(from)>2048 || !(Str(from) like "https?://.+") || !Waher.IoTGateway.LocalContent.IsLocal(from,false)) then
 	(
 		Waher.Security.LoginMonitor.LoginAuditor.Fail("Invalid from parameter.","",Request.RemoteEndPoint,"HTTP");
 		BadRequest("Invalid from parameter.");

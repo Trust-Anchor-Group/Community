@@ -51,6 +51,8 @@ GW:=Waher.IoTGateway.Gateway;
 if !GW.HttpServer.TryGetFileName("/Community/ReplyInline.md",ReplyFileName) then ServiceUnavailable("Community Service not available.");
 
 N:=5;
+ParentLink:=Reply.Link;
+ParentId:=ReplyId;
 Replies:=
 	select top N 
 		* 
@@ -84,7 +86,7 @@ foreach Reply in Replies do
 );
 
 if LoadMore then ]]
-<button id="LoadMoreButton" class='posButton' type="button" onclick='LoadMoreReplies(this,((N)),((N)),"((Post.Link))",((ReplyId)))'>Load More</button>
+<button id="LoadMoreButton" class='posButton' type="button" onclick='LoadMoreReplies(this,((N)),((N)),"((ParentLink))","((ParentId))")'>Load More</button>
 [[;
 
 if !First then ]]</fieldset>[[;

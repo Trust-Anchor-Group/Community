@@ -1,11 +1,12 @@
 Title: Private Message
-Description: This page allows you to send a private message to the author of a post.
+Description: This page allows you to send a private message to the author of a post or a reply.
 Date: 2022-12-22
 Author: Peter Waher
 Master: Master.md
 UserVariable: QuickLoginUser
 Login: Login.md
 Parameter: PLink
+Parameter: Reply
 
 ================================================================
 
@@ -13,12 +14,25 @@ Send Private Message
 ======================
 
 To send a private message to **{{
-if empty(PLink) then BadRequest("Post Link not specified.");
-	
-Post:=select top 1 * from Community_Posts where Link=PLink;
-if !exists(Post) then NotFound("Post not found.");
+if !empty(PLink) then
+(
+	Post:=select top 1 * from Community_Posts where Link=PLink;
+	if !exists(Post) then NotFound("Post not found.");
 
-Author:=Post.UserName
+	ReplyId:="";
+	Author:=Post.UserName
+)
+else if !empty(Reply) then
+(
+	ReplyId:=Reply;
+	Reply:=select top 1 * from Community_Replies where ObjectId=ReplyId;
+	if !exists(Reply) then NotFound("Reply not found.");
+
+	ReplyId:=Reply.ObjectId;
+	Author:=Reply.UserName
+)
+else
+	BadRequest("Post Link or Reply not specified.")
 }}**, type the message below, and press *Send*. You can format the message using 
 [Markdown](/Markdown.md). You can see a preview of your message at the bottom of the page.
 
@@ -30,6 +44,7 @@ messaging cannot be performed using this service.
 <input type="hidden" name="Type" id="Type" value="Message"/>
 <input type="hidden" name="Title" id="Title" value=""/>
 <input type="hidden" name="ReferenceLink" id="ReferenceLink" value="{{PLink}}"/>
+<input type="hidden" name="ReplyId" id="ReplyId" value="{{ReplyId}}"/>
 <input type="hidden" name="Tag" id="Tag"/>
 
 <p>
@@ -47,17 +62,19 @@ messaging cannot be performed using this service.
 
 <button id="CreateButton" type="button" class="posButton" onclick="SendMessage()">Send</button>
 <button type="button" class="negButton" onclick="ClearPost()">Clear</button>
-<button type="button" onclick="QuotePost('{{PLink}}',DefaultProperties())">Quote Post</button>
+{{if !empty(PLink) then ]]<button type="button" onclick="QuotePost('((PLink))',DefaultProperties())">Quote Post</button>
+[[ else ]]<button type="button" onclick="QuoteReply('((ReplyId))',DefaultProperties())">Quote Reply</button>
+[[}}
 
 </form>
 <fieldset>
-<legend>Post</legend>
+<legend>{{empty(PLink) ? "Reply" : "Post"}}</legend>
 
 {{
-PostFileName:=null;
+InlineFileName:=null;
 GW:=Waher.IoTGateway.Gateway;
-if !GW.HttpServer.TryGetFileName("/Community/PostInline.md",PostFileName) then ServiceUnavailable("Community Service not available.");
-LoadMarkdown(PostFileName)
+if !GW.HttpServer.TryGetFileName(empty(PLink) ? "/Community/ReplyInline.md" : "/Community/PostInline.md",InlineFileName) then ServiceUnavailable("Community Service not available.");
+LoadMarkdown(InlineFileName)
 }}
 
 </fieldset>

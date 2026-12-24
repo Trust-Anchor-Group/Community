@@ -28,6 +28,7 @@ Reply:=insert into Community_Replies object
 {
 	Created:TP,
 	Updated:TP,
+	Host:Post.Host,
 	Link:ParentReply.Link,
 	Reply:PReplyId,
 	BareJid:BareJid,

@@ -72,6 +72,7 @@ foreach Tag in CurrentTags.Keys do
 	(
 		insert into Community_PostRef object
 		{
+			Host:Post.Host,
 			Tag:Tag,
 			Created:Post.Created,
 			Link:Post.Link

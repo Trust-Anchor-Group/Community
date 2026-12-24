@@ -34,11 +34,9 @@ else if !empty(PTag) then
 		inner join 
 			Community_PostRef 
 		on 
-			Community_PostRef.Host=Community_Posts.Host and
-			Community_PostRef.Tag=Community_Posts.Tag and
 			Community_PostRef.Link=Community_Posts.Link 
 		where
-			Community_PostRef.Host=Request.Host and
+			Host=Request.Host and
 			Community_PostRef.Tag=PTag
 		order by 
 			Created desc 
