@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Theme id="MetroLine" xmlns="http://waher.se/Schema/Theme.xsd">
+	<Presentation>
+		<Title>Metro Line</Title>
+		<Thumbnail width="480" height="270">MetroLine.png</Thumbnail>
+	</Presentation>
+	<BasicProperties>
+		<CSSX>MetroLine.cssx</CSSX>
+		<TextColor>#16191D</TextColor>
+		<BackgroundColor>#FFFFFF</BackgroundColor>
+		<HeaderColor>#16191D</HeaderColor>
+		<HeaderTextColor>#FFFFFF</HeaderTextColor>
+		<ButtonColor>#1F2328</ButtonColor>
+		<ButtonTextColor>#FFFFFF</ButtonTextColor>
+		<MenuTextColor>#FFFFFF</MenuTextColor>
+		<InsertColor>#1C9C5A40</InsertColor>
+		<DeleteColor>#D81E2C38</DeleteColor>
+		<LinkColorUnvisited>#005BA8</LinkColorUnvisited>
+		<LinkColorVisited>#6B3FA0</LinkColorVisited>
+		<LinkColorHot>#C1121F</LinkColorHot>
+		<FontFamily>"Helvetica Neue", Helvetica, "Neue Haas Grotesk Text Pro", Arial, "Liberation Sans", sans-serif</FontFamily>
+		<GraphBgColor>#FFFFFF</GraphBgColor>
+		<GraphFgColor>#16191D</GraphFgColor>
+	</BasicProperties>
+	<CustomProperties>
+		<Property name="PosColor" value="#00743A"/>
+		<Property name="PosSelectedColor" value="#00552B"/>
+		<Property name="NegColor" value="#C1121F"/>
+		<Property name="NegSelectedColor" value="#920A15"/>
+		<Property name="TagColor" value="#005BA8"/>
+		<Property name="DropDownColor" value="#1B1E22"/>
+		<Property name="DropDownTextColor" value="#FFFFFF"/>
+		<Property name="RestrictionColor" value="#B0101C"/>
+		<Property name="PublishColor" value="#00743A"/>
+		<Property name="EditorColor" value="#6B3FA0"/>
+		<Property name="PageColor" value="#EDEFF2"/>
+		<Property name="BannerColor" value="#16191D"/>
+		<Property name="AccentColor" value="#F7B500"/>
+		<Property name="LineColor" value="#858C94"/>
+		<Property name="SurfaceColor" value="#F3F5F7"/>
+		<Property name="CodeColor" value="#F3F5F7"/>
+		<Property name="LineRed" value="#D81E2C"/>
+		<Property name="LineBlue" value="#0072BC"/>
+		<Property name="LineGreen" value="#009048"/>
+		<Property name="LineYellow" value="#F7B500"/>
+		<Property name="LineViolet" value="#8A4BA8"/>
+		<Property name="HeaderFont" value='"Helvetica Neue", Helvetica, "Neue Haas Grotesk Text Pro", Arial, "Liberation Sans", sans-serif'/>
+		<Property name="CodeFont" value='"Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace'/>
+	</CustomProperties>
+	<BackgroundImages>
+	</BackgroundImages>
+	<BannerImages>
+	</BannerImages>
+</Theme>

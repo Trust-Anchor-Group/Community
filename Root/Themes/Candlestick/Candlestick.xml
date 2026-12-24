@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Theme id="Candlestick" xmlns="http://waher.se/Schema/Theme.xsd">
+	<Presentation>
+		<Title>Candlestick</Title>
+		<Thumbnail width="480" height="270">Candlestick.png</Thumbnail>
+	</Presentation>
+	<BasicProperties>
+		<CSSX>Candlestick.cssx</CSSX>
+		<TextColor>#DCE3EA</TextColor>
+		<BackgroundColor>#171C23</BackgroundColor>
+		<HeaderColor>#F1F4F7</HeaderColor>
+		<HeaderTextColor>#10141A</HeaderTextColor>
+		<ButtonColor>#B9C7D8</ButtonColor>
+		<ButtonTextColor>#10151B</ButtonTextColor>
+		<MenuTextColor>#E6ECF2</MenuTextColor>
+		<InsertColor>#2EBD8544</InsertColor>
+		<DeleteColor>#F6465D4C</DeleteColor>
+		<LinkColorUnvisited>#8DBBFF</LinkColorUnvisited>
+		<LinkColorVisited>#C6AAF6</LinkColorVisited>
+		<LinkColorHot>#FFD27A</LinkColorHot>
+		<FontFamily>Inter, "Segoe UI", "Helvetica Neue", Roboto, "Noto Sans", Arial, sans-serif</FontFamily>
+		<GraphBgColor>#10151A</GraphBgColor>
+		<GraphFgColor>#DCE3EA</GraphFgColor>
+	</BasicProperties>
+	<CustomProperties>
+		<Property name="PosColor" value="#3FD69A"/>
+		<Property name="PosSelectedColor" value="#82EABF"/>
+		<Property name="NegColor" value="#FF8290"/>
+		<Property name="NegSelectedColor" value="#FFB0B9"/>
+		<Property name="TagColor" value="#E8C46A"/>
+		<Property name="DropDownColor" value="#202731"/>
+		<Property name="DropDownTextColor" value="#E6ECF2"/>
+		<Property name="RestrictionColor" value="#A83A46"/>
+		<Property name="PublishColor" value="#1C7A56"/>
+		<Property name="EditorColor" value="#6F55B5"/>
+		<Property name="PageColor" value="#0C1014"/>
+		<Property name="BannerColor" value="#0E1217"/>
+		<Property name="AccentColor" value="#E8C46A"/>
+		<Property name="LineColor" value="#66757F"/>
+		<Property name="SurfaceColor" value="#1F2630"/>
+		<Property name="CodeColor" value="#10151A"/>
+		<Property name="UpColor" value="#2EBD85"/>
+		<Property name="DownColor" value="#F6465D"/>
+		<Property name="HeaderFont" value='Inter, "Segoe UI Semibold", "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif'/>
+		<Property name="CodeFont" value='"Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace'/>
+	</CustomProperties>
+	<BackgroundImages>
+	</BackgroundImages>
+	<BannerImages>
+	</BannerImages>
+</Theme>

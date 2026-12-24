@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Theme id="Mint" xmlns="http://waher.se/Schema/Theme.xsd">
+	<Presentation>
+		<Title>Mint</Title>
+		<Thumbnail width="480" height="270">Mint.png</Thumbnail>
+	</Presentation>
+	<BasicProperties>
+		<CSSX>Mint.cssx</CSSX>
+		<TextColor>#1B2E29</TextColor>
+		<BackgroundColor>#FFFFFF</BackgroundColor>
+		<HeaderColor>#0B4F41</HeaderColor>
+		<HeaderTextColor>#FFFFFF</HeaderTextColor>
+		<ButtonColor>#0B6452</ButtonColor>
+		<ButtonTextColor>#FFFFFF</ButtonTextColor>
+		<MenuTextColor>#0B3B31</MenuTextColor>
+		<InsertColor>#3FAE8244</InsertColor>
+		<DeleteColor>#DE5A3E3C</DeleteColor>
+		<LinkColorUnvisited>#0A6280</LinkColorUnvisited>
+		<LinkColorVisited>#7A4F86</LinkColorVisited>
+		<LinkColorHot>#A8441A</LinkColorHot>
+		<FontFamily>"Segoe UI", "Segoe UI Web Regular", "Helvetica Neue", Roboto, "Noto Sans", Arial, sans-serif</FontFamily>
+		<GraphBgColor>#FFFFFF</GraphBgColor>
+		<GraphFgColor>#1B2E29</GraphFgColor>
+	</BasicProperties>
+	<CustomProperties>
+		<Property name="PosColor" value="#0B6452"/>
+		<Property name="PosSelectedColor" value="#07473A"/>
+		<Property name="NegColor" value="#B4352A"/>
+		<Property name="NegSelectedColor" value="#8B251C"/>
+		<Property name="TagColor" value="#8F481B"/>
+		<Property name="DropDownColor" value="#FFFFFF"/>
+		<Property name="DropDownTextColor" value="#1B2E29"/>
+		<Property name="RestrictionColor" value="#A83F1E"/>
+		<Property name="PublishColor" value="#0B6452"/>
+		<Property name="EditorColor" value="#7A4F86"/>
+		<Property name="PageColor" value="#DDF2EA"/>
+		<Property name="BannerColor" value="#A9E3CF"/>
+		<Property name="AccentColor" value="#C46F34"/>
+		<Property name="LineColor" value="#6F9285"/>
+		<Property name="SurfaceColor" value="#EFFAF6"/>
+		<Property name="CodeColor" value="#EFF8F4"/>
+		<Property name="CopperLight" value="#F0B287"/>
+		<Property name="CopperDark" value="#8F481B"/>
+		<Property name="HeaderFont" value='Candara, Optima, "Avenir Next", "Segoe UI", "Noto Sans", sans-serif'/>
+		<Property name="CodeFont" value='"Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace'/>
+	</CustomProperties>
+	<BackgroundImages>
+	</BackgroundImages>
+	<BannerImages>
+	</BannerImages>
+</Theme>

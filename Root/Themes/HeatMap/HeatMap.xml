@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Theme id="HeatMap" xmlns="http://waher.se/Schema/Theme.xsd">
+	<Presentation>
+		<Title>Heat Map</Title>
+		<Thumbnail width="480" height="270">HeatMap.png</Thumbnail>
+	</Presentation>
+	<BasicProperties>
+		<CSSX>HeatMap.cssx</CSSX>
+		<TextColor>#EFE9F7</TextColor>
+		<BackgroundColor>#1E1533</BackgroundColor>
+		<HeaderColor>#FFD29A</HeaderColor>
+		<HeaderTextColor>#1B1030</HeaderTextColor>
+		<ButtonColor>#FF9F55</ButtonColor>
+		<ButtonTextColor>#231106</ButtonTextColor>
+		<MenuTextColor>#FBEFE2</MenuTextColor>
+		<InsertColor>#4FC98A48</InsertColor>
+		<DeleteColor>#F0506A50</DeleteColor>
+		<LinkColorUnvisited>#FFB874</LinkColorUnvisited>
+		<LinkColorVisited>#EE94C6</LinkColorVisited>
+		<LinkColorHot>#FFE38F</LinkColorHot>
+		<FontFamily>"Segoe UI", "Segoe UI Web Regular", "Helvetica Neue", Roboto, "Noto Sans", Arial, sans-serif</FontFamily>
+		<GraphBgColor>#160E29</GraphBgColor>
+		<GraphFgColor>#EFE9F7</GraphFgColor>
+	</BasicProperties>
+	<CustomProperties>
+		<Property name="PosColor" value="#FFA657"/>
+		<Property name="PosSelectedColor" value="#FFC892"/>
+		<Property name="NegColor" value="#FF8496"/>
+		<Property name="NegSelectedColor" value="#FFB0BB"/>
+		<Property name="TagColor" value="#F29ACB"/>
+		<Property name="DropDownColor" value="#2A1E46"/>
+		<Property name="DropDownTextColor" value="#F5EFFB"/>
+		<Property name="RestrictionColor" value="#A83A2E"/>
+		<Property name="PublishColor" value="#3F6FA0"/>
+		<Property name="EditorColor" value="#8A3F9A"/>
+		<Property name="PageColor" value="#110A20"/>
+		<Property name="BannerColor" value="#130C24"/>
+		<Property name="AccentColor" value="#F0562E"/>
+		<Property name="LineColor" value="#7D6BA3"/>
+		<Property name="SurfaceColor" value="#291D45"/>
+		<Property name="CodeColor" value="#150D26"/>
+		<Property name="Cold" value="#84C8FF"/>
+		<Property name="Heat1" value="#3B0F70"/>
+		<Property name="Heat2" value="#8C2981"/>
+		<Property name="Heat3" value="#DE4968"/>
+		<Property name="Heat4" value="#FE9F6D"/>
+		<Property name="Heat5" value="#FCFDBF"/>
+		<Property name="HeaderFont" value='"Segoe UI Variable Display", "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif'/>
+		<Property name="CodeFont" value='"Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace'/>
+	</CustomProperties>
+	<BackgroundImages>
+	</BackgroundImages>
+	<BannerImages>
+	</BannerImages>
+</Theme>

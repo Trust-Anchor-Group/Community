@@ -62,6 +62,204 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Community", "Community", "{
 		Root\Community\Tags.md = Root\Community\Tags.md
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MCP", "MCP", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Models", "Models", "{6444FE91-2CAD-47C3-95B6-0639ADFC5993}"
+	ProjectSection(SolutionItems) = preProject
+		MCP\Models\Community.mcp = MCP\Models\Community.mcp
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Themes", "Themes", "{0D5BE71E-6B69-48BA-9E7C-39C648A51B90}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "AuctionHouse", "AuctionHouse", "{F0596458-A6CB-4033-B010-F7606B1466AD}"
+	ProjectSection(SolutionItems) = preProject
+		Root\Themes\AuctionHouse\AuctionHouse.cssx = Root\Themes\AuctionHouse\AuctionHouse.cssx
+		Root\Themes\AuctionHouse\AuctionHouse.png = Root\Themes\AuctionHouse\AuctionHouse.png
+		Root\Themes\AuctionHouse\AuctionHouse.xml = Root\Themes\AuctionHouse\AuctionHouse.xml
+		Root\Themes\AuctionHouse\Emblem.svg = Root\Themes\AuctionHouse\Emblem.svg
+		Root\Themes\AuctionHouse\Flourish.svg = Root\Themes\AuctionHouse\Flourish.svg
+		Root\Themes\AuctionHouse\Fringe.svg = Root\Themes\AuctionHouse\Fringe.svg
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Beehive", "Beehive", "{1ED21BBD-1A02-40F5-A663-F511696A95D4}"
+	ProjectSection(SolutionItems) = preProject
+		Root\Themes\Beehive\Beehive.cssx = Root\Themes\Beehive\Beehive.cssx
+		Root\Themes\Beehive\Beehive.png = Root\Themes\Beehive\Beehive.png
+		Root\Themes\Beehive\Beehive.xml = Root\Themes\Beehive\Beehive.xml
+		Root\Themes\Beehive\Cells.svg = Root\Themes\Beehive\Cells.svg
+		Root\Themes\Beehive\Comb.svg = Root\Themes\Beehive\Comb.svg
+		Root\Themes\Beehive\Edge.svg = Root\Themes\Beehive\Edge.svg
+		Root\Themes\Beehive\Emblem.svg = Root\Themes\Beehive\Emblem.svg
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Breadboard", "Breadboard", "{474BA8AD-2190-4EB4-8873-06E01B838830}"
+	ProjectSection(SolutionItems) = preProject
+		Root\Themes\Breadboard\Breadboard.cssx = Root\Themes\Breadboard\Breadboard.cssx
+		Root\Themes\Breadboard\Breadboard.png = Root\Themes\Breadboard\Breadboard.png
+		Root\Themes\Breadboard\Breadboard.xml = Root\Themes\Breadboard\Breadboard.xml
+		Root\Themes\Breadboard\Emblem.svg = Root\Themes\Breadboard\Emblem.svg
+		Root\Themes\Breadboard\Holes.svg = Root\Themes\Breadboard\Holes.svg
+		Root\Themes\Breadboard\Pins.svg = Root\Themes\Breadboard\Pins.svg
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Candlestick", "Candlestick", "{9C8D66B0-314B-41BA-8E99-BDDFA3DFFC09}"
+	ProjectSection(SolutionItems) = preProject
+		Root\Themes\Candlestick\Candles.svg = Root\Themes\Candlestick\Candles.svg
+		Root\Themes\Candlestick\Candlestick.cssx = Root\Themes\Candlestick\Candlestick.cssx
+		Root\Themes\Candlestick\Candlestick.png = Root\Themes\Candlestick\Candlestick.png
+		Root\Themes\Candlestick\Candlestick.xml = Root\Themes\Candlestick\Candlestick.xml
+		Root\Themes\Candlestick\Chart.svg = Root\Themes\Candlestick\Chart.svg
+		Root\Themes\Candlestick\Emblem.svg = Root\Themes\Candlestick\Emblem.svg
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Cargo", "Cargo", "{B00C9753-558D-46CE-A4C4-50241BEE19D0}"
+	ProjectSection(SolutionItems) = preProject
+		Root\Themes\Cargo\Boxes.svg = Root\Themes\Cargo\Boxes.svg
+		Root\Themes\Cargo\Cargo.cssx = Root\Themes\Cargo\Cargo.cssx
+		Root\Themes\Cargo\Cargo.png = Root\Themes\Cargo\Cargo.png
+		Root\Themes\Cargo\Cargo.xml = Root\Themes\Cargo\Cargo.xml
+		Root\Themes\Cargo\Crane.svg = Root\Themes\Cargo\Crane.svg
+		Root\Themes\Cargo\Emblem.svg = Root\Themes\Cargo\Emblem.svg
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Clockwork", "Clockwork", "{664DDD65-DE61-47FD-9B03-8C7E5B81FC51}"
+	ProjectSection(SolutionItems) = preProject
+		Root\Themes\Clockwork\Clockwork.cssx = Root\Themes\Clockwork\Clockwork.cssx
+		Root\Themes\Clockwork\Clockwork.png = Root\Themes\Clockwork\Clockwork.png
+		Root\Themes\Clockwork\Clockwork.xml = Root\Themes\Clockwork\Clockwork.xml
+		Root\Themes\Clockwork\Emblem.svg = Root\Themes\Clockwork\Emblem.svg
+		Root\Themes\Clockwork\Gear.svg = Root\Themes\Clockwork\Gear.svg
+		Root\Themes\Clockwork\Rack.svg = Root\Themes\Clockwork\Rack.svg
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ClosingBell", "ClosingBell", "{A1903860-61E6-4A24-88B0-A2247282277F}"
+	ProjectSection(SolutionItems) = preProject
+		Root\Themes\ClosingBell\ClosingBell.cssx = Root\Themes\ClosingBell\ClosingBell.cssx
+		Root\Themes\ClosingBell\ClosingBell.png = Root\Themes\ClosingBell\ClosingBell.png
+		Root\Themes\ClosingBell\ClosingBell.xml = Root\Themes\ClosingBell\ClosingBell.xml
+		Root\Themes\ClosingBell\Emblem.svg = Root\Themes\ClosingBell\Emblem.svg
+		Root\Themes\ClosingBell\Tape.svg = Root\Themes\ClosingBell\Tape.svg
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DoubleEntry", "DoubleEntry", "{75AD81B2-6BE6-4DEE-804B-D6A2BCB95F14}"
+	ProjectSection(SolutionItems) = preProject
+		Root\Themes\DoubleEntry\DoubleEntry.cssx = Root\Themes\DoubleEntry\DoubleEntry.cssx
+		Root\Themes\DoubleEntry\DoubleEntry.png = Root\Themes\DoubleEntry\DoubleEntry.png
+		Root\Themes\DoubleEntry\DoubleEntry.xml = Root\Themes\DoubleEntry\DoubleEntry.xml
+		Root\Themes\DoubleEntry\Emblem.svg = Root\Themes\DoubleEntry\Emblem.svg
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "FlightDeck", "FlightDeck", "{0D14BBEB-BC24-4730-99D3-2F9E5867A0A2}"
+	ProjectSection(SolutionItems) = preProject
+		Root\Themes\FlightDeck\Emblem.svg = Root\Themes\FlightDeck\Emblem.svg
+		Root\Themes\FlightDeck\FlightDeck.cssx = Root\Themes\FlightDeck\FlightDeck.cssx
+		Root\Themes\FlightDeck\FlightDeck.png = Root\Themes\FlightDeck\FlightDeck.png
+		Root\Themes\FlightDeck\FlightDeck.xml = Root\Themes\FlightDeck\FlightDeck.xml
+		Root\Themes\FlightDeck\Horizon.svg = Root\Themes\FlightDeck\Horizon.svg
+		Root\Themes\FlightDeck\Tape.svg = Root\Themes\FlightDeck\Tape.svg
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "HeatMap", "HeatMap", "{D246FA57-5A19-42AC-9F68-C238DDA8BBF0}"
+	ProjectSection(SolutionItems) = preProject
+		Root\Themes\HeatMap\Emblem.svg = Root\Themes\HeatMap\Emblem.svg
+		Root\Themes\HeatMap\HeatMap.cssx = Root\Themes\HeatMap\HeatMap.cssx
+		Root\Themes\HeatMap\HeatMap.png = Root\Themes\HeatMap\HeatMap.png
+		Root\Themes\HeatMap\HeatMap.xml = Root\Themes\HeatMap\HeatMap.xml
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "LaunchPad", "LaunchPad", "{BED1AF94-347E-4545-9C98-3D404AAB58D8}"
+	ProjectSection(SolutionItems) = preProject
+		Root\Themes\LaunchPad\Dusk.svg = Root\Themes\LaunchPad\Dusk.svg
+		Root\Themes\LaunchPad\Emblem.svg = Root\Themes\LaunchPad\Emblem.svg
+		Root\Themes\LaunchPad\LaunchPad.cssx = Root\Themes\LaunchPad\LaunchPad.cssx
+		Root\Themes\LaunchPad\LaunchPad.png = Root\Themes\LaunchPad\LaunchPad.png
+		Root\Themes\LaunchPad\LaunchPad.xml = Root\Themes\LaunchPad\LaunchPad.xml
+		Root\Themes\LaunchPad\Trail.svg = Root\Themes\LaunchPad\Trail.svg
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Litmus", "Litmus", "{FB7CB234-2866-47DC-9E20-470D367F3E6D}"
+	ProjectSection(SolutionItems) = preProject
+		Root\Themes\Litmus\Drops.svg = Root\Themes\Litmus\Drops.svg
+		Root\Themes\Litmus\Emblem.svg = Root\Themes\Litmus\Emblem.svg
+		Root\Themes\Litmus\Litmus.cssx = Root\Themes\Litmus\Litmus.cssx
+		Root\Themes\Litmus\Litmus.png = Root\Themes\Litmus\Litmus.png
+		Root\Themes\Litmus\Litmus.xml = Root\Themes\Litmus\Litmus.xml
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MarbleHall", "MarbleHall", "{0C820A74-F8EF-4CE8-8522-603C1163BBA7}"
+	ProjectSection(SolutionItems) = preProject
+		Root\Themes\MarbleHall\Emblem.svg = Root\Themes\MarbleHall\Emblem.svg
+		Root\Themes\MarbleHall\Inlay.svg = Root\Themes\MarbleHall\Inlay.svg
+		Root\Themes\MarbleHall\Marble.svg = Root\Themes\MarbleHall\Marble.svg
+		Root\Themes\MarbleHall\MarbleHall.cssx = Root\Themes\MarbleHall\MarbleHall.cssx
+		Root\Themes\MarbleHall\MarbleHall.png = Root\Themes\MarbleHall\MarbleHall.png
+		Root\Themes\MarbleHall\MarbleHall.xml = Root\Themes\MarbleHall\MarbleHall.xml
+		Root\Themes\MarbleHall\Verde.svg = Root\Themes\MarbleHall\Verde.svg
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MetroLine", "MetroLine", "{D728C2D7-B1E4-43EA-9655-B654D52BB32E}"
+	ProjectSection(SolutionItems) = preProject
+		Root\Themes\MetroLine\Emblem.svg = Root\Themes\MetroLine\Emblem.svg
+		Root\Themes\MetroLine\MetroLine.cssx = Root\Themes\MetroLine\MetroLine.cssx
+		Root\Themes\MetroLine\MetroLine.png = Root\Themes\MetroLine\MetroLine.png
+		Root\Themes\MetroLine\MetroLine.xml = Root\Themes\MetroLine\MetroLine.xml
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Mint", "Mint", "{7028AAF1-0917-4418-8805-A94711970809}"
+	ProjectSection(SolutionItems) = preProject
+		Root\Themes\Mint\Coins.svg = Root\Themes\Mint\Coins.svg
+		Root\Themes\Mint\Emblem.svg = Root\Themes\Mint\Emblem.svg
+		Root\Themes\Mint\Mint.cssx = Root\Themes\Mint\Mint.cssx
+		Root\Themes\Mint\Mint.png = Root\Themes\Mint\Mint.png
+		Root\Themes\Mint\Mint.xml = Root\Themes\Mint\Mint.xml
+		Root\Themes\Mint\Row.svg = Root\Themes\Mint\Row.svg
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Phosphor", "Phosphor", "{20D0A97C-488C-4A89-90A0-77FF7B4FD36F}"
+	ProjectSection(SolutionItems) = preProject
+		Root\Themes\Phosphor\Emblem.svg = Root\Themes\Phosphor\Emblem.svg
+		Root\Themes\Phosphor\Phosphor.cssx = Root\Themes\Phosphor\Phosphor.cssx
+		Root\Themes\Phosphor\Phosphor.png = Root\Themes\Phosphor\Phosphor.png
+		Root\Themes\Phosphor\Phosphor.xml = Root\Themes\Phosphor\Phosphor.xml
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "PiggyBank", "PiggyBank", "{51F40D2E-86BE-4E14-8315-6192196DC65B}"
+	ProjectSection(SolutionItems) = preProject
+		Root\Themes\PiggyBank\Coin.svg = Root\Themes\PiggyBank\Coin.svg
+		Root\Themes\PiggyBank\Emblem.svg = Root\Themes\PiggyBank\Emblem.svg
+		Root\Themes\PiggyBank\PiggyBank.cssx = Root\Themes\PiggyBank\PiggyBank.cssx
+		Root\Themes\PiggyBank\PiggyBank.png = Root\Themes\PiggyBank\PiggyBank.png
+		Root\Themes\PiggyBank\PiggyBank.xml = Root\Themes\PiggyBank\PiggyBank.xml
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Pinstripe", "Pinstripe", "{E90A7CD1-D8E5-4986-AFE0-E00A44A382B6}"
+	ProjectSection(SolutionItems) = preProject
+		Root\Themes\Pinstripe\Emblem.svg = Root\Themes\Pinstripe\Emblem.svg
+		Root\Themes\Pinstripe\Pinstripe.cssx = Root\Themes\Pinstripe\Pinstripe.cssx
+		Root\Themes\Pinstripe\Pinstripe.png = Root\Themes\Pinstripe\Pinstripe.png
+		Root\Themes\Pinstripe\Pinstripe.xml = Root\Themes\Pinstripe\Pinstripe.xml
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Shortwave", "Shortwave", "{FA1482DD-3A18-49D4-B8A4-4E93B6DADC8B}"
+	ProjectSection(SolutionItems) = preProject
+		Root\Themes\Shortwave\Dial.svg = Root\Themes\Shortwave\Dial.svg
+		Root\Themes\Shortwave\Emblem.svg = Root\Themes\Shortwave\Emblem.svg
+		Root\Themes\Shortwave\Shortwave.cssx = Root\Themes\Shortwave\Shortwave.cssx
+		Root\Themes\Shortwave\Shortwave.png = Root\Themes\Shortwave\Shortwave.png
+		Root\Themes\Shortwave\Shortwave.xml = Root\Themes\Shortwave\Shortwave.xml
+		Root\Themes\Shortwave\Wood.svg = Root\Themes\Shortwave\Wood.svg
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SolarFarm", "SolarFarm", "{8B56CE80-02E3-49AC-8213-BE71B9F39B35}"
+	ProjectSection(SolutionItems) = preProject
+		Root\Themes\SolarFarm\Cells.svg = Root\Themes\SolarFarm\Cells.svg
+		Root\Themes\SolarFarm\Emblem.svg = Root\Themes\SolarFarm\Emblem.svg
+		Root\Themes\SolarFarm\Field.svg = Root\Themes\SolarFarm\Field.svg
+		Root\Themes\SolarFarm\SolarFarm.cssx = Root\Themes\SolarFarm\SolarFarm.cssx
+		Root\Themes\SolarFarm\SolarFarm.png = Root\Themes\SolarFarm\SolarFarm.png
+		Root\Themes\SolarFarm\SolarFarm.xml = Root\Themes\SolarFarm\SolarFarm.xml
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -69,6 +267,28 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{819314AC-0464-4D74-BB83-BFAF2AD233B5} = {7E58C4AA-9C32-4F37-8663-440244FD0590}
 		{7E58C4AA-9C32-4F37-8663-440244FD0590} = {E3438492-F679-426D-A331-974EB0EC3F78}
+		{6444FE91-2CAD-47C3-95B6-0639ADFC5993} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{0D5BE71E-6B69-48BA-9E7C-39C648A51B90} = {E3438492-F679-426D-A331-974EB0EC3F78}
+		{F0596458-A6CB-4033-B010-F7606B1466AD} = {0D5BE71E-6B69-48BA-9E7C-39C648A51B90}
+		{1ED21BBD-1A02-40F5-A663-F511696A95D4} = {0D5BE71E-6B69-48BA-9E7C-39C648A51B90}
+		{474BA8AD-2190-4EB4-8873-06E01B838830} = {0D5BE71E-6B69-48BA-9E7C-39C648A51B90}
+		{9C8D66B0-314B-41BA-8E99-BDDFA3DFFC09} = {0D5BE71E-6B69-48BA-9E7C-39C648A51B90}
+		{B00C9753-558D-46CE-A4C4-50241BEE19D0} = {0D5BE71E-6B69-48BA-9E7C-39C648A51B90}
+		{664DDD65-DE61-47FD-9B03-8C7E5B81FC51} = {0D5BE71E-6B69-48BA-9E7C-39C648A51B90}
+		{A1903860-61E6-4A24-88B0-A2247282277F} = {0D5BE71E-6B69-48BA-9E7C-39C648A51B90}
+		{75AD81B2-6BE6-4DEE-804B-D6A2BCB95F14} = {0D5BE71E-6B69-48BA-9E7C-39C648A51B90}
+		{0D14BBEB-BC24-4730-99D3-2F9E5867A0A2} = {0D5BE71E-6B69-48BA-9E7C-39C648A51B90}
+		{D246FA57-5A19-42AC-9F68-C238DDA8BBF0} = {0D5BE71E-6B69-48BA-9E7C-39C648A51B90}
+		{BED1AF94-347E-4545-9C98-3D404AAB58D8} = {0D5BE71E-6B69-48BA-9E7C-39C648A51B90}
+		{FB7CB234-2866-47DC-9E20-470D367F3E6D} = {0D5BE71E-6B69-48BA-9E7C-39C648A51B90}
+		{0C820A74-F8EF-4CE8-8522-603C1163BBA7} = {0D5BE71E-6B69-48BA-9E7C-39C648A51B90}
+		{D728C2D7-B1E4-43EA-9655-B654D52BB32E} = {0D5BE71E-6B69-48BA-9E7C-39C648A51B90}
+		{7028AAF1-0917-4418-8805-A94711970809} = {0D5BE71E-6B69-48BA-9E7C-39C648A51B90}
+		{20D0A97C-488C-4A89-90A0-77FF7B4FD36F} = {0D5BE71E-6B69-48BA-9E7C-39C648A51B90}
+		{51F40D2E-86BE-4E14-8315-6192196DC65B} = {0D5BE71E-6B69-48BA-9E7C-39C648A51B90}
+		{E90A7CD1-D8E5-4986-AFE0-E00A44A382B6} = {0D5BE71E-6B69-48BA-9E7C-39C648A51B90}
+		{FA1482DD-3A18-49D4-B8A4-4E93B6DADC8B} = {0D5BE71E-6B69-48BA-9E7C-39C648A51B90}
+		{8B56CE80-02E3-49AC-8213-BE71B9F39B35} = {0D5BE71E-6B69-48BA-9E7C-39C648A51B90}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {953FFBA4-E23D-4522-907F-09D9AD3756D4}

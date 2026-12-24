@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Theme id="Cargo" xmlns="http://waher.se/Schema/Theme.xsd">
+	<Presentation>
+		<Title>Cargo</Title>
+		<Thumbnail width="480" height="270">Cargo.png</Thumbnail>
+	</Presentation>
+	<BasicProperties>
+		<CSSX>Cargo.cssx</CSSX>
+		<TextColor>#1F272C</TextColor>
+		<BackgroundColor>#FFFFFF</BackgroundColor>
+		<HeaderColor>#1B3B54</HeaderColor>
+		<HeaderTextColor>#FFFFFF</HeaderTextColor>
+		<ButtonColor>#93390F</ButtonColor>
+		<ButtonTextColor>#FFFFFF</ButtonTextColor>
+		<MenuTextColor>#FFFFFF</MenuTextColor>
+		<InsertColor>#3FA45A40</InsertColor>
+		<DeleteColor>#DE4B3B38</DeleteColor>
+		<LinkColorUnvisited>#0F5C8C</LinkColorUnvisited>
+		<LinkColorVisited>#6A4A86</LinkColorVisited>
+		<LinkColorHot>#B5430D</LinkColorHot>
+		<FontFamily>"Segoe UI", "Segoe UI Web Regular", "Helvetica Neue", Roboto, "Noto Sans", Arial, sans-serif</FontFamily>
+		<GraphBgColor>#FFFFFF</GraphBgColor>
+		<GraphFgColor>#1F272C</GraphFgColor>
+	</BasicProperties>
+	<CustomProperties>
+		<Property name="PosColor" value="#23683C"/>
+		<Property name="PosSelectedColor" value="#184A2A"/>
+		<Property name="NegColor" value="#B52B20"/>
+		<Property name="NegSelectedColor" value="#8B1D14"/>
+		<Property name="TagColor" value="#7F450A"/>
+		<Property name="DropDownColor" value="#FFFFFF"/>
+		<Property name="DropDownTextColor" value="#1F272C"/>
+		<Property name="RestrictionColor" value="#A03A14"/>
+		<Property name="PublishColor" value="#23683C"/>
+		<Property name="EditorColor" value="#6A4A86"/>
+		<Property name="PageColor" value="#CFD5D8"/>
+		<Property name="BannerColor" value="#1F4A68"/>
+		<Property name="AccentColor" value="#F08A24"/>
+		<Property name="LineColor" value="#7F8A91"/>
+		<Property name="SurfaceColor" value="#F1F4F5"/>
+		<Property name="CodeColor" value="#F1F4F5"/>
+		<Property name="BoxBlue" value="#1F5F8A"/>
+		<Property name="BoxRust" value="#A8461E"/>
+		<Property name="BoxGreen" value="#2F6F4A"/>
+		<Property name="BoxYellow" value="#D9A21B"/>
+		<Property name="HeaderFont" value='"Franklin Gothic Demi Cond", "Franklin Gothic", "Avenir Next Condensed", "Bahnschrift Condensed", "Roboto Condensed", "Arial Narrow", Arial, sans-serif'/>
+		<Property name="CodeFont" value='"Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace'/>
+	</CustomProperties>
+	<BackgroundImages>
+	</BackgroundImages>
+	<BannerImages>
+	</BannerImages>
+</Theme>

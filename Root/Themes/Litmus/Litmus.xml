@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Theme id="Litmus" xmlns="http://waher.se/Schema/Theme.xsd">
+	<Presentation>
+		<Title>Litmus</Title>
+		<Thumbnail width="480" height="270">Litmus.png</Thumbnail>
+	</Presentation>
+	<BasicProperties>
+		<CSSX>Litmus.cssx</CSSX>
+		<TextColor>#25212E</TextColor>
+		<BackgroundColor>#FFFFFF</BackgroundColor>
+		<HeaderColor>#4A2A80</HeaderColor>
+		<HeaderTextColor>#FFFFFF</HeaderTextColor>
+		<ButtonColor>#5C3699</ButtonColor>
+		<ButtonTextColor>#FFFFFF</ButtonTextColor>
+		<MenuTextColor>#33264D</MenuTextColor>
+		<InsertColor>#3FA46A40</InsertColor>
+		<DeleteColor>#D9404038</DeleteColor>
+		<LinkColorUnvisited>#0B5FA5</LinkColorUnvisited>
+		<LinkColorVisited>#873A84</LinkColorVisited>
+		<LinkColorHot>#C22740</LinkColorHot>
+		<FontFamily>"Segoe UI", "Segoe UI Web Regular", "Helvetica Neue", Roboto, "Noto Sans", Arial, sans-serif</FontFamily>
+		<GraphBgColor>#FFFFFF</GraphBgColor>
+		<GraphFgColor>#25212E</GraphFgColor>
+	</BasicProperties>
+	<CustomProperties>
+		<Property name="PosColor" value="#1A6C3E"/>
+		<Property name="PosSelectedColor" value="#14542F"/>
+		<Property name="NegColor" value="#B8233A"/>
+		<Property name="NegSelectedColor" value="#961A2F"/>
+		<Property name="TagColor" value="#0B6A74"/>
+		<Property name="DropDownColor" value="#FFFFFF"/>
+		<Property name="DropDownTextColor" value="#25212E"/>
+		<Property name="RestrictionColor" value="#B0301C"/>
+		<Property name="PublishColor" value="#1A6C3E"/>
+		<Property name="EditorColor" value="#873A84"/>
+		<Property name="PageColor" value="#EFECF6"/>
+		<Property name="BannerColor" value="#FFFFFF"/>
+		<Property name="AccentColor" value="#C2267A"/>
+		<Property name="LineColor" value="#8D83A3"/>
+		<Property name="SurfaceColor" value="#F6F3FB"/>
+		<Property name="CodeColor" value="#F6F3FB"/>
+		<Property name="SourColor" value="#D8352A"/>
+		<Property name="WeakColor" value="#F08A24"/>
+		<Property name="NeutralColor" value="#7DB52E"/>
+		<Property name="MildColor" value="#1E8FB4"/>
+		<Property name="AlkalineColor" value="#5C3699"/>
+		<Property name="HeaderFont" value='Corbel, "Avenir Next", "Lucida Grande", "Noto Sans", "Segoe UI", sans-serif'/>
+		<Property name="CodeFont" value='"Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace'/>
+	</CustomProperties>
+	<BackgroundImages>
+	</BackgroundImages>
+	<BannerImages>
+	</BannerImages>
+</Theme>

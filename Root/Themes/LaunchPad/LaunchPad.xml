@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Theme id="LaunchPad" xmlns="http://waher.se/Schema/Theme.xsd">
+	<Presentation>
+		<Title>Launch Pad</Title>
+		<Thumbnail width="480" height="270">LaunchPad.png</Thumbnail>
+	</Presentation>
+	<BasicProperties>
+		<CSSX>LaunchPad.cssx</CSSX>
+		<TextColor>#241F33</TextColor>
+		<BackgroundColor>#FFFFFF</BackgroundColor>
+		<HeaderColor>#3A1F66</HeaderColor>
+		<HeaderTextColor>#FFFFFF</HeaderTextColor>
+		<ButtonColor>#BD3A16</ButtonColor>
+		<ButtonTextColor>#FFFFFF</ButtonTextColor>
+		<MenuTextColor>#FBF2F7</MenuTextColor>
+		<InsertColor>#3FAE7840</InsertColor>
+		<DeleteColor>#D9405038</DeleteColor>
+		<LinkColorUnvisited>#5234BD</LinkColorUnvisited>
+		<LinkColorVisited>#8A3A78</LinkColorVisited>
+		<LinkColorHot>#BD3A16</LinkColorHot>
+		<FontFamily>"Segoe UI", "Segoe UI Web Regular", "Helvetica Neue", Roboto, "Noto Sans", Arial, sans-serif</FontFamily>
+		<GraphBgColor>#FFFFFF</GraphBgColor>
+		<GraphFgColor>#241F33</GraphFgColor>
+	</BasicProperties>
+	<CustomProperties>
+		<Property name="PosColor" value="#1C704B"/>
+		<Property name="PosSelectedColor" value="#134F35"/>
+		<Property name="NegColor" value="#B3213B"/>
+		<Property name="NegSelectedColor" value="#8A152B"/>
+		<Property name="TagColor" value="#96400E"/>
+		<Property name="DropDownColor" value="#2F1858"/>
+		<Property name="DropDownTextColor" value="#FBF2F7"/>
+		<Property name="RestrictionColor" value="#A83A16"/>
+		<Property name="PublishColor" value="#1C704B"/>
+		<Property name="EditorColor" value="#8A3A78"/>
+		<Property name="PageColor" value="#4B2270"/>
+		<Property name="BannerColor" value="#221040"/>
+		<Property name="AccentColor" value="#FF7A3D"/>
+		<Property name="LineColor" value="#9488AD"/>
+		<Property name="SurfaceColor" value="#F7F3FB"/>
+		<Property name="CodeColor" value="#F7F3FB"/>
+		<Property name="DuskTop" value="#1E1140"/>
+		<Property name="DuskMiddle" value="#7A3177"/>
+		<Property name="DuskLow" value="#F0875A"/>
+		<Property name="HeaderFont" value='"Century Gothic", "Avenir Next", Montserrat, Futura, "URW Gothic", "Segoe UI", sans-serif'/>
+		<Property name="CodeFont" value='"Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace'/>
+	</CustomProperties>
+	<BackgroundImages>
+	</BackgroundImages>
+	<BannerImages>
+	</BannerImages>
+</Theme>

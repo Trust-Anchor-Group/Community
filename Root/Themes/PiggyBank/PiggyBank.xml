@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Theme id="PiggyBank" xmlns="http://waher.se/Schema/Theme.xsd">
+	<Presentation>
+		<Title>Piggy Bank</Title>
+		<Thumbnail width="480" height="270">PiggyBank.png</Thumbnail>
+	</Presentation>
+	<BasicProperties>
+		<CSSX>PiggyBank.cssx</CSSX>
+		<TextColor>#3A2430</TextColor>
+		<BackgroundColor>#FFFFFF</BackgroundColor>
+		<HeaderColor>#8A2A4E</HeaderColor>
+		<HeaderTextColor>#FFFFFF</HeaderTextColor>
+		<ButtonColor>#AD2E5C</ButtonColor>
+		<ButtonTextColor>#FFFFFF</ButtonTextColor>
+		<MenuTextColor>#4A1A2E</MenuTextColor>
+		<InsertColor>#3FAE7844</InsertColor>
+		<DeleteColor>#DE4A5A38</DeleteColor>
+		<LinkColorUnvisited>#17637F</LinkColorUnvisited>
+		<LinkColorVisited>#7A4A8C</LinkColorVisited>
+		<LinkColorHot>#AD2E5C</LinkColorHot>
+		<FontFamily>"Segoe UI", "Segoe UI Web Regular", "Helvetica Neue", Roboto, "Noto Sans", Arial, sans-serif</FontFamily>
+		<GraphBgColor>#FFFFFF</GraphBgColor>
+		<GraphFgColor>#3A2430</GraphFgColor>
+	</BasicProperties>
+	<CustomProperties>
+		<Property name="PosColor" value="#1C704D"/>
+		<Property name="PosSelectedColor" value="#134F36"/>
+		<Property name="NegColor" value="#B82C38"/>
+		<Property name="NegSelectedColor" value="#8F1D27"/>
+		<Property name="TagColor" value="#7D5200"/>
+		<Property name="DropDownColor" value="#FFFFFF"/>
+		<Property name="DropDownTextColor" value="#3A2430"/>
+		<Property name="RestrictionColor" value="#A83C22"/>
+		<Property name="PublishColor" value="#1C704D"/>
+		<Property name="EditorColor" value="#7A4A8C"/>
+		<Property name="PageColor" value="#FDE9EE"/>
+		<Property name="BannerColor" value="#F9C2D0"/>
+		<Property name="AccentColor" value="#EBAE16"/>
+		<Property name="LineColor" value="#B27F92"/>
+		<Property name="SurfaceColor" value="#FFF4F7"/>
+		<Property name="CodeColor" value="#FDF2F5"/>
+		<Property name="CoinDark" value="#A87400"/>
+		<Property name="HeaderFont" value='ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Arial Rounded MT", "Varela Round", Nunito, "Segoe UI", sans-serif'/>
+		<Property name="CodeFont" value='"Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace'/>
+	</CustomProperties>
+	<BackgroundImages>
+	</BackgroundImages>
+	<BannerImages>
+	</BannerImages>
+</Theme>

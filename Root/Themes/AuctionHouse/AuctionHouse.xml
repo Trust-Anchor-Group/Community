@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Theme id="AuctionHouse" xmlns="http://waher.se/Schema/Theme.xsd">
+	<Presentation>
+		<Title>Auction House</Title>
+		<Thumbnail width="480" height="270">AuctionHouse.png</Thumbnail>
+	</Presentation>
+	<BasicProperties>
+		<CSSX>AuctionHouse.cssx</CSSX>
+		<TextColor>#F3E6D8</TextColor>
+		<BackgroundColor>#321219</BackgroundColor>
+		<HeaderColor>#EBC873</HeaderColor>
+		<HeaderTextColor>#2A0D12</HeaderTextColor>
+		<ButtonColor>#E3BC5C</ButtonColor>
+		<ButtonTextColor>#2A1206</ButtonTextColor>
+		<MenuTextColor>#F6E3B8</MenuTextColor>
+		<InsertColor>#8FC96A48</InsertColor>
+		<DeleteColor>#FF6E5A50</DeleteColor>
+		<LinkColorUnvisited>#FFC4A6</LinkColorUnvisited>
+		<LinkColorVisited>#DDB8EA</LinkColorVisited>
+		<LinkColorHot>#FFE7A3</LinkColorHot>
+		<FontFamily>Constantia, Cambria, "Iowan Old Style", Georgia, "Noto Serif", serif</FontFamily>
+		<GraphBgColor>#260C11</GraphBgColor>
+		<GraphFgColor>#F3E6D8</GraphFgColor>
+	</BasicProperties>
+	<CustomProperties>
+		<Property name="PosColor" value="#AED68F"/>
+		<Property name="PosSelectedColor" value="#CCE8B7"/>
+		<Property name="NegColor" value="#FFA598"/>
+		<Property name="NegSelectedColor" value="#FFC8C0"/>
+		<Property name="TagColor" value="#E3B85C"/>
+		<Property name="DropDownColor" value="#3E1720"/>
+		<Property name="DropDownTextColor" value="#F8EBDD"/>
+		<Property name="RestrictionColor" value="#A84A28"/>
+		<Property name="PublishColor" value="#4F7A3A"/>
+		<Property name="EditorColor" value="#8A4A8A"/>
+		<Property name="PageColor" value="#1E070C"/>
+		<Property name="BannerColor" value="#24090E"/>
+		<Property name="AccentColor" value="#D9A93F"/>
+		<Property name="LineColor" value="#A0705F"/>
+		<Property name="SurfaceColor" value="#421A22"/>
+		<Property name="CodeColor" value="#240A0F"/>
+		<Property name="GoldLight" value="#F7E3A1"/>
+		<Property name="GoldDark" value="#8A6420"/>
+		<Property name="VelvetLight" value="#5A1622"/>
+		<Property name="HeaderFont" value='Garamond, "EB Garamond", "Apple Garamond", "Hoefler Text", Baskerville, Georgia, serif'/>
+		<Property name="CodeFont" value='"Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace'/>
+	</CustomProperties>
+	<BackgroundImages>
+	</BackgroundImages>
+	<BannerImages>
+	</BannerImages>
+</Theme>

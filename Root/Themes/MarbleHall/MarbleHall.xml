@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Theme id="MarbleHall" xmlns="http://waher.se/Schema/Theme.xsd">
+	<Presentation>
+		<Title>Marble Hall</Title>
+		<Thumbnail width="480" height="270">MarbleHall.png</Thumbnail>
+	</Presentation>
+	<BasicProperties>
+		<CSSX>MarbleHall.cssx</CSSX>
+		<TextColor>#23282A</TextColor>
+		<BackgroundColor>#FFFFFF</BackgroundColor>
+		<HeaderColor>#14453A</HeaderColor>
+		<HeaderTextColor>#FFFFFF</HeaderTextColor>
+		<ButtonColor>#14453A</ButtonColor>
+		<ButtonTextColor>#FFFFFF</ButtonTextColor>
+		<MenuTextColor>#F3EBD6</MenuTextColor>
+		<InsertColor>#3F9A6A3C</InsertColor>
+		<DeleteColor>#C4453A36</DeleteColor>
+		<LinkColorUnvisited>#1B5A7D</LinkColorUnvisited>
+		<LinkColorVisited>#6B4A7A</LinkColorVisited>
+		<LinkColorHot>#8F4F0C</LinkColorHot>
+		<FontFamily>"Segoe UI", "Segoe UI Web Regular", "Helvetica Neue", Roboto, "Noto Sans", Arial, sans-serif</FontFamily>
+		<GraphBgColor>#FFFFFF</GraphBgColor>
+		<GraphFgColor>#23282A</GraphFgColor>
+	</BasicProperties>
+	<CustomProperties>
+		<Property name="PosColor" value="#1C6544"/>
+		<Property name="PosSelectedColor" value="#124731"/>
+		<Property name="NegColor" value="#A32C2C"/>
+		<Property name="NegSelectedColor" value="#7C1D1D"/>
+		<Property name="TagColor" value="#735010"/>
+		<Property name="DropDownColor" value="#FFFFFF"/>
+		<Property name="DropDownTextColor" value="#23282A"/>
+		<Property name="RestrictionColor" value="#97381F"/>
+		<Property name="PublishColor" value="#1C6544"/>
+		<Property name="EditorColor" value="#6B4A7A"/>
+		<Property name="PageColor" value="#E3E2DD"/>
+		<Property name="BannerColor" value="#0E352C"/>
+		<Property name="AccentColor" value="#B08D3E"/>
+		<Property name="LineColor" value="#8F8D82"/>
+		<Property name="SurfaceColor" value="#F5F4F0"/>
+		<Property name="CodeColor" value="#F5F4F0"/>
+		<Property name="BrassLight" value="#DCC07A"/>
+		<Property name="HeaderFont" value='"Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif'/>
+		<Property name="CodeFont" value='"Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace'/>
+	</CustomProperties>
+	<BackgroundImages>
+	</BackgroundImages>
+	<BannerImages>
+	</BannerImages>
+</Theme>

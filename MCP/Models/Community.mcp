@@ -1,0 +1,80 @@
+﻿<McpServer xmlns="http://waher.se/Schema/McpServer.xsd" 
+					 resourceName="/MCP/Community">
+	<Name>Community</Name>
+	<Title>Community MCP Server</Title>
+	<Version>1.0.0</Version>
+	<Description>The Community MCP Server allows agents to search among community articles for information.</Description>
+	<WebSite>https://lab.tagroot.io/Community/Index.md</WebSite>
+	<Instructions>The Community site contains articles written by developers describing different
+topics related to the Neuron, Neuron architecture, and related technologies. This MCP server
+allows agents to search among these articles for information.
+
+Full-text-search is done providing a query string. This query string contains keywords separated 
+by whitespace. Keywords only consist of letters and digits, and are case insensitive. Punctuation 
+characters, accents, etc., are ignored. So are a configurable set of stop words, common words that 
+have little significance in full-text-search. If the keyword is prefixed with a `+`, it is 
+required to exist. If it is prefixed by -, it is prohibited. No prefix means it is optional. 
+Wildcards `*` are permitted in keywords. You can also use regular expressions by encapsulating it
+between `/` characters, such as `/regex/`. You can search for sequences of keywords by 
+encapsulating them between apostrophes `'` or quotes `"`.
+
+Examples:
+
+	Kilroy was here.
+	+Kilroy was here.
+	+Kilroy was -not here.
+	+*roy was -not here.
+	+Kil* was -not here.
+	+K*y was -not here.
+	+/(Kil|Fitz)roy/ was -not here.
+	+/Kil(roy|ling)/ was -not here.
+	+/K.+y/ was -not here.
+	+'Kilroy was here'
+	'Kilroy was' here
+	Kilroy 'was here'
+
+Note: The words `was` and `here` are used as examples only, to highlight syntax. They are 
+typically considered stop words, and thus ignored in a real search.</Instructions>
+	<Tool  name="CommunitySearch" 
+				 title="Community Search" 
+				 description="Searches Community articles using keywords."
+				 canDestroyEnvironment="false" 
+				 canModifyEnvironment="false" 
+				 idempotent="true" 
+				 openWorldAccess="false">
+		<Input>
+			<StringArgument name="Query" 
+											title="Search Query"
+											description="The search query containing keywords."
+											optional="false" 
+											minLength="1"/>
+			<EnumArgument name="Source" 
+										title="Source"
+										description="The source of the articles to search."
+										optional="true" 
+										default="Posts">
+				<EnumValue value="Posts" title="Posts"/>
+				<EnumValue value="Replies" title="Replies"/>
+			</EnumArgument>
+			<EnumArgument name="Order"
+										title="Order"
+										description="The order in which to display results."
+										optional="true"
+										default="Posts">
+				<EnumValue value="Relevance" title="Relevance"/>
+				<EnumValue value="Occurrences" title="Occurrences"/>
+				<EnumValue value="Newest" title="Newest first"/>
+				<EnumValue value="Oldest" title="Oldest first"/>
+			</EnumArgument>
+			<BooleanArgument name="Strict" 
+											 title="Strict Mode" 
+											 description="Whether to use strict search mode." 
+											 optional="true" 
+											 default="false"/>
+		</Input>
+		<OnExecute>
+		</OnExecute>
+		<Output>
+		</Output>
+	</Tool>
+</McpServer>

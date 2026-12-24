@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Theme id="DoubleEntry" xmlns="http://waher.se/Schema/Theme.xsd">
+	<Presentation>
+		<Title>Double Entry</Title>
+		<Thumbnail width="480" height="270">DoubleEntry.png</Thumbnail>
+	</Presentation>
+	<BasicProperties>
+		<CSSX>DoubleEntry.cssx</CSSX>
+		<TextColor>#1D2A2E</TextColor>
+		<BackgroundColor>#FDFEFA</BackgroundColor>
+		<HeaderColor>#1F3556</HeaderColor>
+		<HeaderTextColor>#FFFFFF</HeaderTextColor>
+		<ButtonColor>#1F3556</ButtonColor>
+		<ButtonTextColor>#FFFFFF</ButtonTextColor>
+		<MenuTextColor>#F4F1E6</MenuTextColor>
+		<InsertColor>#4FA35A3C</InsertColor>
+		<DeleteColor>#D2483A38</DeleteColor>
+		<LinkColorUnvisited>#1A4F9C</LinkColorUnvisited>
+		<LinkColorVisited>#6B3F7F</LinkColorVisited>
+		<LinkColorHot>#B02F27</LinkColorHot>
+		<FontFamily>"Segoe UI", "Segoe UI Web Regular", "Helvetica Neue", Roboto, "Noto Sans", Arial, sans-serif</FontFamily>
+		<GraphBgColor>#FFFFFF</GraphBgColor>
+		<GraphFgColor>#1D2A2E</GraphFgColor>
+	</BasicProperties>
+	<CustomProperties>
+		<Property name="PosColor" value="#1E653B"/>
+		<Property name="PosSelectedColor" value="#144828"/>
+		<Property name="NegColor" value="#B02F27"/>
+		<Property name="NegSelectedColor" value="#871F18"/>
+		<Property name="TagColor" value="#704710"/>
+		<Property name="DropDownColor" value="#FDFEFA"/>
+		<Property name="DropDownTextColor" value="#1D2A2E"/>
+		<Property name="RestrictionColor" value="#A03A20"/>
+		<Property name="PublishColor" value="#1E653B"/>
+		<Property name="EditorColor" value="#6B3F7F"/>
+		<Property name="PageColor" value="#EDF5E8"/>
+		<Property name="BannerColor" value="#26302D"/>
+		<Property name="AccentColor" value="#C8443C"/>
+		<Property name="LineColor" value="#769079"/>
+		<Property name="SurfaceColor" value="#EFF6EA"/>
+		<Property name="CodeColor" value="#F2F7EE"/>
+		<Property name="BarColor" value="#D7E8CF"/>
+		<Property name="RuleColor" value="#9DB9A0"/>
+		<Property name="HeaderFont" value='Rockwell, "Rockwell Nova", "Roboto Slab", "American Typewriter", Georgia, serif'/>
+		<Property name="CodeFont" value='"Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace'/>
+	</CustomProperties>
+	<BackgroundImages>
+	</BackgroundImages>
+	<BannerImages>
+	</BannerImages>
+</Theme>

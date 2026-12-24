@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Theme id="ClosingBell" xmlns="http://waher.se/Schema/Theme.xsd">
+	<Presentation>
+		<Title>Closing Bell</Title>
+		<Thumbnail width="480" height="270">ClosingBell.png</Thumbnail>
+	</Presentation>
+	<BasicProperties>
+		<CSSX>ClosingBell.cssx</CSSX>
+		<TextColor>#2A2126</TextColor>
+		<BackgroundColor>#FFF7F0</BackgroundColor>
+		<HeaderColor>#2A1D26</HeaderColor>
+		<HeaderTextColor>#FFF5EC</HeaderTextColor>
+		<ButtonColor>#0E4F5C</ButtonColor>
+		<ButtonTextColor>#FFFFFF</ButtonTextColor>
+		<MenuTextColor>#FBE9DB</MenuTextColor>
+		<InsertColor>#4F9A6A40</InsertColor>
+		<DeleteColor>#D2483A38</DeleteColor>
+		<LinkColorUnvisited>#0E5564</LinkColorUnvisited>
+		<LinkColorVisited>#783C69</LinkColorVisited>
+		<LinkColorHot>#A62B1F</LinkColorHot>
+		<FontFamily>Georgia, "Times New Roman", "Noto Serif", serif</FontFamily>
+		<GraphBgColor>#FFFFFF</GraphBgColor>
+		<GraphFgColor>#2A2126</GraphFgColor>
+	</BasicProperties>
+	<CustomProperties>
+		<Property name="PosColor" value="#1F633C"/>
+		<Property name="PosSelectedColor" value="#15472B"/>
+		<Property name="NegColor" value="#A62B1F"/>
+		<Property name="NegSelectedColor" value="#7E1D14"/>
+		<Property name="TagColor" value="#7D4212"/>
+		<Property name="DropDownColor" value="#FFF7F0"/>
+		<Property name="DropDownTextColor" value="#2A2126"/>
+		<Property name="RestrictionColor" value="#9C3A1E"/>
+		<Property name="PublishColor" value="#1F633C"/>
+		<Property name="EditorColor" value="#783C69"/>
+		<Property name="PageColor" value="#F6D8C2"/>
+		<Property name="BannerColor" value="#2A1D26"/>
+		<Property name="AccentColor" value="#C08A2A"/>
+		<Property name="LineColor" value="#A07F6A"/>
+		<Property name="SurfaceColor" value="#FCEBDF"/>
+		<Property name="CodeColor" value="#FBEDE2"/>
+		<Property name="HeaderFont" value='"Sitka Banner", "Sitka", "Hoefler Text", Georgia, "Noto Serif", serif'/>
+		<Property name="CodeFont" value='"Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace'/>
+	</CustomProperties>
+	<BackgroundImages>
+	</BackgroundImages>
+	<BannerImages>
+	</BannerImages>
+</Theme>

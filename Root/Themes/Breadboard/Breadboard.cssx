@@ -1,0 +1,1499 @@
+﻿¤PreprocessCssx(LoadResourceFile("/Themes/Base/Base.cssx"))¤
+
+/*
+    Breadboard: White sheets on an ivory board with holes, wires in five colors, and a black chip at the top.
+    Made for electronics, sensors, makers and technical support.
+
+    Colors and fonts are defined in Breadboard.xml.
+*/
+
+/* #region Page */
+
+html
+{
+    color-scheme: light;
+    accent-color: ¤ButtonColor¤;
+    scrollbar-color: ¤LineColor¤ ¤PageColor¤;
+    scroll-padding-top: 6rem;
+}
+
+body
+{
+    overflow-wrap: break-word;
+    line-height: 1.6;
+    background: ¤PageColor¤ url(/Themes/Breadboard/Holes.svg) 50% 0;
+}
+
+main > section::before, main > section::after
+{
+    content: "+";
+    position: absolute;
+    top: 0.5rem;
+    left: 1.2rem;
+    color: ¤WireRed¤;
+    font: 700 1.25rem/1 ¤HeaderFont¤;
+}
+
+main > section::after
+{
+    content: "\2212";
+    right: 1.2rem;
+    left: auto;
+    color: ¤WireBlue¤;
+}
+
+main > section:nth-of-type(5n + 2)
+{
+    --wire: ¤WireBlue¤;
+}
+
+main > section:nth-of-type(5n + 3)
+{
+    --wire: ¤WireGreen¤;
+}
+
+main > section:nth-of-type(5n + 4)
+{
+    --wire: ¤WireYellow¤;
+}
+
+main > section:nth-of-type(5n + 5)
+{
+    --wire: ¤WireOrange¤;
+}
+
+body > main
+{
+    margin-top: 6rem;
+}
+
+main:not(:has(> section))    /* Pages without sections have their text on one sheet. */
+{
+    padding: min(2em, 5%);
+    background-color: ¤BackgroundColor¤;
+    border-radius: 0.3rem;
+}
+
+section
+{
+    background-color: ¤BackgroundColor¤;
+    --wire: ¤WireRed¤;
+    position: relative;
+    padding: min(2.25em, 5%);
+    padding-top: 3.25rem;
+    border: 1px solid ¤Alpha(LineColor,160)¤;
+    border-radius: 0.5rem;
+    background-image: linear-gradient(¤WireRed¤, ¤WireRed¤), linear-gradient(¤WireBlue¤, ¤WireBlue¤);    /* The rails for power */
+    background-repeat: no-repeat;
+    background-position: 50% 0.9rem, 50% 1.45rem;
+    background-size: calc(100% - 5.5rem) 2px;
+    box-shadow: 0 0.25rem 1rem rgba(66,58,34,0.28);
+}
+
+section section
+{
+    margin: 1em 0;
+    padding: 1em 1.25em;
+    padding-top: 1em;
+    border: 1px solid ¤Alpha(LineColor,128)¤;
+    border-radius: 0.3rem;
+    background: ¤SurfaceColor¤;
+    box-shadow: none;
+}
+
+section[style]
+{
+    column-width: 15em;
+    column-gap: 3em;
+    column-rule: 1px solid ¤Alpha(LineColor,128)¤;
+}
+
+footer > span
+{
+    background-color: ¤BannerColor¤;
+}
+
+footer a
+{
+    color: ¤MenuTextColor¤;
+}
+
+::selection
+{
+    background-color: ¤ButtonColor¤;
+    color: ¤ButtonTextColor¤;
+}
+
+:focus-visible
+{
+    outline: 3px solid ¤WireOrange¤;
+    outline-offset: 2px;
+}
+
+/* #endregion Page */
+
+/* #region Header */
+
+#native-header
+{
+    background-color: ¤BannerColor¤;
+    background-image: radial-gradient(circle at 0 50%, #0A0B0C 0 0.6rem, #3A3E43 0.6rem 0.68rem, transparent 0.7rem), linear-gradient(#33373C, ¤BannerColor¤ 40%, #131517);    /* A chip with its notch */
+    box-shadow: 0 0.5rem 1rem rgba(40,34,18,0.35);
+}
+
+#native-header::after    /* The pins of the chip */
+{
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -12px;
+    left: 0;
+    height: 12px;
+    background: url(/Themes/Breadboard/Pins.svg) 50% 0 repeat-x;
+    pointer-events: none;
+}
+
+#native-header > nav > div
+{
+    color: ¤MenuTextColor¤;
+}
+
+#native-header nav > ul > li
+{
+    opacity: 1;
+    color: ¤MenuTextColor¤;
+    font-weight: 600;
+}
+
+#native-header nav > ul > li:first-child:not(:has(*))    /* The menu is always visible. The emblem of the theme replaces the menu symbol. */
+{
+    flex: none;
+    width: 2.4rem;
+    height: 2.4rem;
+    margin: auto 0.75rem auto 0;
+    font-size: 0;
+    background: url(/Themes/Breadboard/Emblem.svg) center / contain no-repeat;
+}
+
+#native-header li
+{
+    margin: 0;
+}
+
+#native-header nav > ul > li:hover > a,
+#native-header nav > ul > li.active > a
+{
+    color: ¤WireYellow¤;
+}
+
+#native-header .native-dropdown-button
+{
+    background: none;
+    border: 1px solid ¤MenuTextColor¤;
+}
+
+#native-header .native-dropdown-button::before    /* The arrow has the color of the text, to be seen on light banners also. */
+{
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.55rem;
+    height: 0.55rem;
+    border: solid ¤MenuTextColor¤;
+    border-width: 2px 0 0 2px;
+    transform: translate(-50%, -25%) rotate(45deg);
+}
+
+@media screen and (min-width: 901px)
+{
+    #native-header
+    {
+        padding-block: 0.4rem;
+    }
+
+    #native-header nav > ul > li > ul[expanded]    /* Begins below the edge of the banner. */
+    {
+        padding-top: 1.3rem;
+        filter: drop-shadow(0 0.4rem 0.6rem rgba(0,0,0,0.3));
+    }
+
+    #native-header li > ul > li > p,
+    #native-header li > ul > li > a
+    {
+        direction: ltr;
+        text-align: left;
+        padding: 0.6em 1.1em;
+        background-color: ¤DropDownColor¤;
+        color: ¤DropDownTextColor¤;
+        border: 1px solid ¤Alpha(LineColor,112)¤;
+        border-bottom-width: 0;
+    }
+
+    #native-header li > ul > li:last-child > p,
+    #native-header li > ul > li:last-child > a
+    {
+        border-bottom-width: 1px;
+    }
+
+    #native-header li > ul > li:hover > p,
+    #native-header li > ul > li:hover > a
+    {
+        background-color: ¤ButtonColor¤;
+        color: ¤ButtonTextColor¤;
+        box-shadow: inset 4px 0 0 ¤WireYellow¤;
+    }
+}
+
+@media screen and (max-width: 900px)
+{
+    header#native-header li > ul
+    {
+        margin-left: 1em;
+        border-left: 2px solid ¤AccentColor¤;
+    }
+
+    #native-header nav > ul > li:first-child:not(:has(*))
+    {
+        display: none;
+    }
+}
+
+/* #endregion Header */
+
+/* #region Text */
+
+p
+{
+    margin: 0.75em 0;
+}
+
+h1, h2, h3, h4, h5, h6, h7, h8, h9
+{
+    color: ¤HeaderColor¤;
+    font-family: ¤HeaderFont¤;
+    line-height: 1.25;
+    margin: 1.5em 0 0.5em 0;
+    font-weight: 600;
+}
+
+h1::before, h2::before, h3::before, h4::before, h5::before, h6::before, h7::before, h8::before, h9::before
+{
+    display: none;    /* scroll-padding-top keeps headings below the header. */
+}
+
+section > h1:first-child, section > h2:first-child, section > h3:first-child,
+section > h4:first-child, section > h5:first-child, section > h6:first-child
+{
+    margin-top: 0;
+}
+
+h1
+{
+    font-size: 2.1em;
+}
+
+h1::after    /* A wire, with a pin at each end */
+{
+    content: "";
+    display: block;
+    width: 10.5rem;
+    max-width: 100%;
+    height: 0.6rem;
+    margin-top: 0.5rem;
+    background:
+        linear-gradient(90deg, ¤BannerColor¤ 0 1rem, transparent 1rem calc(100% - 1rem), ¤BannerColor¤ calc(100% - 1rem)) 50% 50% / calc(100% - 1.1rem) 100% no-repeat,
+        linear-gradient(var(--wire, ¤WireRed¤), var(--wire, ¤WireRed¤)) 50% 50% / calc(100% - 2.5rem) 0.3rem no-repeat,
+        linear-gradient(¤PinColor¤, ¤PinColor¤) 50% 50% / 100% 2px no-repeat;
+}
+
+h2
+{
+    font-size: 1.65em;
+}
+
+h3
+{
+    font-size: 1.4em;
+}
+
+h4
+{
+    font-size: 1.22em;
+}
+
+h5, h6
+{
+    font-size: 1.08em;
+}
+
+h7, h8, h9
+{
+    display: block;
+    font-size: 1em;
+}
+
+a
+{
+    text-underline-offset: 0.16em;
+}
+
+ins, del
+{
+    border-radius: 0.2em;
+    padding: 0.05em 0.2em;
+}
+
+mark
+{
+    border-radius: 0.25em;
+    background-color: ¤Alpha(TagColor,48)¤;
+    color: ¤TextColor¤;
+}
+
+abbr:hover::after
+{
+    z-index: 1;
+    width: max-content;
+    max-width: 20em;
+    padding: 0.35em 0.75em;
+    font-size: 0.9em;
+    line-height: 1.4;
+    background: ¤DropDownColor¤;
+    color: ¤DropDownTextColor¤;
+    border: 1px solid ¤LineColor¤;
+    border-radius: 0.3rem;
+    box-shadow: 0 0.5rem 1.5rem rgba(0,0,0,0.2);
+}
+
+hr
+{
+    border: 0;
+    border-top: 1px solid ¤Alpha(LineColor,144)¤;
+}
+
+/* #endregion Text */
+
+/* #region Images */
+
+img.aloneUnsized
+{
+    max-width: 100%;
+    image-orientation: from-image;
+}
+
+figure
+{
+    display: inline-block;
+    max-width: 100%;
+    margin: 1em 0;
+    text-align: center;
+}
+
+figure img
+{
+    max-width: 100%;
+    height: auto;
+}
+
+figcaption
+{
+    padding: 0.6em;
+    color: ¤Blend(TextColor,BackgroundColor,0.2)¤;
+    font-size: 0.95em;
+}
+
+iframe, embed, video
+{
+    max-width: 100%;
+    border: 1px solid ¤Alpha(LineColor,128)¤;
+    border-radius: 0.3rem;
+}
+
+/* #endregion Images */
+
+/* #region Code */
+
+code, pre, kbd, samp, textarea
+{
+    font-family: ¤CodeFont¤;
+}
+
+code
+{
+    font-size: 0.9em;
+    padding: 0.1em 0.35em;
+    border-radius: 0.25em;
+    background-color: ¤Alpha(LineColor,44)¤;
+}
+
+th code, legend code
+{
+    background-color: transparent;
+}
+
+pre
+{
+    margin: 1em 0 1.5em 0;
+    padding: 0.9em 1.1em;
+    background-color: ¤CodeColor¤;
+    line-height: 1.5;
+    tab-size: 4;
+    white-space: pre-wrap;
+    border: 1px solid ¤Alpha(LineColor,112)¤;
+    border-radius: 0.3rem;
+}
+
+pre code, pre code.hljs
+{
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: ¤TextColor¤;
+}
+
+pre code.hljs .hljs-subst
+{
+    color: ¤TextColor¤;
+}
+
+pre code.hljs .hljs-comment, pre code.hljs .hljs-quote
+{
+    color: ¤Blend(TextColor,CodeColor,0.3)¤;
+}
+
+pre code.hljs .hljs-keyword, pre code.hljs .hljs-selector-tag, pre code.hljs .hljs-meta-keyword,
+pre code.hljs .hljs-doctag, pre code.hljs .hljs-name, pre code.hljs .hljs-literal
+{
+    color: ¤LinkColorVisited¤;
+}
+
+pre code.hljs .hljs-attribute, pre code.hljs .hljs-variable, pre code.hljs .hljs-template-variable
+{
+    color: ¤LinkColorUnvisited¤;
+}
+
+pre code.hljs .hljs-string, pre code.hljs .hljs-template-tag, pre code.hljs .hljs-meta-string
+{
+    color: ¤RestrictionColor¤;
+}
+
+pre code.hljs .hljs-number, pre code.hljs .hljs-bullet, pre code.hljs .hljs-code, pre code.hljs .hljs-addition
+{
+    color: ¤PublishColor¤;
+}
+
+pre code.hljs .hljs-title, pre code.hljs .hljs-section
+{
+    color: ¤HeaderColor¤;
+    font-weight: bold;
+}
+
+pre code.hljs .hljs-type, pre code.hljs .hljs-built_in, pre code.hljs .hljs-class .hljs-title
+{
+    color: ¤TagColor¤;
+}
+
+pre code.hljs .hljs-selector-id, pre code.hljs .hljs-selector-class, pre code.hljs .hljs-meta
+{
+    color: ¤EditorColor¤;
+}
+
+pre code.hljs .hljs-regexp, pre code.hljs .hljs-symbol, pre code.hljs .hljs-link, pre code.hljs .hljs-selector-attr,
+pre code.hljs .hljs-selector-pseudo, pre code.hljs .hljs-deletion
+{
+    color: ¤NegColor¤;
+}
+
+/* #endregion Code */
+
+/* #region Blocks */
+
+blockquote
+{
+    margin: 1.25em 0;
+    padding: 0.6em 1.4em;
+    border-left: 0.35em solid ¤WireYellow¤;
+    border-radius: 0 0.3rem 0.3rem 0;
+    background-color: ¤SurfaceColor¤;
+}
+
+blockquote.inserted
+{
+    border-color: ¤Alpha(InsertColor,208)¤;
+    background-color: ¤Alpha(InsertColor,56)¤;
+}
+
+blockquote.deleted
+{
+    border-color: ¤Alpha(DeleteColor,208)¤;
+    background-color: ¤Alpha(DeleteColor,56)¤;
+    text-decoration: line-through;
+}
+
+ul, ol
+{
+    padding-left: 1.75em;
+}
+
+li
+{
+    margin-block: 0.25em;
+}
+
+li::marker
+{
+    color: ¤WireRed¤;
+}
+
+dt
+{
+    margin-top: 0.75em;
+    font-weight: bold;
+    color: ¤HeaderColor¤;
+}
+
+dd
+{
+    margin: 0.25em 0 0.25em 2em;
+}
+
+.toc
+{
+    display: inline-block;
+    max-width: 100%;
+    margin: 1.25em 0;
+    padding: 1.25em 2em;
+    border: 1px solid ¤Alpha(LineColor,112)¤;
+    border-radius: 0.3rem;
+    background-color: ¤SurfaceColor¤;
+}
+
+.tocTitle
+{
+    color: ¤HeaderColor¤;
+    font-family: ¤HeaderFont¤;
+    font-size: 1.25em;
+}
+
+div.tocBody ol
+{
+    counter-reset: toc;
+    list-style-type: none;
+    padding-left: 1.5em;
+}
+
+div.tocBody > ol
+{
+    margin-bottom: 0;
+    padding-left: 0;
+}
+
+div.tocBody ol > li::before
+{
+    counter-increment: toc;
+    content: counters(toc,".") " ";
+    color: ¤HeaderColor¤;
+}
+
+.footnotes
+{
+    padding: 1em 5%;
+    background-color: ¤SurfaceColor¤;
+    border-top: 1px solid ¤Alpha(LineColor,144)¤;
+}
+
+/* The pages used during setup have a line that is always shown at the bottom of the window. */
+
+main:has(+ footer) .footnotes
+{
+    padding-bottom: 5em;
+}
+
+/* #endregion Blocks */
+
+/* #region Tables */
+
+table
+{
+    margin: 1em 0 1.5em 0;
+    border: 1px solid ¤Alpha(LineColor,128)¤;
+    border-radius: 0.3rem;
+    font-variant-numeric: tabular-nums;
+}
+
+caption
+{
+    padding: 0.6em;
+    font-weight: 600;
+}
+
+th, td
+{
+    padding: 0.45em 0.85em;
+    vertical-align: top;
+    border-bottom: 1px solid ¤Alpha(LineColor,72)¤;
+}
+
+th
+{
+    background-color: ¤BannerColor¤;
+    color: ¤MenuTextColor¤;
+    font-weight: 600;
+}
+
+th > a:only-child, th > a:only-child:link, th > a:only-child:visited, th > a:only-child:hover, th > a:only-child:active
+{
+    color: inherit;
+    cursor: pointer;
+}
+
+tbody > tr:last-child > td
+{
+    border-bottom: 0;
+}
+
+tbody > tr:nth-child(even)
+{
+    background-color: ¤Alpha(LineColor,24)¤;
+}
+
+tbody > tr:hover
+{
+    background-color: ¤Alpha(LineColor,48)¤;
+}
+
+/* #endregion Tables */
+
+/* #region Forms */
+
+input, select, textarea
+{
+    max-width: 100%;
+    padding: 0.5em 0.75em;
+    font-size: 1em;
+    background-color: ¤GraphBgColor¤;
+    color: ¤TextColor¤;
+    border: 1px solid ¤LineColor¤;
+    border-radius: 0.3rem;
+}
+
+input, select, button
+{
+    font-family: inherit;
+    font-variant-numeric: inherit;
+    overflow-wrap: normal;
+}
+
+input:focus, select:focus, textarea:focus
+{
+    border: 1px solid ¤ButtonColor¤;
+}
+
+::placeholder
+{
+    color: ¤Blend(TextColor,GraphBgColor,0.25)¤;
+    opacity: 1;
+}
+
+input[type="range"], input[type="file"]
+{
+    padding-inline: 0;
+    border-color: transparent;
+    background-color: transparent;
+}
+
+::file-selector-button
+{
+    margin-right: 0.75em;
+    padding: 0.5em 1.25em;
+    border: 0;
+    border-radius: inherit;
+    font: inherit;
+    background-color: ¤ButtonColor¤;
+    color: ¤ButtonTextColor¤;
+    cursor: pointer;
+}
+
+input[type="color"]
+{
+    height: 2.75em;
+    padding: 0.25em;
+}
+
+input[type=button], input[type=submit], input[type=reset], button
+{
+    background-color: ¤ButtonColor¤;
+    color: ¤ButtonTextColor¤;
+    padding: 0.7em 1.6em;
+    border-radius: 0.3rem;
+    font-weight: 600;
+}
+
+.posButton, .posButtonSm
+{
+    background-color: ¤PosColor¤;
+}
+
+.posButton:hover, .posButtonSm:hover, .posButtonPressed, .posButtonSmPressed
+{
+    background-color: ¤PosSelectedColor¤;
+}
+
+.negButton, .negButtonSm
+{
+    background-color: ¤NegColor¤;
+}
+
+.negButton:hover, .negButtonSm:hover, .negButtonPressed, .negButtonSmPressed
+{
+    background-color: ¤NegSelectedColor¤;
+}
+
+:is(input[type=button], input[type=submit], input[type=reset], button):hover:not(.negButton, .negButtonSm, .disabledButton, .posButtonDisabled, :disabled)
+{
+    background-color: ¤PosSelectedColor¤;
+    color: ¤ButtonTextColor¤;
+}
+
+.posButtonSm, .posButtonSmPressed, .negButtonSm, .negButtonSmPressed
+{
+    width: auto;
+    min-width: 7em;
+}
+
+body .posButtonDisabled, .disabledButton, .disabledButton:hover, button:disabled, input[type=button]:disabled, input[type=submit]:disabled, input[type=reset]:disabled
+{
+    background-color: ¤Blend(TextColor,BackgroundColor,0.8)¤;
+    color: ¤Blend(TextColor,BackgroundColor,0.1)¤;
+    filter: none;
+    cursor: not-allowed;
+}
+
+/* The native boxes are only made invisible, not removed, so that they can be reached using the keyboard. */
+
+input[type="checkbox"], input[type="radio"]
+{
+    display: inline-block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+input[type="checkbox"] + label, input[type="radio"] + label
+{
+    padding: 0.2em 0 0.2em 2em;
+    margin-right: 1.25em;
+}
+
+input[type="checkbox"] + label:before, input[type="radio"] + label:before
+{
+    top: 0.2em;
+    bottom: auto;
+    width: 1.35em;
+    height: 1.35em;
+    margin: 0;
+    font-size: 1em;
+    line-height: 1.1em;
+    text-align: center;
+    background-color: ¤GraphBgColor¤;
+    border: 1px solid ¤LineColor¤;
+    border-radius: 0.25em;
+}
+
+input[type="checkbox"]:checked + label:before, li.taskListItem > input[type="checkbox"]:checked::before
+{
+    content: "\2713";
+    font-weight: bold;
+    line-height: 1.1em;
+    text-shadow: none;
+    background-color: ¤ButtonColor¤;
+    border-color: ¤ButtonColor¤;
+    color: ¤ButtonTextColor¤;
+}
+
+input[type="radio"] + label:before
+{
+    border-radius: 50%;
+}
+
+input[type="radio"]:checked + label:before
+{
+    content: "";
+    border-color: ¤ButtonColor¤;
+    background-color: ¤ButtonColor¤;
+    box-shadow: inset 0 0 0 0.2em ¤GraphBgColor¤;
+}
+
+input[type="checkbox"]:focus-visible + label:before, input[type="radio"]:focus-visible + label:before
+{
+    outline: 3px solid ¤WireOrange¤;
+    outline-offset: 2px;
+}
+
+ul.taskList
+{
+    list-style-type: none;
+    padding-left: 0;
+}
+
+li.taskListItem
+{
+    position: relative;
+    padding-left: 2em;
+}
+
+li.taskListItem > input[type="checkbox"]
+{
+    appearance: none;
+    left: 0;
+    top: 0.1em;
+    width: 1.35em;
+    height: 1.35em;
+    font-size: 1em;
+    background-color: ¤GraphBgColor¤;
+    opacity: 1;
+    border: 1px solid ¤LineColor¤;
+    border-radius: 0.25em;
+}
+
+li.taskListItem > input[type="checkbox"]:checked
+{
+    background-color: ¤ButtonColor¤;
+    border-color: ¤ButtonColor¤;
+}
+
+li.taskListItem > input[type="checkbox"]:checked::before
+{
+    display: block;
+    text-align: center;
+}
+
+li.taskListItem > input[type="checkbox"][data-editable="1"]
+{
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+li.taskListItem > label.taskListItemLabel
+{
+    color: ¤TextColor¤;
+}
+
+li.taskListItem > input[type="checkbox"]:checked ~ label.taskListItemLabel
+{
+    color: ¤Blend(TextColor,BackgroundColor,0.3)¤;
+    text-decoration: line-through;
+}
+
+label.taskListItemLabel > ul.taskList
+{
+    display: inline-block;    /* Items below a checked item are only crossed out if they are checked themselves. */
+    width: 100%;
+}
+
+fieldset
+{
+    min-width: 0;    /* Otherwise the box grows with its longest word. */
+    border: 1px solid ¤Alpha(LineColor,160)¤;
+    border-radius: 0.3rem;
+    background-color: transparent;
+}
+
+fieldset > legend
+{
+    font-family: ¤HeaderFont¤;
+    padding: 0.25em 1.1em;
+    border-radius: 0.2rem;
+    font-size: 1.1em;
+    font-weight: 600;
+    background: linear-gradient(#33373C, ¤BannerColor¤);
+    color: ¤MenuTextColor¤;
+    box-shadow: 0 5px 0 -1px ¤PageColor¤;
+}
+
+/* #endregion Forms */
+
+/* #region Messages */
+
+body .error
+{
+    display: inherit;
+    border: 0;
+    padding: 0.75em 1em;
+    font-weight: bold;
+    color: ¤NegColor¤;
+    background-color: ¤Blend(BackgroundColor,"Red",0.075)¤;
+    border-radius: 0.3rem;
+}
+
+.result
+{
+    display: inline;
+    font-weight: bold;
+    color: ¤PosSelectedColor¤;
+}
+
+#native-popup-container
+{
+    padding: 1.75rem;
+    outline: none;
+    border: 1px solid ¤BannerColor¤;
+    border-top: 0.6rem solid ¤BannerColor¤;
+    border-radius: 0.4rem;
+    box-shadow: 0 1.5rem 5rem rgba(0,0,0,0.45);
+}
+
+#native-popup-container > h2
+{
+    margin-bottom: 0.4em;
+}
+
+#native-backdrop
+{
+    opacity: 0.55;
+}
+
+/* #endregion Messages */
+
+/* #region Menus and tiles */
+
+.clickable:hover
+{
+    background-color: ¤Alpha(HeaderColor,38)¤;
+}
+
+.menuItem, .menuItemDisabled
+{
+    box-shadow: none !important;
+}
+
+.menuItems > .menuItem
+{
+    background-color: ¤BackgroundColor¤;
+    border: 1px solid ¤Alpha(LineColor,176)¤;
+    border-top: 4px solid ¤WireBlue¤;
+    border-radius: 0.3rem;
+}
+
+.menuItems > .menuItem > .menuItemContent
+{
+    line-height: 1.15em;
+    color: ¤HeaderColor¤;
+    font-weight: 600;
+}
+
+.menuItems > .menuItem:hover
+{
+    background-color: ¤ButtonColor¤;
+    border-color: ¤ButtonColor¤;
+}
+
+.menuItems > .menuItem:hover > .menuItemContent
+{
+    color: ¤ButtonTextColor¤;
+}
+
+.menuItems > .menuItemDisabled
+{
+    margin: 0;
+    background-color: transparent;
+    border: 1px dashed ¤Alpha(LineColor,160)¤;
+    border-radius: 0.3rem;
+}
+
+.menuItems > .menuItemDisabled > .menuItemContent
+{
+    color: ¤Blend(TextColor,BackgroundColor,0.3)¤;
+}
+
+@media screen and (max-width: 900px)
+{
+    .menuItems > .menuItem, .menuItems > .menuItemDisabled
+    {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* #endregion Menus and tiles */
+
+/* #region Community */
+
+/* The style sheet of the Community is loaded after the theme. The rules below are more specific, to have precedence. */
+
+body:has(#native-header a[href="/Community/Index.md"]) > main    /* Lines of text do not become too long to read. */
+{
+    width: 92%;
+    max-width: 60rem;
+    margin-top: 7rem;
+    padding: 0 0 2.5em 0;
+}
+
+@media screen and (min-width: 901px)
+{
+    #native-header nav > ul    /* On small screens, the items are rows below each other. */
+    {
+        align-items: center;
+    }
+}
+
+#native-header li:has(#large-pagpage-name), #native-header li:has(#large-pagpage-name) p
+{
+    min-width: 0;    /* A long title is cut, and does not push other items out of the header. */
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+#native-header #large-pagpage-name
+{
+    min-width: 0;    /* A long title ends with an ellipsis. */
+}
+
+#native-header #large-pagpage-name > p
+{
+    font-family: ¤HeaderFont¤;
+    font-weight: 600;
+}
+
+#native-header #large-pagpage-name > img
+{
+    height: 1.75rem;
+    filter: none;
+}
+
+#native-header #userAvatar
+{
+    width: 2.4rem;
+    height: 2.4rem;
+    margin: -0.8rem 0.35rem -0.8rem 0;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Posts */
+
+body div[id^="Content"] > :first-child
+{
+    margin-top: 0;
+}
+
+main a[href^="/Community/Tag/"]:link, main a[href^="/Community/Tag/"]:visited
+{
+    color: ¤TagColor¤;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+main a[href^="/Community/Tag/"]:hover
+{
+    color: ¤LinkColorHot¤;
+    text-decoration: underline;
+}
+
+body .footer:has(.authorInfo)
+{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+body .footer > a:has(.authorInfo)
+{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+}
+
+body .footer > a:has(.authorInfo):hover .author
+{
+    text-decoration: underline;
+}
+
+body .footer > a > img
+{
+    flex: none;
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    width: 78px;    /* A chip with four pins on each side */
+    padding: 0 7px;
+    border-radius: 0.3rem;
+    background: repeating-linear-gradient(transparent 0 4px, ¤PinColor¤ 4px 11px, transparent 11px 16px);
+}
+
+body .authorInfo > :is(.author, .created, .views)
+{
+    margin-left: 0;
+}
+
+body .authorInfo > .author
+{
+    color: ¤HeaderColor¤;
+    font-size: 1.05em;
+}
+
+body .authorInfo > :is(.created, .updated)
+{
+    color: ¤Blend(TextColor,BackgroundColor,0.25)¤;
+    font-size: 0.88em;
+    opacity: 1;
+}
+
+/* Views, replies and votes */
+
+body .authorInfo > :is(.views, .replies, .upvotes, .downvotes)
+{
+    display: inline-block;
+    margin: 0.35em 0.35em 0 0;
+    padding: 0.05em 0.5em;
+    font-variant-numeric: tabular-nums;
+    border: 1px solid ¤Alpha(LineColor,128)¤;
+    border-radius: 0.3rem;
+}
+
+body .authorInfo > .views
+{
+    padding-left: 0;
+    border-color: transparent;
+}
+
+/* Buttons below a post */
+
+body .footer > .toolbar
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    float: none;
+    margin: 0;
+}
+
+body .footer > .toolbar > button.unicodeChar
+{
+    width: 2.75rem;
+    height: 2.75rem;
+    --cap: ¤ButtonColor¤;    /* Push-buttons, as on a circuit board */
+    border-radius: 0.25rem;
+    background: radial-gradient(circle, var(--cap) 0 1.08rem, #14171A 1.1rem 1.18rem, #3D4349 1.2rem);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.45);
+}
+
+body .footer > .toolbar > button.unicodeChar:hover
+{
+    --cap: ¤PosSelectedColor¤;
+}
+
+body .footer > .toolbar > button.negButton
+{
+    --cap: ¤NegColor¤;
+}
+
+body .footer > .toolbar > button.negButton:hover
+{
+    --cap: ¤NegSelectedColor¤;
+}
+
+/* Replies */
+
+body fieldset.responses
+{
+    margin: 1.5em 0 0 0;
+    padding: 0 0 0 1.25em;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    border-left: 0.3rem solid var(--wire, ¤WireRed¤);    /* The wire continues to each reply. */
+    border-radius: 0 0 0 0.8rem;
+}
+
+body fieldset.responses > legend
+{
+    margin-left: 0;
+}
+
+body fieldset.responses > section
+{
+    margin: 1em 0;
+}
+
+body fieldset.responses > section
+{
+    position: relative;
+}
+
+body fieldset.responses > section::before
+{
+    content: "";
+    position: absolute;
+    top: 1.9rem;
+    left: -1.3rem;
+    width: 1.3rem;
+    height: 0.3rem;
+    background-color: var(--wire, ¤WireRed¤);
+}
+
+/* Tags of a post that is being written */
+
+body ul.Tags.withTags
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    margin: 0.5em 0;
+    padding: 0;
+}
+
+body ul.Tags > li
+{
+    float: none;
+    margin: 0;
+    padding: 0.2em 0.8em;
+    border: 1px solid ¤Alpha(TagColor,144)¤;
+    border-radius: 1em;
+    background-color: ¤BackgroundColor¤;
+    color: ¤TagColor¤;
+}
+
+body ul.Tags > li:hover
+{
+    border-color: ¤NegColor¤;
+    color: ¤NegColor¤;
+}
+
+body ul.Suggestion > li:hover
+{
+    border-color: ¤PosColor¤;
+}
+
+/* Forms */
+
+body .searchOptions
+{
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 2em;
+}
+
+body .searchOptions > p
+{
+    margin-right: 0;
+}
+
+body main:has(> * .searchOptions) input[type="search"], body main :is(#Title, #ReferenceLink, .titleInput)
+{
+    width: 100%;
+}
+
+body main textarea
+{
+    width: 100%;
+}
+
+body main .MarkdownEditorToolbar
+{
+    padding-bottom: 4px;
+    border-color: ¤LineColor¤;
+    background-color: ¤SurfaceColor¤;
+}
+
+body main .MarkdownEditorButton
+{
+    white-space: nowrap;    /* Some symbols consist of several characters. */
+}
+
+body main .MarkdownEditorToolbar + textarea
+{
+    margin-top: 0;
+}
+
+body main .MarkdownEditorToolbar + textarea:focus-visible
+{
+    outline-offset: 0;    /* The frame shall not touch the symbols of the toolbar. */
+}
+
+body .QuickLogin
+{
+    margin: 1.5em 0;
+    text-align: center;
+}
+
+body .QuickLogin img
+{
+    max-width: min(100%, 25rem);
+    height: auto;
+    border: 1px solid ¤Alpha(LineColor,144)¤;
+    border-radius: 0.3rem;
+}
+
+@media screen and (max-width: 900px)
+{
+    #native-header nav > div > #small-pagpage-name
+    {
+        flex: 1;
+        min-width: 0;
+        padding-inline: 1rem;
+        overflow: hidden;
+        text-align: center;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    #native-header nav > ul > li button + a    /* Ends before the arrow. */
+    {
+        max-width: calc(100% - 3.5rem);
+    }
+
+    #native-header nav > ul > li > a:has(#userAvatar)
+    {
+        display: flex;
+        align-items: center;
+    }
+
+    #native-header li:has(#large-pagpage-name)    /* The title is shown beside the button instead. */
+    {
+        display: none;
+    }
+
+    body:has(#native-header a[href="/Community/Index.md"]) > main
+    {
+        margin-top: 5.5rem;
+    }
+
+    body fieldset.responses
+    {
+        padding-left: 0.6em;
+    }
+
+    body fieldset.responses > section
+    {
+        padding: 0.8em 0.9em;
+    }
+}
+
+@media screen and (max-width: 600px)    /* Leaves room for replies to replies. */
+{
+    body fieldset.responses .footer > a:has(.authorInfo)
+    {
+        gap: 0.7rem;
+    }
+
+    body fieldset.responses .footer > a > img
+    {
+        zoom: 0.72;
+    }
+
+    body fieldset.responses fieldset.responses
+    {
+        margin-left: -0.3em;
+    }
+
+    body fieldset.responses fieldset.responses > section
+    {
+        padding-inline: 0.6em;
+    }
+}
+
+/* #endregion Community */
+
+@media (prefers-reduced-motion: reduce)
+{
+    *, *::before, *::after
+    {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* #region Print */
+
+@media print
+{
+    html
+    {
+        color-scheme: light;
+    }
+
+    #native-header, footer
+    {
+        display: none;    /* Fixed elements are repeated on each page, and cover text. */
+    }
+
+    html, body, section, main > section
+    {
+        background: none;
+        color: #000000;
+    }
+
+    body::before
+    {
+        display: none;
+    }
+
+    body > main, body:has(#native-header a[href="/Community/Index.md"]) > main
+    {
+        display: block;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .toolbar, .MarkdownEditorToolbar, button[id^="LoadMore"], ul.Suggestion
+    {
+        display: none !important;    /* Paper has no buttons. */
+    }
+
+    section, main > section, section section, .footnotes
+    {
+        position: static;
+        margin: 0 0 1em 0;
+        padding: 0 2px;
+        border: 0;
+        outline: 0;
+        box-shadow: none;
+    }
+
+    main > section
+    {
+        margin-bottom: 2.5em;
+    }
+
+    h1, h2, h3, h4, h5, h6
+    {
+        break-after: avoid;
+    }
+
+    tr, figure, blockquote, .footer:has(.authorInfo)
+    {
+        break-inside: avoid;
+    }
+
+    main section::before, main section::after
+    {
+        display: none !important;    /* Decorations around the sheets */
+    }
+
+    body hr:has(+ .footer)    /* The author stays with the post. */
+    {
+        break-before: avoid;
+        break-after: avoid;
+    }
+    button, input, input + label:before, legend, th, h1::after, hr, .footer img
+    {
+        -webkit-print-color-adjust: exact;    /* Light text needs its background. */
+        print-color-adjust: exact;
+    }
+}
+
+/* #endregion Print */

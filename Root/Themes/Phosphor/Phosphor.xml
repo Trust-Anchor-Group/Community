@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Theme id="Phosphor" xmlns="http://waher.se/Schema/Theme.xsd">
+	<Presentation>
+		<Title>Phosphor</Title>
+		<Thumbnail width="480" height="270">Phosphor.png</Thumbnail>
+	</Presentation>
+	<BasicProperties>
+		<CSSX>Phosphor.cssx</CSSX>
+		<TextColor>#F0D5A2</TextColor>
+		<BackgroundColor>#17110A</BackgroundColor>
+		<HeaderColor>#FFB938</HeaderColor>
+		<HeaderTextColor>#1B1206</HeaderTextColor>
+		<ButtonColor>#FFB938</ButtonColor>
+		<ButtonTextColor>#1B1206</ButtonTextColor>
+		<MenuTextColor>#FFCB66</MenuTextColor>
+		<InsertColor>#A9C95A48</InsertColor>
+		<DeleteColor>#FF6E4A50</DeleteColor>
+		<LinkColorUnvisited>#FFCE6B</LinkColorUnvisited>
+		<LinkColorVisited>#DDA25A</LinkColorVisited>
+		<LinkColorHot>#FFF0C8</LinkColorHot>
+		<FontFamily>"Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace</FontFamily>
+		<GraphBgColor>#1F170C</GraphBgColor>
+		<GraphFgColor>#FFCB66</GraphFgColor>
+	</BasicProperties>
+	<CustomProperties>
+		<Property name="PosColor" value="#F5C04E"/>
+		<Property name="PosSelectedColor" value="#FFDD94"/>
+		<Property name="NegColor" value="#FF8F6E"/>
+		<Property name="NegSelectedColor" value="#FFB59E"/>
+		<Property name="TagColor" value="#D9A441"/>
+		<Property name="DropDownColor" value="#241B0F"/>
+		<Property name="DropDownTextColor" value="#F6DBA6"/>
+		<Property name="RestrictionColor" value="#A34A28"/>
+		<Property name="PublishColor" value="#7A6A1E"/>
+		<Property name="EditorColor" value="#8A5A1E"/>
+		<Property name="PageColor" value="#0C0905"/>
+		<Property name="BannerColor" value="#0C0905"/>
+		<Property name="AccentColor" value="#FFB938"/>
+		<Property name="LineColor" value="#8F6D36"/>
+		<Property name="SurfaceColor" value="#211809"/>
+		<Property name="CodeColor" value="#0F0B05"/>
+		<Property name="HeaderFont" value='"Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace'/>
+		<Property name="CodeFont" value='"Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace'/>
+	</CustomProperties>
+	<BackgroundImages>
+	</BackgroundImages>
+	<BannerImages>
+	</BannerImages>
+</Theme>

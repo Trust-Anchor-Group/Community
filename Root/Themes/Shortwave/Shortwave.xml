@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Theme id="Shortwave" xmlns="http://waher.se/Schema/Theme.xsd">
+	<Presentation>
+		<Title>Shortwave</Title>
+		<Thumbnail width="480" height="270">Shortwave.png</Thumbnail>
+	</Presentation>
+	<BasicProperties>
+		<CSSX>Shortwave.cssx</CSSX>
+		<TextColor>#2A1C12</TextColor>
+		<BackgroundColor>#FCF5E4</BackgroundColor>
+		<HeaderColor>#6E2C14</HeaderColor>
+		<HeaderTextColor>#FFF8E6</HeaderTextColor>
+		<ButtonColor>#6E2C14</ButtonColor>
+		<ButtonTextColor>#FFF8E6</ButtonTextColor>
+		<MenuTextColor>#2F1D10</MenuTextColor>
+		<InsertColor>#4C9A5A44</InsertColor>
+		<DeleteColor>#D2402F3C</DeleteColor>
+		<LinkColorUnvisited>#0F5B67</LinkColorUnvisited>
+		<LinkColorVisited>#743A5E</LinkColorVisited>
+		<LinkColorHot>#B3261E</LinkColorHot>
+		<FontFamily>"Segoe UI", "Segoe UI Web Regular", "Helvetica Neue", Roboto, "Noto Sans", Arial, sans-serif</FontFamily>
+		<GraphBgColor>#FFFBF0</GraphBgColor>
+		<GraphFgColor>#2A1C12</GraphFgColor>
+	</BasicProperties>
+	<CustomProperties>
+		<Property name="PosColor" value="#2C652C"/>
+		<Property name="PosSelectedColor" value="#1F4A1F"/>
+		<Property name="NegColor" value="#AA231B"/>
+		<Property name="NegSelectedColor" value="#871812"/>
+		<Property name="TagColor" value="#7E4408"/>
+		<Property name="DropDownColor" value="#FCF5E4"/>
+		<Property name="DropDownTextColor" value="#2A1C12"/>
+		<Property name="RestrictionColor" value="#A8361C"/>
+		<Property name="PublishColor" value="#2C652C"/>
+		<Property name="EditorColor" value="#743A5E"/>
+		<Property name="PageColor" value="#4A2F1E"/>
+		<Property name="BannerColor" value="#F1D998"/>
+		<Property name="AccentColor" value="#D4281C"/>
+		<Property name="LineColor" value="#94794F"/>
+		<Property name="SurfaceColor" value="#F5EACF"/>
+		<Property name="CodeColor" value="#F5EACF"/>
+		<Property name="WoodColor" value="#33200F"/>
+		<Property name="BrassColor" value="#B98F45"/>
+		<Property name="HeaderFont" value='"Tw Cen MT", Futura, "Century Gothic", "URW Gothic", "Segoe UI", sans-serif'/>
+		<Property name="CodeFont" value='"Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace'/>
+	</CustomProperties>
+	<BackgroundImages>
+	</BackgroundImages>
+	<BannerImages>
+	</BannerImages>
+</Theme>

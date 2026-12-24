@@ -1,5 +1,10 @@
 ﻿<Module xmlns="http://waher.se/Schema/ModuleManifest.xsd">
 	<Content fileName="Community.config"/>
+	<Folder name="MCP">
+		<Folder name="Models">
+			<Content fileName="Community.mcp"/>
+		</Folder>
+	</Folder>
 	<Folder name="Root">
 		<Folder name="Community">
 			<Content fileName="Author.md"/>
@@ -44,6 +49,157 @@
 				<Content fileName="Upload.ws"/>
 				<Content fileName="VotePost.ws"/>
 				<Content fileName="VoteReply.ws"/>
+			</Folder>
+		</Folder>
+		<Folder name="Themes">
+			<Folder name="AuctionHouse">
+				<Content fileName="AuctionHouse.cssx"/>
+				<Content fileName="AuctionHouse.png"/>
+				<Content fileName="AuctionHouse.xml"/>
+				<Content fileName="Emblem.svg"/>
+				<Content fileName="Flourish.svg"/>
+				<Content fileName="Fringe.svg"/>
+			</Folder>
+			<Folder name="Beehive">
+				<Content fileName="Beehive.cssx"/>
+				<Content fileName="Beehive.png"/>
+				<Content fileName="Beehive.xml"/>
+				<Content fileName="Cells.svg"/>
+				<Content fileName="Comb.svg"/>
+				<Content fileName="Edge.svg"/>
+				<Content fileName="Emblem.svg"/>
+			</Folder>
+			<Folder name="Breadboard">
+				<Content fileName="Breadboard.cssx"/>
+				<Content fileName="Breadboard.png"/>
+				<Content fileName="Breadboard.xml"/>
+				<Content fileName="Emblem.svg"/>
+				<Content fileName="Holes.svg"/>
+				<Content fileName="Pins.svg"/>
+			</Folder>
+			<Folder name="Candlestick">
+				<Content fileName="Candles.svg"/>
+				<Content fileName="Candlestick.cssx"/>
+				<Content fileName="Candlestick.png"/>
+				<Content fileName="Candlestick.xml"/>
+				<Content fileName="Chart.svg"/>
+				<Content fileName="Emblem.svg"/>
+			</Folder>
+			<Folder name="Cargo">
+				<Content fileName="Boxes.svg"/>
+				<Content fileName="Cargo.cssx"/>
+				<Content fileName="Cargo.png"/>
+				<Content fileName="Cargo.xml"/>
+				<Content fileName="Crane.svg"/>
+				<Content fileName="Emblem.svg"/>
+			</Folder>
+			<Folder name="Clockwork">
+				<Content fileName="Clockwork.cssx"/>
+				<Content fileName="Clockwork.png"/>
+				<Content fileName="Clockwork.xml"/>
+				<Content fileName="Emblem.svg"/>
+				<Content fileName="Gear.svg"/>
+				<Content fileName="Rack.svg"/>
+			</Folder>
+			<Folder name="ClosingBell">
+				<Content fileName="ClosingBell.cssx"/>
+				<Content fileName="ClosingBell.png"/>
+				<Content fileName="ClosingBell.xml"/>
+				<Content fileName="Emblem.svg"/>
+				<Content fileName="Tape.svg"/>
+			</Folder>
+			<Folder name="DoubleEntry">
+				<Content fileName="DoubleEntry.cssx"/>
+				<Content fileName="DoubleEntry.png"/>
+				<Content fileName="DoubleEntry.xml"/>
+				<Content fileName="Emblem.svg"/>
+			</Folder>
+			<Folder name="FlightDeck">
+				<Content fileName="Emblem.svg"/>
+				<Content fileName="FlightDeck.cssx"/>
+				<Content fileName="FlightDeck.png"/>
+				<Content fileName="FlightDeck.xml"/>
+				<Content fileName="Horizon.svg"/>
+				<Content fileName="Tape.svg"/>
+			</Folder>
+			<Folder name="HeatMap">
+				<Content fileName="Emblem.svg"/>
+				<Content fileName="HeatMap.cssx"/>
+				<Content fileName="HeatMap.png"/>
+				<Content fileName="HeatMap.xml"/>
+			</Folder>
+			<Folder name="LaunchPad">
+				<Content fileName="Dusk.svg"/>
+				<Content fileName="Emblem.svg"/>
+				<Content fileName="LaunchPad.cssx"/>
+				<Content fileName="LaunchPad.png"/>
+				<Content fileName="LaunchPad.xml"/>
+				<Content fileName="Trail.svg"/>
+			</Folder>
+			<Folder name="Litmus">
+				<Content fileName="Drops.svg"/>
+				<Content fileName="Emblem.svg"/>
+				<Content fileName="Litmus.cssx"/>
+				<Content fileName="Litmus.png"/>
+				<Content fileName="Litmus.xml"/>
+			</Folder>
+			<Folder name="MarbleHall">
+				<Content fileName="Emblem.svg"/>
+				<Content fileName="Inlay.svg"/>
+				<Content fileName="Marble.svg"/>
+				<Content fileName="MarbleHall.cssx"/>
+				<Content fileName="MarbleHall.png"/>
+				<Content fileName="MarbleHall.xml"/>
+				<Content fileName="Verde.svg"/>
+			</Folder>
+			<Folder name="MetroLine">
+				<Content fileName="Emblem.svg"/>
+				<Content fileName="MetroLine.cssx"/>
+				<Content fileName="MetroLine.png"/>
+				<Content fileName="MetroLine.xml"/>
+			</Folder>
+			<Folder name="Mint">
+				<Content fileName="Coins.svg"/>
+				<Content fileName="Emblem.svg"/>
+				<Content fileName="Mint.cssx"/>
+				<Content fileName="Mint.png"/>
+				<Content fileName="Mint.xml"/>
+				<Content fileName="Row.svg"/>
+			</Folder>
+			<Folder name="Phosphor">
+				<Content fileName="Emblem.svg"/>
+				<Content fileName="Phosphor.cssx"/>
+				<Content fileName="Phosphor.png"/>
+				<Content fileName="Phosphor.xml"/>
+			</Folder>
+			<Folder name="PiggyBank">
+				<Content fileName="Coin.svg"/>
+				<Content fileName="Emblem.svg"/>
+				<Content fileName="PiggyBank.cssx"/>
+				<Content fileName="PiggyBank.png"/>
+				<Content fileName="PiggyBank.xml"/>
+			</Folder>
+			<Folder name="Pinstripe">
+				<Content fileName="Emblem.svg"/>
+				<Content fileName="Pinstripe.cssx"/>
+				<Content fileName="Pinstripe.png"/>
+				<Content fileName="Pinstripe.xml"/>
+			</Folder>
+			<Folder name="Shortwave">
+				<Content fileName="Dial.svg"/>
+				<Content fileName="Emblem.svg"/>
+				<Content fileName="Shortwave.cssx"/>
+				<Content fileName="Shortwave.png"/>
+				<Content fileName="Shortwave.xml"/>
+				<Content fileName="Wood.svg"/>
+			</Folder>
+			<Folder name="SolarFarm">
+				<Content fileName="Cells.svg"/>
+				<Content fileName="Emblem.svg"/>
+				<Content fileName="Field.svg"/>
+				<Content fileName="SolarFarm.cssx"/>
+				<Content fileName="SolarFarm.png"/>
+				<Content fileName="SolarFarm.xml"/>
 			</Folder>
 		</Folder>
 	</Folder>

@@ -21,6 +21,40 @@ package using the following information:
 | Installation key | `lvjLkLgB9hZHQlMDefA0kKGyUz4wRdp/naej/k7NWoERjN1NomKIEWepmyBC4BV6PRQzuFDQ9x4Ace9537c7f09aef76f6b3efc53f0cf132` |
 | More Information |                                                                                                                |
 
+## Themes
+
+The package also contains twenty themes, made for communities of different kinds. As with other themes, all web pages on the Neuron can use
+them, not only the pages of the Community service.
+
+| Theme                                                      | Made for                                           | Appearance                                                  |
+|:-----------------------------------------------------------|:---------------------------------------------------|:------------------------------------------------------------|
+| [Breadboard](Root/Themes/Breadboard/Breadboard.png)        | Electronics, sensors, makers and technical support | Ivory board with holes, and wires in five colors            |
+| [Phosphor](Root/Themes/Phosphor/Phosphor.png)              | Administrators, operators, logs and script         | Amber letters on a dark terminal                            |
+| [Metro Line](Root/Themes/MetroLine/MetroLine.png)          | Road maps, releases, and users of a product        | Posts are stations on a line, and replies stops on a branch |
+| [Litmus](Root/Themes/Litmus/Litmus.png)                    | Research, testing and methods                      | White paper, violet ink, and the colors of the pH scale     |
+| [Shortwave](Root/Themes/Shortwave/Shortwave.png)           | Radio, antennas and networks                       | Walnut cabinet with a lit dial                              |
+| [Beehive](Root/Themes/Beehive/Beehive.png)                 | Open source and volunteers                         | Honey, wax and hexagons                                     |
+| [Flight Deck](Root/Themes/FlightDeck/FlightDeck.png)       | Drones, aviation and operations in real time       | Dark panels, instruments, and an artificial horizon         |
+| [Clockwork](Root/Themes/Clockwork/Clockwork.png)           | Automation, robotics and precision mechanics       | Enamel, blued steel, and gears of brass                     |
+| [Heat Map](Root/Themes/HeatMap/HeatMap.png)                | Sensors, measurements and data analysis            | Dark indigo, and the colors of a thermal camera             |
+| [Solar Farm](Root/Themes/SolarFarm/SolarFarm.png)          | Energy, climate and sustainable building           | Sun, green fields and blue panels                           |
+| [Candlestick](Root/Themes/Candlestick/Candlestick.png)     | Traders, analysts, markets and risk                | Dark chart with green and red candles                       |
+| [Marble Hall](Root/Themes/MarbleHall/MarbleHall.png)       | Banks, foundations, funds and cooperatives         | Light and green marble, with fine lines of brass            |
+| [Double Entry](Root/Themes/DoubleEntry/DoubleEntry.png)    | Accounting, tax and auditing                       | Ledger sheets on green-bar paper                            |
+| [Mint](Root/Themes/Mint/Mint.png)                          | Tokens, payments and digital wallets               | Fresh green, and coins of copper                            |
+| [Piggy Bank](Root/Themes/PiggyBank/PiggyBank.png)          | Savings, personal finance and families             | Soft pink and round shapes                                  |
+| [Closing Bell](Root/Themes/ClosingBell/ClosingBell.png)    | News, analysis and long texts                      | Apricot newspaper with a punched tape                       |
+| [Pinstripe](Root/Themes/Pinstripe/Pinstripe.png)           | Partners, customers and professional networks      | Navy cloth and a burgundy tie                               |
+| [Launch Pad](Root/Themes/LaunchPad/LaunchPad.png)          | Start-ups, founders and crowdfunding               | A rocket that leaves the ground at dusk                     |
+| [Cargo](Root/Themes/Cargo/Cargo.png)                       | Transport, trade and supply chains                 | Containers in four colors below a crane                     |
+| [Auction House](Root/Themes/AuctionHouse/AuctionHouse.png) | Collectors, unique tokens, art and valuables       | Red velvet and gilded frames                                |
+
+You select a theme on the *Theme* page (`/Settings/Theme.md`) of the Neuron. If the Neuron has alternative domain names, each domain can
+have its own theme. Open the page using the domain name whose theme you want to change. Since each domain also has its own posts, one
+Neuron can host several communities that look different.
+
+**Note**: The Neuron only searches for themes when it starts. Restart it after installing the package, to be able to select the new themes.
+
 ## Development
 
 The community service runs on any [IoT Gateway Host](https://github.com/PeterWaher/IoTGateway). This includes the
@@ -43,6 +77,9 @@ Example:
 You will also need to copy the `Community.config` file to the Program Data folder of the gateway, to initialize the database, 
 indexes and full-text-search functions, and then restart the gateway. This configuration file contains initialization script
 that needs to be executed before the service can function properly.
+
+Themes are not found through file folder references. To test a theme during development, copy its folder from `Root\Themes` to the
+`Root\Themes` folder in the Program Data folder of the gateway, and then restart the gateway.
 
 ## Solution File
 

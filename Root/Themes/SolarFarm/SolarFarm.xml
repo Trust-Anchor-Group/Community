@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Theme id="SolarFarm" xmlns="http://waher.se/Schema/Theme.xsd">
+	<Presentation>
+		<Title>Solar Farm</Title>
+		<Thumbnail width="480" height="270">SolarFarm.png</Thumbnail>
+	</Presentation>
+	<BasicProperties>
+		<CSSX>SolarFarm.cssx</CSSX>
+		<TextColor>#1C2B33</TextColor>
+		<BackgroundColor>#FFFFFF</BackgroundColor>
+		<HeaderColor>#12395F</HeaderColor>
+		<HeaderTextColor>#FFFFFF</HeaderTextColor>
+		<ButtonColor>#1F6B3A</ButtonColor>
+		<ButtonTextColor>#FFFFFF</ButtonTextColor>
+		<MenuTextColor>#FFFFFF</MenuTextColor>
+		<InsertColor>#3FA45A40</InsertColor>
+		<DeleteColor>#DE4B3B38</DeleteColor>
+		<LinkColorUnvisited>#0A5C9E</LinkColorUnvisited>
+		<LinkColorVisited>#6A4A94</LinkColorVisited>
+		<LinkColorHot>#A84B08</LinkColorHot>
+		<FontFamily>"Segoe UI", "Segoe UI Web Regular", "Helvetica Neue", Roboto, "Noto Sans", Arial, sans-serif</FontFamily>
+		<GraphBgColor>#FFFFFF</GraphBgColor>
+		<GraphFgColor>#1C2B33</GraphFgColor>
+	</BasicProperties>
+	<CustomProperties>
+		<Property name="PosColor" value="#1F6B3A"/>
+		<Property name="PosSelectedColor" value="#154C29"/>
+		<Property name="NegColor" value="#B5371F"/>
+		<Property name="NegSelectedColor" value="#8C2815"/>
+		<Property name="TagColor" value="#7A5000"/>
+		<Property name="DropDownColor" value="#FFFFFF"/>
+		<Property name="DropDownTextColor" value="#1C2B33"/>
+		<Property name="RestrictionColor" value="#A8401C"/>
+		<Property name="PublishColor" value="#1F6B3A"/>
+		<Property name="EditorColor" value="#6A4A94"/>
+		<Property name="PageColor" value="#CDE5F2"/>
+		<Property name="BannerColor" value="#10294A"/>
+		<Property name="AccentColor" value="#F7B500"/>
+		<Property name="LineColor" value="#7C97A6"/>
+		<Property name="SurfaceColor" value="#EEF6FA"/>
+		<Property name="CodeColor" value="#F0F6F9"/>
+		<Property name="FieldColor" value="#8DBB5A"/>
+		<Property name="CellColor" value="#17396A"/>
+		<Property name="HeaderFont" value='"Gill Sans", "Gill Sans Nova", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif'/>
+		<Property name="CodeFont" value='"Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace'/>
+	</CustomProperties>
+	<BackgroundImages>
+	</BackgroundImages>
+	<BannerImages>
+	</BannerImages>
+</Theme>

@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Theme id="FlightDeck" xmlns="http://waher.se/Schema/Theme.xsd">
+	<Presentation>
+		<Title>Flight Deck</Title>
+		<Thumbnail width="480" height="270">FlightDeck.png</Thumbnail>
+	</Presentation>
+	<BasicProperties>
+		<CSSX>FlightDeck.cssx</CSSX>
+		<TextColor>#E2E9EE</TextColor>
+		<BackgroundColor>#20272D</BackgroundColor>
+		<HeaderColor>#F4F7F9</HeaderColor>
+		<HeaderTextColor>#161B1F</HeaderTextColor>
+		<ButtonColor>#7FD3F2</ButtonColor>
+		<ButtonTextColor>#0E1A20</ButtonTextColor>
+		<MenuTextColor>#F2F6F8</MenuTextColor>
+		<InsertColor>#3CCF7A44</InsertColor>
+		<DeleteColor>#FF6B5A50</DeleteColor>
+		<LinkColorUnvisited>#7FD3F2</LinkColorUnvisited>
+		<LinkColorVisited>#D7A6FF</LinkColorVisited>
+		<LinkColorHot>#FFD24A</LinkColorHot>
+		<FontFamily>"Segoe UI", "Segoe UI Web Regular", "Helvetica Neue", Roboto, "Noto Sans", Arial, sans-serif</FontFamily>
+		<GraphBgColor>#171C21</GraphBgColor>
+		<GraphFgColor>#E2E9EE</GraphFgColor>
+	</BasicProperties>
+	<CustomProperties>
+		<Property name="PosColor" value="#62E08D"/>
+		<Property name="PosSelectedColor" value="#9BEFB6"/>
+		<Property name="NegColor" value="#FF8F7E"/>
+		<Property name="NegSelectedColor" value="#FFB9AD"/>
+		<Property name="TagColor" value="#FFC24A"/>
+		<Property name="DropDownColor" value="#2A333A"/>
+		<Property name="DropDownTextColor" value="#EEF3F6"/>
+		<Property name="RestrictionColor" value="#B0432F"/>
+		<Property name="PublishColor" value="#1F7A48"/>
+		<Property name="EditorColor" value="#7A4FB0"/>
+		<Property name="PageColor" value="#11161A"/>
+		<Property name="BannerColor" value="#14191D"/>
+		<Property name="AccentColor" value="#FF9F1C"/>
+		<Property name="LineColor" value="#71838F"/>
+		<Property name="SurfaceColor" value="#29323A"/>
+		<Property name="CodeColor" value="#161C20"/>
+		<Property name="HorizonSky" value="#3C8FD0"/>
+		<Property name="HorizonGround" value="#8A5A2B"/>
+		<Property name="HeaderFont" value='B612, Verdana, "DejaVu Sans", "Segoe UI", sans-serif'/>
+		<Property name="CodeFont" value='"Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace'/>
+	</CustomProperties>
+	<BackgroundImages>
+	</BackgroundImages>
+	<BannerImages>
+	</BannerImages>
+</Theme>

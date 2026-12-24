@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Theme id="Clockwork" xmlns="http://waher.se/Schema/Theme.xsd">
+	<Presentation>
+		<Title>Clockwork</Title>
+		<Thumbnail width="480" height="270">Clockwork.png</Thumbnail>
+	</Presentation>
+	<BasicProperties>
+		<CSSX>Clockwork.cssx</CSSX>
+		<TextColor>#22262E</TextColor>
+		<BackgroundColor>#FFFEFA</BackgroundColor>
+		<HeaderColor>#1F3B6B</HeaderColor>
+		<HeaderTextColor>#FFFFFF</HeaderTextColor>
+		<ButtonColor>#1F3B6B</ButtonColor>
+		<ButtonTextColor>#FFFFFF</ButtonTextColor>
+		<MenuTextColor>#F5E9CF</MenuTextColor>
+		<InsertColor>#4C9A5A40</InsertColor>
+		<DeleteColor>#C4453A38</DeleteColor>
+		<LinkColorUnvisited>#1B57A0</LinkColorUnvisited>
+		<LinkColorVisited>#6D3F86</LinkColorVisited>
+		<LinkColorHot>#A8321F</LinkColorHot>
+		<FontFamily>"Segoe UI", "Segoe UI Web Regular", "Helvetica Neue", Roboto, "Noto Sans", Arial, sans-serif</FontFamily>
+		<GraphBgColor>#FFFFFF</GraphBgColor>
+		<GraphFgColor>#22262E</GraphFgColor>
+	</BasicProperties>
+	<CustomProperties>
+		<Property name="PosColor" value="#286542"/>
+		<Property name="PosSelectedColor" value="#1B4A2F"/>
+		<Property name="NegColor" value="#A8321F"/>
+		<Property name="NegSelectedColor" value="#7F2416"/>
+		<Property name="TagColor" value="#75500F"/>
+		<Property name="DropDownColor" value="#FFFDF5"/>
+		<Property name="DropDownTextColor" value="#22262E"/>
+		<Property name="RestrictionColor" value="#9A3A1C"/>
+		<Property name="PublishColor" value="#286542"/>
+		<Property name="EditorColor" value="#6D3F86"/>
+		<Property name="PageColor" value="#DFD9CA"/>
+		<Property name="BannerColor" value="#17233A"/>
+		<Property name="AccentColor" value="#B98A35"/>
+		<Property name="LineColor" value="#94886B"/>
+		<Property name="SurfaceColor" value="#F6F1E4"/>
+		<Property name="CodeColor" value="#F6F1E4"/>
+		<Property name="BrassLight" value="#E9CB86"/>
+		<Property name="BrassDark" value="#8A6420"/>
+		<Property name="HeaderFont" value='"Bodoni MT", "Bodoni 72", Didot, "Playfair Display", "Times New Roman", serif'/>
+		<Property name="CodeFont" value='"Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace'/>
+	</CustomProperties>
+	<BackgroundImages>
+	</BackgroundImages>
+	<BannerImages>
+	</BannerImages>
+</Theme>

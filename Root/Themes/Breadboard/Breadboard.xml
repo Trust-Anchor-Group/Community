@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Theme id="Breadboard" xmlns="http://waher.se/Schema/Theme.xsd">
+	<Presentation>
+		<Title>Breadboard</Title>
+		<Thumbnail width="480" height="270">Breadboard.png</Thumbnail>
+	</Presentation>
+	<BasicProperties>
+		<CSSX>Breadboard.cssx</CSSX>
+		<TextColor>#20242A</TextColor>
+		<BackgroundColor>#FFFFFF</BackgroundColor>
+		<HeaderColor>#1D2A3A</HeaderColor>
+		<HeaderTextColor>#FFFFFF</HeaderTextColor>
+		<ButtonColor>#1B57A8</ButtonColor>
+		<ButtonTextColor>#FFFFFF</ButtonTextColor>
+		<MenuTextColor>#F3F3EE</MenuTextColor>
+		<InsertColor>#2FA36B40</InsertColor>
+		<DeleteColor>#E0463A3C</DeleteColor>
+		<LinkColorUnvisited>#1553A6</LinkColorUnvisited>
+		<LinkColorVisited>#7A3B8F</LinkColorVisited>
+		<LinkColorHot>#C2271C</LinkColorHot>
+		<FontFamily>"Segoe UI", "Segoe UI Web Regular", "Helvetica Neue", Roboto, "Noto Sans", Arial, sans-serif</FontFamily>
+		<GraphBgColor>#FFFFFF</GraphBgColor>
+		<GraphFgColor>#20242A</GraphFgColor>
+	</BasicProperties>
+	<CustomProperties>
+		<Property name="PosColor" value="#1A6D35"/>
+		<Property name="PosSelectedColor" value="#14542A"/>
+		<Property name="NegColor" value="#B8231A"/>
+		<Property name="NegSelectedColor" value="#961A11"/>
+		<Property name="TagColor" value="#8F4A00"/>
+		<Property name="DropDownColor" value="#26292D"/>
+		<Property name="DropDownTextColor" value="#F3F3EE"/>
+		<Property name="RestrictionColor" value="#B0281E"/>
+		<Property name="PublishColor" value="#1A6D35"/>
+		<Property name="EditorColor" value="#6A3FA0"/>
+		<Property name="PageColor" value="#E6E2D5"/>
+		<Property name="BannerColor" value="#1D2023"/>
+		<Property name="AccentColor" value="#D9352A"/>
+		<Property name="LineColor" value="#8C8674"/>
+		<Property name="SurfaceColor" value="#F5F3EB"/>
+		<Property name="CodeColor" value="#F5F3EB"/>
+		<Property name="WireRed" value="#D9352A"/>
+		<Property name="WireBlue" value="#2C6FD1"/>
+		<Property name="WireYellow" value="#F2B705"/>
+		<Property name="WireGreen" value="#2E9B57"/>
+		<Property name="WireOrange" value="#EE7A1B"/>
+		<Property name="PinColor" value="#B9BEC4"/>
+		<Property name="HeaderFont" value='Bahnschrift, "DIN Alternate", "Roboto Condensed", "Segoe UI", Arial, sans-serif'/>
+		<Property name="CodeFont" value='"Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace'/>
+	</CustomProperties>
+	<BackgroundImages>
+	</BackgroundImages>
+	<BannerImages>
+	</BannerImages>
+</Theme>
