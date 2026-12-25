@@ -882,6 +882,92 @@ fieldset > legend
 
 /* #endregion Forms */
 
+/* #region Nesting */
+
+/* Sections, tables and fieldsets can be nested to any depth: a box on the color of the sheet gets the color of a nested section, and a box on that color gets the color of the sheet. */
+
+/* --surface tells what the contents of a box are placed on: a sheet, a tint (the color of a nested section), a frame (a table or fieldset directly on a sheet), or an inset (a table or fieldset with the color of a sheet). */
+
+section
+{
+    --surface: sheet;
+}
+
+section section
+{
+    --surface: tint;
+}
+
+table, fieldset
+{
+    --surface: frame;
+}
+
+@media screen
+{
+    /* Browsers that cannot compare the style of the surrounding box only have the third and the fourth level. */
+
+    body :where(section section) section
+    {
+        background-color: ¤BackgroundColor¤;
+    }
+
+    body :where(section section) table
+    {
+        background-color: ¤BackgroundColor¤;
+        color: ¤TextColor¤;
+    }
+
+    body :where(section section section) section
+    {
+        background-color: ¤SurfaceColor¤;
+    }
+
+    /* Other browsers have any number of levels. */
+
+    @container not style(--surface: tint)
+    {
+        body section section
+        {
+            background-color: ¤SurfaceColor¤;
+            --surface: tint;
+        }
+    }
+
+    @container style(--surface: tint)
+    {
+        body section
+        {
+            background-color: ¤BackgroundColor¤;
+            --surface: sheet;
+        }
+
+        body table, body fieldset
+        {
+            background-color: ¤BackgroundColor¤;
+            color: ¤TextColor¤;
+            --surface: inset;
+        }
+    }
+
+    @container style(--surface: frame) or style(--surface: inset)
+    {
+        body table, body fieldset
+        {
+            background-color: ¤SurfaceColor¤;
+            color: ¤TextColor¤;
+            --surface: tint;
+        }
+
+        tbody > tr:nth-child(even):not([class]) > td
+        {
+            --surface: tint;    /* The color of these rows is close to the color of a nested section. Rows with a class can have a color of their own. */
+        }
+    }
+}
+
+/* #endregion Nesting */
+
 /* #region Messages */
 
 body .error

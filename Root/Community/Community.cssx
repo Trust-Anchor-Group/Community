@@ -282,6 +282,7 @@ input#Strict + label
 	border-bottom: 0;
 	border-radius: 0;
 	background-color: transparent;
+	--surface: inherit;	/* The box is not seen, so replies to replies get every other color in themes that have a rule for nesting. */
 	padding: 0;
 	margin-bottom: 0;
 }
