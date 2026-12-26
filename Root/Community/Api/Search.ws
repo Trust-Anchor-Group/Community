@@ -37,7 +37,7 @@ if !GW.HttpServer.TryGetFileName(ItemResource,ItemFileName) then ServiceUnavaila
 		Request.Session[ItemVariable]:=Item;
 		{
 			"objectId":Item.ObjectId,
-			"html":MarkdownToHtml("{{Variables[' MarkdownSettings '].AllowInlineScript:=false;LoadMarkdown(ItemFileName)}}")
+			"html":MarkdownToHtml("{{Variables[' MarkdownSettings '].AllowInlineScript:=false;Variables[' MarkdownSettings '].AllowScriptTag:=false;LoadMarkdown(ItemFileName)}}")
 		}
 	)
 	else

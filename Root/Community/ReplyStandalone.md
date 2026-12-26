@@ -9,7 +9,10 @@ Master: /Community/Master.md
 <div id="{{if exists(Request) and UrlDecode(Request.Header.Resource) like "(?i).*(Post|Reply)[^/]*e\\.md.*" then NotFound("Page not found.");ReplyId:=Reply.ObjectId}}">
 <div id="Content{{ReplyId}}">
 
-{{Reply.Markdown}}
+{{TextSettings:=Create(Waher.Content.Markdown.MarkdownSettings);
+TextSettings.AllowHtml:=false;
+TextSettings.AllowInlineScript:=false;
+Waher.Content.Markdown.MarkdownDocument.CreateAsync("BodyOnly: 1\r\nAllowScriptTag: false\r\n\r\n"+Reply.Markdown,TextSettings,[]).GenerateMarkdown(true)}}
 
 </div>
 <hr/>

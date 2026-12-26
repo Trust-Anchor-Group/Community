@@ -51,8 +51,9 @@ while !empty(ParentId) do
 		ParentId:=null;
 );
 
-Html:=MarkdownToHtml("{{Variables[' MarkdownSettings '].AllowInlineScript:=false;PText}}");
+Html:=MarkdownToHtml("{{Variables[' MarkdownSettings '].AllowInlineScript:=false;Variables[' MarkdownSettings '].AllowScriptTag:=false;PText}}");
 Variables[" MarkdownSettings "].AllowInlineScript:=true;
+Variables[" MarkdownSettings "].AllowScriptTag:=true;
 
 Event:=
 {

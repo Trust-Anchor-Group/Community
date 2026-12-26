@@ -68,7 +68,7 @@ if GW.HttpServer.TryGetFileName("/Community/ReplyInline.md",ReplyFileName) then
 		"ObjectId":Reply.ObjectId,
 		"PostId":Post.ObjectId,
 		"ParentChain":ParentChain,
-		"Html":MarkdownToHtml("{{Variables[' MarkdownSettings '].AllowInlineScript:=false;LoadMarkdown(ReplyFileName)}}")
+		"Html":MarkdownToHtml("{{Variables[' MarkdownSettings '].AllowInlineScript:=false;Variables[' MarkdownSettings '].AllowScriptTag:=false;LoadMarkdown(ReplyFileName)}}")
 	};
 
 	PushEvent("/Community/Index.md","ReplyCreated",Event);

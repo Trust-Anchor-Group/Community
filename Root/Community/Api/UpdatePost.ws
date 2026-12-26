@@ -103,8 +103,9 @@ LogNotice("Community post updated.\r\n\r\n"+Result,
 	"URL":FullLink
 });
 
-Html:=MarkdownToHtml("{{Variables[' MarkdownSettings '].AllowInlineScript:=false;Result}}");
+Html:=MarkdownToHtml("{{Variables[' MarkdownSettings '].AllowInlineScript:=false;Variables[' MarkdownSettings '].AllowScriptTag:=false;Result}}");
 Variables[" MarkdownSettings "].AllowInlineScript:=true;
+Variables[" MarkdownSettings "].AllowScriptTag:=true;
 
 Event:=
 {

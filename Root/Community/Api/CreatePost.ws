@@ -93,7 +93,7 @@ LogNotice("Community post added.\r\n\r\n"+Result,
 PostFileName:=null;
 if GW.HttpServer.TryGetFileName("/Community/PostInline.md",PostFileName) then
 (
-	Html:=MarkdownToHtml("{{Variables[' MarkdownSettings '].AllowInlineScript:=false;LoadMarkdown(PostFileName)}}");
+	Html:=MarkdownToHtml("{{Variables[' MarkdownSettings '].AllowInlineScript:=false;Variables[' MarkdownSettings '].AllowScriptTag:=false;LoadMarkdown(PostFileName)}}");
 
 	Event:=
 	{

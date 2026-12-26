@@ -26,6 +26,7 @@ LoadMore:=count(Posts)=N;
 PageSettings:=Variables[" MarkdownSettings "];
 PostSettings:=Create(Waher.Content.Markdown.MarkdownSettings,PageSettings.EmojiSource,false,Variables);
 PostSettings.AllowInlineScript:=false;
+PostSettings.AllowScriptTag:=false;
 PostSettings.HttpxProxy:=PageSettings.HttpxProxy;
 PostSettings.LocalHttpxResourcePath:=PageSettings.LocalHttpxResourcePath;
 PostDocs:=[foreach Post in Posts do (Waher.Content.Markdown.MarkdownDocument.CreateAsync(System.IO.File.ReadAllText(PostFileName),PostSettings,[]) ??? "Unable to show this post.")];

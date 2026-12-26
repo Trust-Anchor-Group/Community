@@ -1,7 +1,10 @@
 ﻿<div id="{{if exists(Request) and UrlDecode(Request.Header.Resource) like "(?i).*(Post|Reply)[^/]*e\\.md.*" then NotFound("Page not found.");PostId:=Str(Post.ObjectId);PostId:=Contains(PostId,":") ? Before(PostId,":") : PostId}}">
 <div id="Content{{PostId}}">
 
-{{Post.Markdown}}
+{{TextSettings:=Create(Waher.Content.Markdown.MarkdownSettings);
+TextSettings.AllowHtml:=false;
+TextSettings.AllowInlineScript:=false;
+Waher.Content.Markdown.MarkdownDocument.CreateAsync("BodyOnly: 1\r\nAllowScriptTag: false\r\n\r\n"+Post.Markdown,TextSettings,[]).GenerateMarkdown(true)}}
 
 </div>
 <hr/>

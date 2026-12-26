@@ -78,6 +78,7 @@ if !GW.HttpServer.TryGetFileName(empty(PLink) ? "/Community/ReplyInline.md" : "/
 PageSettings:=Variables[" MarkdownSettings "];
 InlineSettings:=Create(Waher.Content.Markdown.MarkdownSettings,PageSettings.EmojiSource,false,Variables);
 InlineSettings.AllowInlineScript:=false;
+InlineSettings.AllowScriptTag:=false;
 InlineSettings.HttpxProxy:=PageSettings.HttpxProxy;
 InlineSettings.LocalHttpxResourcePath:=PageSettings.LocalHttpxResourcePath;
 InlineDoc:=Waher.Content.Markdown.MarkdownDocument.CreateAsync(System.IO.File.ReadAllText(InlineFileName),InlineSettings,[]);

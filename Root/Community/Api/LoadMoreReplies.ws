@@ -28,7 +28,7 @@ LoadMore:=count(Replies)=PMaxCount;
 	"replies":[foreach Reply in Replies do
 		(
 			{
-				"html":MarkdownToHtml("{{Variables[' MarkdownSettings '].AllowInlineScript:=false;LoadMarkdown(ReplyFileName)}}"),
+				"html":MarkdownToHtml("{{Variables[' MarkdownSettings '].AllowInlineScript:=false;Variables[' MarkdownSettings '].AllowScriptTag:=false;LoadMarkdown(ReplyFileName)}}"),
 				"userName":Reply.UserName,
 				"created":Str(Reply.Created),
 				"updated":Str(Reply.Updated),
