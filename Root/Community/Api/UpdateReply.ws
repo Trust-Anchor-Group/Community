@@ -1,11 +1,14 @@
 AuthenticateSession(Request,"QuickLoginUser");
 
+ScriptFileName:=null;
+if !Waher.IoTGateway.Gateway.HttpServer.TryGetFileName("/Community/Community.script",true,ScriptFileName) then ServiceUnavailable("Community Service not available.");
+eval(LoadFile(ScriptFileName,"text/plain"));
+CommunityCheckRequest(Request);
+
 ({
 	"objectId":Required(Str(PObjectId)),
 	"text":Required(Str(PText))
 }:=Posted) ??? BadRequest("Invalid request.");
-
-if empty(PText) then BadRequest("Empty text not permitted.");
 
 BareJid:=QuickLoginUser.Properties.JID;
 if empty(BareJid) then BadRequest("User lacks a proper JID in the identity.");
@@ -19,12 +22,7 @@ if Reply.BareJid!=BareJid then Forbidden("You can only update your own replies."
 Post:=select top 1 * from Community_Posts where Link=Reply.Link;
 if !exists(Post) then NotFound("Post not found.");
 
-Markdown:="BodyOnly: 1\r\nAllowScriptTag: false\r\n\r\n"+PText;
-Settings:=Create(Waher.Content.Markdown.MarkdownSettings);
-Settings.AllowHtml:=false;
-Settings.AllowInlineScript:=false;
-Doc:=Waher.Content.Markdown.MarkdownDocument.CreateAsync(Markdown,Settings,[]);
-PText:=Doc.GenerateMarkdown(true);
+PText:=CommunityPrepareText(PText,50000);
 
 TP:=NowUtc;
 update Community_Replies
@@ -51,9 +49,7 @@ while !empty(ParentId) do
 		ParentId:=null;
 );
 
-Html:=MarkdownToHtml("{{Variables[' MarkdownSettings '].AllowInlineScript:=false;Variables[' MarkdownSettings '].AllowScriptTag:=false;PText}}");
-Variables[" MarkdownSettings "].AllowInlineScript:=true;
-Variables[" MarkdownSettings "].AllowScriptTag:=true;
+Html:=CommunityHtml(PText);
 
 Event:=
 {

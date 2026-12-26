@@ -1,5 +1,10 @@
 AuthenticateSession(Request,"QuickLoginUser");
 
+ScriptFileName:=null;
+if !Waher.IoTGateway.Gateway.HttpServer.TryGetFileName("/Community/Community.script",true,ScriptFileName) then ServiceUnavailable("Community Service not available.");
+eval(LoadFile(ScriptFileName,"text/plain"));
+CommunityCheckRequest(Request);
+
 ({
 	"link":Required(Str(PLink))
 }:=Posted) ??? BadRequest("Invalid request.");

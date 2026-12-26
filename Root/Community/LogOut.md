@@ -9,13 +9,21 @@ Master: Master.md
 Community Logout
 ======================
 
-{{If exists(QuickLoginUser) then
+{{
+/* Pages, and texts in them, can make the browser load this page. This must not log out the user. */
+
+Destination:=Request.Header["Sec-Fetch-Dest"];
+Site:=Request.Header["Sec-Fetch-Site"];
+
+if !exists(QuickLoginUser) then
+	]]You're not logged into the system.[[
+else if (empty(Destination) or Destination="document") and (empty(Site) or Site="same-origin" or Site="none") then
 (
 	Destroy(QuickLoginUser);
 	]]You have successfully logged out of the system.[[
 )
 else
-	]]You're not logged into the system.[[
+	]][Click here to log out of the system.](/Community/LogOut.md)[[
 }}
 
 [Click here to go back to the main page.](Index.md)

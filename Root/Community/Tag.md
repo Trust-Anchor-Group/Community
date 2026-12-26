@@ -3,6 +3,7 @@ Description: Page dedicated to posts tagged with #{{Tag2}}.
 Date: 2022-12-22
 Author: Peter Waher
 Master: /Community/Master.md
+Script: Community.script
 Parameter: Tag
 
 {{

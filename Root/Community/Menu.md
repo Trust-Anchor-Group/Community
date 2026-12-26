@@ -16,7 +16,7 @@
 	* [Most Interactions](#)
 	* [Newest](#)
 * [Tags](/Community/Tags.md){{
-if !exists(Global.CommunityTags) or Global.CommunityTags.Timestamp.Subtract(Now).TotalMinutes>=5 then
+if !exists(Global.CommunityTags) or Now.Subtract(Global.CommunityTags.Timestamp).TotalMinutes>=5 then
 (
 	Global.CommunityTags:=
 	{

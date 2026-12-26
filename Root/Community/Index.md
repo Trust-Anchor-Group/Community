@@ -3,6 +3,7 @@ Description: Main page for the Community service.
 Date: 2022-12-16
 Author: Peter Waher
 Master: Master.md
+Script: Community.script
 
 {{
 PostFileName:=null;
@@ -23,14 +24,7 @@ Posts:=
 
 LoadMore:=count(Posts)=N;
 
-PageSettings:=Variables[" MarkdownSettings "];
-PostSettings:=Create(Waher.Content.Markdown.MarkdownSettings,PageSettings.EmojiSource,false,Variables);
-PostSettings.AllowInlineScript:=false;
-PostSettings.AllowScriptTag:=false;
-PostSettings.HttpxProxy:=PageSettings.HttpxProxy;
-PostSettings.LocalHttpxResourcePath:=PageSettings.LocalHttpxResourcePath;
-PostDocs:=[foreach Post in Posts do (Waher.Content.Markdown.MarkdownDocument.CreateAsync(System.IO.File.ReadAllText(PostFileName),PostSettings,[]) ??? "Unable to show this post.")];
-Variables[" MarkdownSettings "]:=PageSettings;
+PostDocs:=[foreach Post in Posts do (CommunityDocument(PostFileName) ??? "Unable to show this post.")];
 
 PostNr:=0;
 foreach Post in Posts do

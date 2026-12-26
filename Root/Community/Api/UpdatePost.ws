@@ -1,5 +1,10 @@
 AuthenticateSession(Request,"QuickLoginUser");
 
+ScriptFileName:=null;
+if !Waher.IoTGateway.Gateway.HttpServer.TryGetFileName("/Community/Community.script",true,ScriptFileName) then ServiceUnavailable("Community Service not available.");
+eval(LoadFile(ScriptFileName,"text/plain"));
+CommunityCheckRequest(Request);
+
 ({
 	"objectId":Required(Str(PObjectId)),
 	"title":Required(Str(PTitle)),
@@ -7,9 +12,8 @@ AuthenticateSession(Request,"QuickLoginUser");
 	"tags":Required(Str(PTags)[])
 }:=Posted) ??? BadRequest("Invalid request.");
 
-PTitle:=Trim(PTitle.Replace("\r"," ").Replace("\n"," "));
-if empty(PTitle) then BadRequest("Empty title not permitted.");
-if empty(PText) then BadRequest("Empty text not permitted.");
+PTitle:=CommunityPrepareTitle(PTitle);
+PTags:=CommunityPrepareTags(PTags);
 
 BareJid:=QuickLoginUser.Properties.JID;
 if empty(BareJid) then BadRequest("User lacks a proper JID in the identity.");
@@ -20,26 +24,8 @@ Post:=select top 1 * from Community_Posts where ObjectId=PObjectId;
 if !exists(Post) then NotFound("Post not found.");
 if Post.BareJid!=BareJid then Forbidden("You can only update your own posts.");
 
-Markdown:="BodyOnly: 1\r\nAllowScriptTag: false\r\n\r\n"+PText;
-Settings:=Create(Waher.Content.Markdown.MarkdownSettings);
-Settings.AllowHtml:=false;
-Settings.AllowInlineScript:=false;
-Doc:=Waher.Content.Markdown.MarkdownDocument.CreateAsync(Markdown,Settings,[]);
-PText:=Doc.GenerateMarkdown(true);
-
-Doc:=Waher.Content.Markdown.MarkdownDocument.CreateAsync("BodyOnly: 1\r\nAllowScriptTag: false\r\n\r\n# "+PTitle,Settings,[]);
-Result:=Trim(Doc.GenerateMarkdown(true)) + "\r\n\r\n" + PText + "\r\n\r\n";
-
-First:=true;
-foreach Tag in PTags do
-(
-	if First then
-		First:=false
-	else
-		Result+=",\r\n";
-
-	Result+="[\\#"+MarkdownEncode(Tag)+"](/Community/Tag/"+UrlEncode(Tag)+")";
-);
+PText:=CommunityPrepareText(PText,250000);
+Result:=CommunityPreparePost(PTitle,PText,PTags);
 
 PrevTags:={};
 AllTags:={};
@@ -103,9 +89,7 @@ LogNotice("Community post updated.\r\n\r\n"+Result,
 	"URL":FullLink
 });
 
-Html:=MarkdownToHtml("{{Variables[' MarkdownSettings '].AllowInlineScript:=false;Variables[' MarkdownSettings '].AllowScriptTag:=false;Result}}");
-Variables[" MarkdownSettings "].AllowInlineScript:=true;
-Variables[" MarkdownSettings "].AllowScriptTag:=true;
+Html:=CommunityHtml(Result);
 
 Event:=
 {

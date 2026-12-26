@@ -1,5 +1,10 @@
 AuthenticateSession(Request,"QuickLoginUser");
 
+ScriptFileName:=null;
+if !Waher.IoTGateway.Gateway.HttpServer.TryGetFileName("/Community/Community.script",true,ScriptFileName) then ServiceUnavailable("Community Service not available.");
+eval(LoadFile(ScriptFileName,"text/plain"));
+CommunityCheckRequest(Request);
+
 ({
 	"replyId":Required(Str(PReplyId)),
 	"message":Required(Str(PMessage))
@@ -13,15 +18,10 @@ if empty(QuickLoginUser.AvatarUrl) then BadRequest("User lacks a proper photo in
 ParentReply:=select top 1 * from Community_Replies where ObjectId=PReplyId;
 if !exists(ParentReply) then NotFound("Reply not found.");
 
-Post:=select top 1 * from Community_Posts where Link=ParentReply.Link;
+Post:=select top 1 * from Community_Posts where Host=Request.Host and Link=ParentReply.Link;
 if !exists(Post) then NotFound("Post not found.");
 
-Markdown:="BodyOnly: 1\r\nAllowScriptTag: false\r\n\r\n"+PMessage;
-Settings:=Create(Waher.Content.Markdown.MarkdownSettings);
-Settings.AllowHtml:=false;
-Settings.AllowInlineScript:=false;
-Doc:=Waher.Content.Markdown.MarkdownDocument.CreateAsync(Markdown,Settings,[]);
-PMessage:=Doc.GenerateMarkdown(true);
+PMessage:=CommunityPrepareText(PMessage,50000);
 
 TP:=NowUtc;
 Reply:=insert into Community_Replies object
@@ -59,6 +59,7 @@ while !empty(ParentId) do
 		ParentId:=null;
 );
 
+GW:=Waher.IoTGateway.Gateway;
 ReplyFileName:=null;
 if GW.HttpServer.TryGetFileName("/Community/ReplyInline.md",ReplyFileName) then
 (
@@ -68,7 +69,7 @@ if GW.HttpServer.TryGetFileName("/Community/ReplyInline.md",ReplyFileName) then
 		"ObjectId":Reply.ObjectId,
 		"PostId":Post.ObjectId,
 		"ParentChain":ParentChain,
-		"Html":MarkdownToHtml("{{Variables[' MarkdownSettings '].AllowInlineScript:=false;Variables[' MarkdownSettings '].AllowScriptTag:=false;LoadMarkdown(ReplyFileName)}}")
+		"Html":CommunityDocument(ReplyFileName).GenerateHTML()
 	};
 
 	PushEvent("/Community/Index.md","ReplyCreated",Event);

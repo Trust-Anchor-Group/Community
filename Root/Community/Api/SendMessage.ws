@@ -1,5 +1,10 @@
 AuthenticateSession(Request,"QuickLoginUser");
 
+ScriptFileName:=null;
+if !Waher.IoTGateway.Gateway.HttpServer.TryGetFileName("/Community/Community.script",true,ScriptFileName) then ServiceUnavailable("Community Service not available.");
+eval(LoadFile(ScriptFileName,"text/plain"));
+CommunityCheckRequest(Request);
+
 ({
 	"link":Optional(Str(PLink)),
 	"replyId":Optional(Str(PReplyId)),
@@ -28,12 +33,7 @@ else if !empty(PReplyId) then
 else
 	BadRequest("Post Link or Reply not specified.");
 
-Markdown:="BodyOnly: 1\r\nAllowScriptTag: false\r\n\r\n"+PMessage;
-Settings:=Create(Waher.Content.Markdown.MarkdownSettings);
-Settings.AllowHtml:=false;
-Settings.AllowInlineScript:=false;
-Doc:=Waher.Content.Markdown.MarkdownDocument.CreateAsync(Markdown,Settings,[]);
-PMessage:=Doc.GenerateMarkdown(true);
+PMessage:=CommunityPrepareText(PMessage,50000);
 PMessage:=Replace(PMessage,"(?![` \\t])(?<=```[` \\t]*)[^\\r\\n:]{0,12}?(async|layout|[^\\t -~\\r\\n])[^\\r\\n:]*","text","i");
 
 SendFormattedMessage(Recipient,PMessage);

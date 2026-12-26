@@ -1,5 +1,10 @@
 AuthenticateSession(Request,"QuickLoginUser");
 
+ScriptFileName:=null;
+if !Waher.IoTGateway.Gateway.HttpServer.TryGetFileName("/Community/Community.script",true,ScriptFileName) then ServiceUnavailable("Community Service not available.");
+eval(LoadFile(ScriptFileName,"text/plain"));
+CommunityCheckRequest(Request);
+
 ({
 	"title":Required(Str(PTitle)),
 	"text":Required(Str(PText)),
@@ -7,11 +12,11 @@ AuthenticateSession(Request,"QuickLoginUser");
 	"tags":Required(Str(PTags)[])
 }:=Posted) ??? BadRequest("Invalid request.");
 
-PTitle:=Trim(PTitle.Replace("\r"," ").Replace("\n"," "));
-if empty(PTitle) then BadRequest("Empty title not permitted.");
+PTitle:=CommunityPrepareTitle(PTitle);
+PTags:=CommunityPrepareTags(PTags);
 if empty(PLink) then BadRequest("Empty link not permitted.");
+if PLink.Length>300 then BadRequest("The link is too long. It can have at most 300 characters.");
 if !(PLink like "[\\w\\-]+") then BadRequest("Link can only contain letters, digits, hyphens and underscores.");
-if empty(PText) then BadRequest("Empty text not permitted.");
 
 BareJid:=QuickLoginUser.Properties.JID;
 if empty(BareJid) then BadRequest("User lacks a proper JID in the identity.");
@@ -19,26 +24,8 @@ if empty(QuickLoginUser.UserName) then BadRequest("User lacks a proper name in t
 if empty(QuickLoginUser.AvatarUrl) then BadRequest("User lacks a proper photo in the identity.");
 if ((select count(*) from Community_Posts where Link=PLink)??0)>0 then BadRequest("Link already taken.");
 
-Markdown:="BodyOnly: 1\r\nAllowScriptTag: false\r\n\r\n"+PText;
-Settings:=Create(Waher.Content.Markdown.MarkdownSettings);
-Settings.AllowHtml:=false;
-Settings.AllowInlineScript:=false;
-Doc:=Waher.Content.Markdown.MarkdownDocument.CreateAsync(Markdown,Settings,[]);
-PText:=Doc.GenerateMarkdown(true);
-
-Doc:=Waher.Content.Markdown.MarkdownDocument.CreateAsync("BodyOnly: 1\r\nAllowScriptTag: false\r\n\r\n# "+PTitle,Settings,[]);
-Result:=Trim(Doc.GenerateMarkdown(true)) + "\r\n\r\n" + PText + "\r\n\r\n";
-
-First:=true;
-foreach Tag in PTags do
-(
-	if First then
-		First:=false
-	else
-		Result+=",\r\n";
-
-	Result+="[\\#"+MarkdownEncode(Tag)+"](/Community/Tag/"+UrlEncode(Tag)+")";
-);
+PText:=CommunityPrepareText(PText,250000);
+Result:=CommunityPreparePost(PTitle,PText,PTags);
 
 TP:=NowUtc;
 UserId:=Base64UrlEncode(Sha3_256(Utf8Encode(BareJid)));
@@ -93,12 +80,11 @@ LogNotice("Community post added.\r\n\r\n"+Result,
 PostFileName:=null;
 if GW.HttpServer.TryGetFileName("/Community/PostInline.md",PostFileName) then
 (
-	Html:=MarkdownToHtml("{{Variables[' MarkdownSettings '].AllowInlineScript:=false;Variables[' MarkdownSettings '].AllowScriptTag:=false;LoadMarkdown(PostFileName)}}");
-
 	Event:=
 	{
+		Host:Post.Host,
 		ObjectId:Post.ObjectId,
-		Html:Html
+		Html:CommunityDocument(PostFileName).GenerateHTML()
 	};
 
 	PushEvent("/Community/Index.md","PostCreated",Event);

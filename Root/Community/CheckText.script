@@ -1,0 +1,210 @@
+/* Checks texts written by users. The script is evaluated by functions in Community.script, when a text is stored, and the first
+   time it is shown. Results are remembered until this file is updated. */
+
+/* Texts can be written so that it takes a very long time to compare them with a regular expression. The time is therefore
+   limited. */
+
+Options:=System.Text.RegularExpressions.RegexOptions;
+Pattern(Expression):=Create(System.Text.RegularExpressions.Regex,Expression,
+	Options.IgnoreCase|Options.CultureInvariant,System.TimeSpan.FromSeconds(5));
+
+/* Matches the HTML that can be shown: HTML generated from Markdown, and simple formatting that can exist in old texts. Scripts,
+   events, forms, style sheets and addresses with script are not matched. */
+
+Address:="(?:(?!(?:java|vb)script:|data:)[a-z][a-z\\d+.\\-]*:[^\"<>]*"+
+	"|(?:[^\"<>:&/?#]|&(?:amp|lt|gt|quot|apos);)*(?:[/?#][^\"<>]*)?"+
+	"|data:(?:(?:image|audio|video)/[\\w.+\\-]+|application/pdf);base64,[\\w+/=\\s]*)";
+
+Style:="(?![^\"]*(?:position|behavior|binding))[\\w\\s:;%.#,\\-]*";
+
+Tags:="(?:a|abbr|area|audio|b|big|blockquote|br|caption|center|cite|code|col|colgroup|dd|del|details|dfn|div|dl|dt|em|embed"+
+	"|figcaption|figure|font|h[1-6]|hr|i|iframe|img|ins|kbd|label|li|map|mark|ol|p|picture|pre|q|s|samp|section|small|source"+
+	"|span|strike|strong|sub|summary|sup|table|tbody|td|tfoot|th|thead|tr|tt|u|ul|var|video|wbr)(?![\\w:\\-])";
+
+Attributes:="(?:align|allowfullscreen|alt|autoplay|border|cellpadding|cellspacing|class|color|cols|colspan|controls|coords"+
+	"|data-title|datetime|dir|download|face|for|frameborder|height|hspace|id|lang|loading|loop|media|muted|nowrap|open|preload"+
+	"|rel|rows|rowspan|scope|scrolling|shape|size|sizes|span|srcset|start|summary|target|title|type|usemap|valign|value|vspace"+
+	"|width)(?![\\w:\\-])";
+
+HarmlessHtml:=Pattern(
+	"<script type=\"text/javascript\">LoadContent\\(\"\\w+\"\\);</script>"+
+	"|<input disabled=\"disabled\" id=\"item\\d+\" data-position=\"\\d+\" type=\"checkbox\"(?: checked=\"checked\")?/>"+
+	"|<img class=\"aloneUnsized\" src=\"data:image/[\\w.+\\-]+;base64,[\\w+/=\\s]*\" alt=\"([^\"<>=]*) title=\"\\1\"/>"+	/* From older gateways */
+	"|<!--(?!-?>)(?>(?:(?!--)[^<>])*)-->"+
+	"|</"+Tags+"\\s*>"+
+	"|<(?:a|map)\\s+name\\s*=\\s*(?:\"[\\w\\-]*\"|'[\\w\\-]*'|[\\w\\-]+)\\s*/?>"+
+	"|<"+Tags+"(?>(?:(?>\\s+)(?:"+
+		Attributes+"(?:\\s*=\\s*(?:\"[^\"<>]*\"|'[^'<>]*'|[^\\s\"'`=<>]+))?"+
+		"|(?:href|src|cite)\\s*=\\s*(?:\""+Address+"\"|'"+Address.Replace("\"","'")+"')"+
+		"|style\\s*=\\s*(?:\""+Style+"\"|'"+Style.Replace("\"","'")+"')"+
+		"|allow\\s*=\\s*\"[\\w\\s;\\-]*\""+
+		"|sandbox\\s*=\\s*\"[\\w\\s\\-]*\"))*)\\s*/?>");
+
+/* Matches addresses, one per row, that contain script or data. */
+
+ScriptAddress:=Pattern(
+	"(?:\\A|\\n)[^a-z\\n]*(?:(?:j\\s*a\\s*v\\s*a|v\\s*b)\\s*s\\s*c\\s*r\\s*i\\s*p\\s*t|d\\s*a\\s*t\\s*a(?!\\s*:\\s*image/))\\s*:");
+
+/* Types of code blocks that can execute script, or that use services the owner of the server pays for. Other names than those
+   consisting of normal characters are not permitted, since some characters are ignored in comparisons. */
+
+BlockedCode:=Pattern("\\A(?:graph|(?:chatgpt|dalle)\\d*(?:\\W[\\s\\S]*)?)\\z|[^ -~]");
+
+/* Types of code blocks that are converted to pictures by programs on the server. */
+
+Diagrams:=Pattern("\\A(?:uml|dot|neato|fdp|sfdp|twopi|circo)\\z");
+
+/* Matches instructions in PlantUML and GraphViz diagrams that access files, other computers or the environment of the server, or
+   that choose the name of the generated file. */
+
+UmlAccess:=Pattern(
+	"!\\s*(?:include\\w*(?!\\w|\\s*<[^<>\\r\\n]*>\\s*[\\r\\n])|import|theme(?!\\s+[\\w\\-]+\\s*[\\r\\n]))|RELATIVE_INCLUDE"+
+	"|%\\s*(?:load|getenv|file|dir|call|invoke|get)|<\\s*img|background\\s*image|\\\\(?:input|include)"+
+	"|(?:\\A|[\\r\\n]|'/)\\s*(?:sprite\\b(?!\\s+\\$?\\w+\\s*(?:\\[\\w+/\\w+\\]\\s*)?\\{)|skin\\s+(?![\\w\\-]+\\s*[\\r\\n]))"+
+	"|[@\\\\]start[a-z]*(?![a-z]|[^/\\\\\\r\\n]{0,200}[\\r\\n])");
+
+DotAccess:=Pattern(
+	"\\b_?(?:image|imagepath|shapefile|fontpath|background)[\"'>]?"+
+	"(?>(?:\\s+|/\\*[\\s\\S]{0,200}?\\*/|(?://|#)[^\\r\\n]{0,200}[\\r\\n]){0,10})(?:=|/[/*]|(?<=[\\r\\n])#)"+
+	"|<\\s*img|\"\\s*\\+\\s*\"|\\\\\\s*[\\r\\n]");
+
+/* Returns the code blocks among a set of Markdown elements. */
+
+GetCodeBlocks(Elements):=
+(
+	Blocks:=[];
+
+	foreach Element in Elements do
+	(
+		if Element is Waher.Content.Markdown.Model.BlockElements.CodeBlock then
+			Blocks:=join(Blocks,[Element])
+		else if Element is Waher.Content.Markdown.Model.BlockElements.Paragraph or Element is Waher.Content.Markdown.Model.BlockElements.Header then
+			null
+		else if Element is Waher.Content.Markdown.Model.MarkdownElementSingleChild and !Element.InlineSpanElement then
+			Blocks:=join(Blocks,GetCodeBlocks([Element.Child]))
+		else if Element is Waher.Content.Markdown.Model.MarkdownElementChildren and !Element.InlineSpanElement then
+			Blocks:=join(Blocks,GetCodeBlocks(Element.Children))
+	);
+
+	Blocks
+);
+
+/* Returns the footnotes that are used in a Markdown document. */
+
+GetFootnotes(Doc):=
+(
+	Notes:={};
+
+	foreach Key in Doc.Footnotes do
+	(
+		Note:=null;
+		if Doc.TryGetFootnote(Key,Note) then Notes[Key]:=Note
+	);
+
+	[foreach Note in Notes.Values do Note]
+);
+
+/* Checks code blocks that are processed by the server when a text is stored or shown. Returns a description of the problem, or
+   an empty string if there is none. */
+
+GetCodeProblem(Doc):=
+(
+	Statistics:=Doc.GetStatistics();
+	Problem:="";
+
+	if Statistics.NrFootnotes>1000 or Statistics.NrFootnoteReference>1000 or Statistics.NrCodeBlocks>1000 then
+		Problem:="There are too many footnotes or code blocks."
+	else
+	(
+		Notes:=GetFootnotes(Doc);
+		Blocks:=[];
+
+		if Statistics.NrCodeBlocks>0 then
+		(
+			Blocks:=GetCodeBlocks(Doc.Elements);
+			foreach Note in Notes do Blocks:=join(Blocks,GetCodeBlocks(Note.Children))
+		);
+
+		if count(Notes)<Statistics.NrFootnotes then
+			Problem:="There are footnotes that are not used. The name of a footnote must begin with a letter."
+		else if count(Blocks)<Statistics.NrCodeBlocks then
+			Problem:="There are code blocks that cannot be checked.";
+
+		foreach Block in Blocks do
+		(
+			Language:=Trim(Str(Block.Language));
+			if Contains(Language,":") then Language:=Trim(Before(Language,":"));
+
+			if Language.Length>100 or BlockedCode.IsMatch(Language) then
+				Problem:="Code blocks of this type are not permitted: "+Left(Language,100)
+			else if Diagrams.IsMatch(Language) then
+			(
+				Diagram:=Concat(Block.Rows,"\n")+"\n";
+
+				if DotAccess.IsMatch(Diagram) or UmlAccess.IsMatch(Diagram) then
+					Problem:="Diagrams cannot name files, or use files, web addresses or the environment of the server."
+			)
+		)
+	);
+
+	Problem
+);
+
+/* Generates the HTML of a text, as it is shown on the pages, and checks it. New texts (Strict) cannot contain any HTML. Returns
+   the HTML, and a description of the problem, or an empty string if there is none. */
+
+RenderText(Text,Strict):=
+(
+	Settings:=Create(Waher.Content.Markdown.MarkdownSettings,Waher.IoTGateway.Gateway.Emoji1_24x24,true);
+	Settings.AllowInlineScript:=false;
+	Settings.AllowScriptTag:=false;
+
+	/* The pages show texts inside two elements. A paragraph is added, to see if the text affects what follows. */
+
+	Begin:="<div>\r\n<div>\r\n";
+	End:="</div>\r\n</div>\r\n";
+	Mark:="End"+Waher.Security.Hashes.BinaryToString(Waher.IoTGateway.Gateway.NextBytes(16));
+	Doc:=Waher.Content.Markdown.MarkdownDocument.CreateAsync("BodyOnly: 1\r\n\r\n"+Begin+"\r\n"+Text+"\r\n\r\n"+End+"\r\n"+Mark,Settings,[]);
+	End:=End+"<p>"+Mark+"</p>";
+
+	/* Older versions of the gateway never finish headers that contain references to details. */
+
+	Problem:=Doc.GetStatistics().NrDetailsReference>0 ? "References to details are not permitted." : GetCodeProblem(Doc);
+	Html:="";
+
+	if empty(Problem) then
+	(
+		Statistics:=Doc.GetStatistics();
+		Html:=Doc.GenerateHTML();
+
+		/* Footnotes can be used by other texts on the same page. */
+
+		AllHtml:=Html;
+		foreach Note in GetFootnotes(Doc) do
+		(
+			Renderer:=Create(Waher.Content.Markdown.Rendering.HtmlRenderer,Create(Waher.Content.Markdown.Rendering.HtmlSettings),Doc);
+			Note.Render(Renderer);
+			AllHtml+=Renderer.ToString();
+		);
+
+		if !Contains(Html,End) then
+			Problem:="Part of the text does not end. Check code blocks, comments and quotes."
+		else if Strict and Statistics.NrInlineHtml+Statistics.NrHtmlBlocks>6 then /* The two elements */
+			Problem:="HTML is not permitted. Use a code block to show HTML."
+		else if Contains(HarmlessHtml.Replace(AllHtml,""),"<") then
+			Problem:="The text contains HTML or addresses that are not permitted."
+		else if ScriptAddress.IsMatch(Concat(Doc.FindLinks(true,true,true),"\n")) then /* Also if not used */
+			Problem:="Links to scripts are not permitted.";
+
+		/* Footnotes are shown last. */
+
+		Html:=empty(Problem) ? After(Before(Html,End),Begin)+After(Html,End) : ""
+	);
+
+	{
+		"Problem":Problem,
+		"Html":Html
+	}
+);
+
+null;

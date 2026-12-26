@@ -8,8 +8,10 @@
 	<Folder name="Root">
 		<Folder name="Community">
 			<Content fileName="Author.md"/>
+			<Content fileName="CheckText.script"/>
 			<Content fileName="Community.cssx"/>
 			<Content fileName="Community.js"/>
+			<Content fileName="Community.script"/>
 			<Content fileName="CreatePost.md"/>
 			<Content fileName="Index.md"/>
 			<Content fileName="Invitation.md"/>

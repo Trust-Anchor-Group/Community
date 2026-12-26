@@ -4,7 +4,7 @@ AuthenticateSession(Request,"QuickLoginUser");
 	"tagEdit":Optional(Str(PTagEdit))
 }:=Posted) ??? BadRequest("Invalid request.");
 
-if empty(PTagEdit) then
+if empty(PTagEdit) or PTagEdit.Length>100 then
 	Suggestions:=null
 else
 (
@@ -13,9 +13,10 @@ else
 	from 
 		RuntimeCounter 
 	where 
-		Key like ("Community.Posts.Created.Tag.%"+PTagEdit+"%") 
+		Key like ("Community.Posts.Created.Tag.%"+PTagEdit.Replace("%","")+"%") and
+		Counter>0
 	order by 
-		Tag
+		Key
 );
 
 {

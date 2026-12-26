@@ -1,0 +1,182 @@
+/* Functions shared by the pages and services of the Community. Pages load them using the Script header, services by calling
+   eval(LoadFile(...)). In this way, every request has its own functions. Do not place the functions in Global: Requests would
+   then evaluate the same script at the same time, which older versions of the gateway do not support. */
+
+/* Services that change something only accept requests from pages on the same site. Browsers report where a request comes
+   from. Other programs do not have to. */
+
+CommunityCheckRequest(Request):=
+(
+	Site:=Request.Header["Sec-Fetch-Site"];
+
+	if empty(Site) then
+	(
+		Origin:=Request.Header["Origin"];
+
+		if !empty(Origin) then
+		(
+			OriginalHost:=Request.Header["X-Forwarded-Host"];
+			if empty(OriginalHost) then OriginalHost:=Request.Header.Host.Value;
+
+			if After(Origin,"://")!=OriginalHost then Forbidden("Requests from other sites are not permitted.")
+		)
+	)
+	else if Site!="same-origin" and Site!="none" then
+		Forbidden("Requests from other sites are not permitted.")
+);
+
+/* Returns the name of the file containing the script that checks texts. */
+
+CommunityCheckTextScript():=
+(
+	FileName:=null;
+	if !Waher.IoTGateway.Gateway.HttpServer.TryGetFileName("/Community/CheckText.script",true,FileName) then
+		ServiceUnavailable("Community Service not available.");
+
+	FileName
+);
+
+/* Returns a text, if it can be shown. If not, a text showing its source is returned. Results are remembered, as the same texts
+   are shown many times. */
+
+CommunitySafeText(Text):=
+(
+	ScriptFileName:=CommunityCheckTextScript();
+	Updated:=System.IO.File.GetLastWriteTimeUtc(ScriptFileName);
+
+	if !exists(Global.CommunityTexts) or Global.CommunityTexts.Updated!=Updated then
+	(
+		Global.CommunityTexts:=
+		{
+			"Updated":Updated,
+			"Results":Create(Waher.Runtime.Cache.Cache,System.String,System.String,10000,
+				System.TimeSpan.FromDays(1),System.TimeSpan.FromHours(1))
+		}
+	);
+
+	Results:=Global.CommunityTexts.Results;
+	Key:=Waher.Security.Hashes.ComputeSHA256HashString(System.Text.Encoding.UTF8.GetBytes(Text));
+	Problem:=null;
+
+	if !Results.TryGetValue(Key,Problem) then
+	(
+		eval(LoadFile(ScriptFileName,"text/plain"));
+		Problem:=RenderText(Text,false).Problem ??? "The text cannot be interpreted.";
+		Results.Add(Key,Problem)
+	);
+
+	empty(Problem) ? Text : "**The source of this text is shown, since the text itself cannot be shown.** "+
+		MarkdownEncode(Problem)+"\r\n\r\n```\r\n"+Text.Replace("`","'")+"\r\n```\r\n"
+);
+
+/* Returns the HTML of a text. */
+
+CommunityHtml(Text):=
+(
+	SafeText:=CommunitySafeText(Text);
+	eval(LoadFile(CommunityCheckTextScript(),"text/plain"));
+	RenderText(SafeText,false).Html
+);
+
+/* Creates a separate document for a post or a reply, using a template. Its text cannot affect the rest of the page, and cannot
+   contain script. */
+
+CommunityDocument(TemplateFileName):=
+(
+	PageSettings:=Variables[" MarkdownSettings "];
+	Settings:=Create(Waher.Content.Markdown.MarkdownSettings,Waher.IoTGateway.Gateway.Emoji1_24x24,true,Variables);
+	Settings.AllowInlineScript:=false;
+	Settings.AllowScriptTag:=false;
+
+	if exists(PageSettings) then
+	(
+		Settings.HttpxProxy:=PageSettings.HttpxProxy;
+		Settings.LocalHttpxResourcePath:=PageSettings.LocalHttpxResourcePath
+	);
+
+	Waher.Content.Markdown.MarkdownDocument.CreateAsync("BodyOnly: 1\r\n\r\n"+System.IO.File.ReadAllText(TemplateFileName),Settings,[])
+);
+
+/* Prepares a text written by a user, so that it can be stored. */
+
+CommunityPrepareText(Text,MaxLength):=
+(
+	if empty(Trim(Text)) then BadRequest("Empty text not permitted.");
+	if Text.Length>MaxLength then BadRequest("The text is too long. It can have at most "+Str(MaxLength)+" characters.");
+
+	eval(LoadFile(CommunityCheckTextScript(),"text/plain"));
+
+	Settings:=Create(Waher.Content.Markdown.MarkdownSettings);
+	Settings.AllowHtml:=false;
+	Settings.AllowInlineScript:=false;
+
+	Doc:=Waher.Content.Markdown.MarkdownDocument.CreateAsync("BodyOnly: 1\r\nAllowScriptTag: false\r\n\r\n"+Text,Settings,[]) ??? null;
+	Problem:=exists(Doc) ? GetCodeProblem(Doc) : "The text cannot be interpreted.";
+	if !empty(Problem) then BadRequest(Problem);
+
+	Text:=Doc.GenerateMarkdown(true);
+	if empty(Trim(Text)) then BadRequest("Empty text not permitted.");
+
+	Problem:=RenderText(Text,true).Problem ??? "The text cannot be interpreted.";
+	if !empty(Problem) then BadRequest(Problem);
+
+	Text
+);
+
+/* Prepares the title of a post. */
+
+CommunityPrepareTitle(Title):=
+(
+	Title:=Trim(Title.Replace("\r\n"," ").Replace("\r"," ").Replace("\n"," "));
+	if empty(Title) then BadRequest("Empty title not permitted.");
+	if Title.Length>250 then BadRequest("The title is too long. It can have at most 250 characters.");
+
+	Title
+);
+
+/* Prepares the tags of a post. Empty and repeated tags are removed. */
+
+CommunityPrepareTags(Tags):=
+(
+	ByName:={};
+
+	foreach Tag in Tags do
+	(
+		Tag:=Trim(Tag.Replace("\r\n"," ").Replace("\r"," ").Replace("\n"," "));
+
+		if !empty(Tag) then
+		(
+			if Tag.Length>100 then BadRequest("Tags can have at most 100 characters.");
+			ByName[Tag]:=true;
+			if ByName.Count>50 then BadRequest("A post can have at most 50 tags.")
+		)
+	);
+
+	[foreach Tag in ByName.Keys do Tag]
+);
+
+/* Creates the text of a post, as it is shown: Title, text and tags. These must have been prepared, using the functions above. */
+
+CommunityPreparePost(Title,Text,Tags):=
+(
+	Result:=Trim(CommunityPrepareText("# "+Title,1000))+"\r\n\r\n"+Text+"\r\n\r\n";
+	First:=true;
+
+	foreach Tag in Tags do
+	(
+		if First then
+			First:=false
+		else
+			Result+=",\r\n";
+
+		Result+="[\\#"+MarkdownEncode(Tag)+"](/Community/Tag/"+UrlEncode(Tag)+")";
+	);
+
+	eval(LoadFile(CommunityCheckTextScript(),"text/plain"));
+	Problem:=RenderText(Result,true).Problem ??? "The text cannot be interpreted.";
+	if !empty(Problem) then BadRequest(Problem);
+
+	Result
+);
+
+null;

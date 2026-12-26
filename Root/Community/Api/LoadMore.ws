@@ -5,6 +5,12 @@
 	"tag":Optional(Str(PTag))
 }:=Posted) ??? BadRequest("Invalid request.");
 
+if PMaxCount>50 then BadRequest("At most 50 posts can be returned at a time.");
+
+ScriptFileName:=null;
+if !Waher.IoTGateway.Gateway.HttpServer.TryGetFileName("/Community/Community.script",true,ScriptFileName) then ServiceUnavailable("Community Service not available.");
+eval(LoadFile(ScriptFileName,"text/plain"));
+
 PostFileName:=null;
 GW:=Waher.IoTGateway.Gateway;
 if !GW.HttpServer.TryGetFileName("/Community/PostInline.md",PostFileName) then ServiceUnavailable("Community Service not available.");
@@ -64,7 +70,7 @@ LoadMore:=count(Posts)=PMaxCount;
 	"posts":[foreach Post in Posts do
 		(
 			{
-				"html":MarkdownToHtml("{{Variables[' MarkdownSettings '].AllowInlineScript:=false;Variables[' MarkdownSettings '].AllowScriptTag:=false;LoadMarkdown(PostFileName)}}"),
+				"html":(CommunityDocument(PostFileName).GenerateHTML() ??? "Unable to show this post."),
 				"userName":Post.UserName,
 				"created":Str(Post.Created),
 				"updated":Str(Post.Updated),

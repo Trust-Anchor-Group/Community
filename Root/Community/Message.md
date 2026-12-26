@@ -3,6 +3,7 @@ Description: This page allows you to send a private message to the author of a p
 Date: 2022-12-22
 Author: Peter Waher
 Master: Master.md
+Script: Community.script
 UserVariable: QuickLoginUser
 Login: Login.md
 Parameter: PLink
@@ -16,7 +17,7 @@ Send Private Message
 To send a private message to **{{
 if !empty(PLink) then
 (
-	Post:=select top 1 * from Community_Posts where Link=PLink;
+	Post:=select top 1 * from Community_Posts where Host=Request.Host and Link=Str(PLink);
 	if !exists(Post) or Contains(Post.Link,"{") then NotFound("Post not found.");
 
 	ReplyId:="";
@@ -27,6 +28,9 @@ else if !empty(Reply) then
 	ReplyId:=Reply;
 	Reply:=select top 1 * from Community_Replies where ObjectId=ReplyId;
 	if !exists(Reply) then NotFound("Reply not found.");
+
+	Post:=select top 1 * from Community_Posts where Host=Request.Host and Link=Reply.Link;
+	if !exists(Post) then NotFound("Reply not found.");
 
 	ReplyId:=Reply.ObjectId;
 	MarkdownEncode(Reply.UserName)
@@ -43,7 +47,7 @@ messaging cannot be performed using this service.
 
 <input type="hidden" name="Type" id="Type" value="Message"/>
 <input type="hidden" name="Title" id="Title" value=""/>
-<input type="hidden" name="ReferenceLink" id="ReferenceLink" value="{{PLink}}"/>
+<input type="hidden" name="ReferenceLink" id="ReferenceLink" value="{{empty(PLink) ? "" : HtmlAttributeEncode(Post.Link)}}"/>
 <input type="hidden" name="ReplyId" id="ReplyId" value="{{ReplyId}}"/>
 <input type="hidden" name="Tag" id="Tag"/>
 
@@ -62,7 +66,7 @@ messaging cannot be performed using this service.
 
 <button id="CreateButton" type="button" class="posButton" onclick="SendMessage()">Send</button>
 <button type="button" class="negButton" onclick="ClearPost()">Clear</button>
-{{if !empty(PLink) then ]]<button type="button" onclick="QuotePost('((PLink))',DefaultProperties())">Quote Post</button>
+{{if !empty(PLink) then ]]<button type="button" onclick="QuotePost( ((HtmlAttributeEncode(JsonEncode(Post.Link) ) )),DefaultProperties())">Quote Post</button>
 [[ else ]]<button type="button" onclick="QuoteReply('((ReplyId))',DefaultProperties())">Quote Reply</button>
 [[}}
 
@@ -75,14 +79,7 @@ InlineFileName:=null;
 GW:=Waher.IoTGateway.Gateway;
 if !GW.HttpServer.TryGetFileName(empty(PLink) ? "/Community/ReplyInline.md" : "/Community/PostInline.md",InlineFileName) then ServiceUnavailable("Community Service not available.");
 
-PageSettings:=Variables[" MarkdownSettings "];
-InlineSettings:=Create(Waher.Content.Markdown.MarkdownSettings,PageSettings.EmojiSource,false,Variables);
-InlineSettings.AllowInlineScript:=false;
-InlineSettings.AllowScriptTag:=false;
-InlineSettings.HttpxProxy:=PageSettings.HttpxProxy;
-InlineSettings.LocalHttpxResourcePath:=PageSettings.LocalHttpxResourcePath;
-InlineDoc:=Waher.Content.Markdown.MarkdownDocument.CreateAsync(System.IO.File.ReadAllText(InlineFileName),InlineSettings,[]);
-Variables[" MarkdownSettings "]:=PageSettings;
+InlineDoc:=CommunityDocument(InlineFileName);
 ]]{InlineDoc}[[
 }}
 

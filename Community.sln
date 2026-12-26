@@ -40,8 +40,10 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Community", "Community", "{7E58C4AA-9C32-4F37-8663-440244FD0590}"
 	ProjectSection(SolutionItems) = preProject
 		Root\Community\Author.md = Root\Community\Author.md
+		Root\Community\CheckText.script = Root\Community\CheckText.script
 		Root\Community\Community.cssx = Root\Community\Community.cssx
 		Root\Community\Community.js = Root\Community\Community.js
+		Root\Community\Community.script = Root\Community\Community.script
 		Root\Community\CreatePost.md = Root\Community\CreatePost.md
 		Root\Community\Index.md = Root\Community\Index.md
 		Root\Community\Invitation.md = Root\Community\Invitation.md

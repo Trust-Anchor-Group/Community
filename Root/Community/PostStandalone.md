@@ -3,16 +3,14 @@ Description: Contains contents of a community post.
 Date: {{Post.Updated}}
 Author: {{Post.UserName.Replace("\r"," ").Replace("\n"," ")}}
 Master: /Community/Master.md
+Script: Community.script
 
 ===========
 
 <div id="{{if exists(Request) and UrlDecode(Request.Header.Resource) like "(?i).*(Post|Reply)[^/]*e\\.md.*" then NotFound("Page not found.");PostId:=Str(Post.ObjectId);PostId:=Contains(PostId,":") ? Before(PostId,":") : PostId}}">
 <div id="Content{{PostId}}">
 
-{{TextSettings:=Create(Waher.Content.Markdown.MarkdownSettings);
-TextSettings.AllowHtml:=false;
-TextSettings.AllowInlineScript:=false;
-Waher.Content.Markdown.MarkdownDocument.CreateAsync("BodyOnly: 1\r\nAllowScriptTag: false\r\n\r\n"+Post.Markdown,TextSettings,[]).GenerateMarkdown(true)}}
+{{CommunitySafeText(Post.Markdown)}}
 
 </div>
 <hr/>
@@ -26,20 +24,20 @@ Waher.Content.Markdown.MarkdownDocument.CreateAsync("BodyOnly: 1\r\nAllowScriptT
 <span class='updated' id='updated{{PostId}}' {{if Post.Updated=Post.Created then ]] style="display:none"[[}}>{{Post.Updated.ToLocalTime().ToString()}}</span>
 <br/>
 <span class='views'>{{IncCounter("Community.Posts.Views."+Post.Link)}}</span>
-<span class='replies' id="nrReplies{{PostId}}" onclick="LoadPostReplies('{{Post.Link}}','{{PostId}}');event.preventDefault()">{{NrReplies:=GetCounter("Community.Posts.Replies."+Post.Link)}}</span>
+<span class='replies' id="nrReplies{{PostId}}" onclick="LoadPostReplies({{HtmlAttributeEncode(JsonEncode(Post.Link))}},'{{PostId}}');event.preventDefault()">{{NrReplies:=GetCounter("Community.Posts.Replies."+Post.Link)}}</span>
 <span class='upvotes' id="up{{PostId}}" onclick="{{exists(QuickLoginUser) ? ]]VotePost('((PostId))',true)[[ : ]]DoLogin()[[}};event.preventDefault()">{{Post.NrUp}}</span>
 <span class='downvotes' id="down{{PostId}}" onclick="{{exists(QuickLoginUser) ? ]]VotePost('((PostId))',false)[[ : ]]DoLogin()[[}};event.preventDefault()">{{Post.NrDown}}</span>
 </div></a>
 <div class="toolbar">
-<button type="button" onclick="OpenLink('/Community/Post/{{Post.Link}}')" title="Direct link to page." class="unicodeChar">🔗</button>
+<button type="button" onclick="OpenLink('/Community/Post/{{UrlEncode(Post.Link)}}')" title="Direct link to page." class="unicodeChar">🔗</button>
 {{if exists(QuickLoginUser) then
 (
-	if QuickLoginUser.Properties.JID != Post.BareJid then ]]<button id="messageButton((PostId))" type="button" onclick="OpenLink('/Community/Message.md?PLink=((Post.Link))')" title="Send Private Message to author." class="unicodeChar">✉</button>
+	if QuickLoginUser.Properties.JID != Post.BareJid then ]]<button id="messageButton((PostId))" type="button" onclick="OpenLink('/Community/Message.md?PLink=((UrlEncode(Post.Link) ))')" title="Send Private Message to author." class="unicodeChar">✉</button>
 [[;
-	]]<button id="replyButton((PostId))" type="button" onclick="ReplyToPost('((Post.Link))','((PostId))');event.preventDefault()" title="Write a public response to the post." class="unicodeChar">↩</button>
+	]]<button id="replyButton((PostId))" type="button" onclick="ReplyToPost( ((HtmlAttributeEncode(JsonEncode(Post.Link) ) )),'((PostId))');event.preventDefault()" title="Write a public response to the post." class="unicodeChar">↩</button>
 	[[;
 	if QuickLoginUser.Properties.JID = Post.BareJid then ]]<button id="editButton((PostId))" type="button" onclick="EditPost('((PostId))')" title="Edit the post." class="unicodeChar">✎</button>
-<button id="deleteButton((PostId))" type="button" onclick="DeletePost('((Post.Link))')" title="Delete post." class="unicodeChar negButton">🗑</button>
+<button id="deleteButton((PostId))" type="button" onclick="DeletePost( ((HtmlAttributeEncode(JsonEncode(Post.Link) ) )))" title="Delete post." class="unicodeChar negButton">🗑</button>
 [[
 )}}
 </div>
@@ -87,7 +85,7 @@ foreach Reply in Replies do
 );
 
 if LoadMore then ]]
-<button id="LoadMoreButton" class='posButton' type="button" onclick='LoadMoreReplies(this,((N)),((N)),"((Post.Link))","")'>Load More</button>
+<button id="LoadMoreButton" class='posButton' type="button" onclick="LoadMoreReplies(this,((N)),((N)),((HtmlAttributeEncode(JsonEncode(Post.Link) ) )),'')">Load More</button>
 [[;
 
 if !First then ]]</fieldset>[[;

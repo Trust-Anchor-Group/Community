@@ -191,7 +191,7 @@ async function CreatePost()
 	var Title = document.getElementById("Title").value;
 	var Text = document.getElementById("PostMarkdownEditorInput").value;
 	var Link = document.getElementById("ReferenceLink").value;
-	var Response = await CallServer("/Community/Api/CreatePost.ws",
+	var Response = await CallService("/Community/Api/CreatePost.ws",
 		{
 			"title": Title,
 			"text": Text,
@@ -295,9 +295,42 @@ function OpenLink(Link)
 	window.open(Link, "_blank");
 }
 
+function ShowError(Error)
+{
+	var Message = Error.message ? Error.message : Error.toString();
+	var Span = document.createElement("SPAN");
+	Span.innerText = Message;
+
+	Popup.Alert(Span.innerHTML);	// await is not needed
+
+	// Older versions of the gateway display the message as HTML, newer versions as text.
+
+	var Paragraph = document.getElementById("native-popup-message");
+	if (Paragraph)
+		Paragraph.innerText = Message;
+}
+
+async function CallService(Resource, RequestPayload)
+{
+	try
+	{
+		return await CallServer(Resource, RequestPayload);
+	}
+	catch (e)
+	{
+		ShowError(e);
+		throw e;
+	}
+}
+
+function GetLoadMoreButton()
+{
+	return document.querySelector("button#LoadMoreButton");	// Texts can contain other elements with the same ID.
+}
+
 window.onscroll = function ()
 {
-	var Button = document.getElementById("LoadMoreButton");
+	var Button = GetLoadMoreButton();
 
 	if (Button)
 	{
@@ -340,7 +373,7 @@ async function LoadMore(Control, Offset, N, Author, Tag)
 		}
 
 		if (Response.more)
-			Control.setAttribute("onclick", "LoadMore(this," + (Offset + c) + "," + N + ",'" + Author + "','" + Tag + "')");
+			Control.setAttribute("onclick", "LoadMore(this," + (Offset + c) + "," + N + "," + JSON.stringify(Author) + "," + JSON.stringify(Tag) + ")");
 		else
 			LastSection.removeChild(Control);
 	}
@@ -352,7 +385,7 @@ async function LoadMore(Control, Offset, N, Author, Tag)
 
 async function QuotePost(Link, Properties)
 {
-	var Response = await CallServer("/Community/Api/QuotePost.ws",
+	var Response = await CallService("/Community/Api/QuotePost.ws",
 		{
 			"link": Link
 		});
@@ -376,7 +409,7 @@ async function QuotePost(Link, Properties)
 
 async function QuoteReply(ObjectId, Properties)
 {
-	var Response = await CallServer("/Community/Api/QuoteReply.ws", 
+	var Response = await CallService("/Community/Api/QuoteReply.ws", 
 		{
 			"objectId": ObjectId
 		});
@@ -403,7 +436,7 @@ async function SendMessage()
 	var Link = document.getElementById("ReferenceLink").value;
 	var ReplyId = document.getElementById("ReplyId").value;
 	var Text = document.getElementById("Text").value;
-	await CallServer("/Community/Api/SendMessage.ws", 
+	await CallService("/Community/Api/SendMessage.ws", 
 		{
 			"link": Link,
 			"replyId": ReplyId,
@@ -442,7 +475,7 @@ async function LoadMoreReplies(Control, Offset, N, Link, Reply)
 		}
 
 		if (Response.more)
-			Control.setAttribute("onclick", "LoadMoreReplies(this," + (Offset + c) + "," + N + ",'" + Link + "','" + Reply + "')");
+			Control.setAttribute("onclick", "LoadMoreReplies(this," + (Offset + c) + "," + N + "," + JSON.stringify(Link) + "," + JSON.stringify(Reply) + ")");
 		else
 			Replies.removeChild(Control);
 	}
@@ -600,7 +633,7 @@ async function EditPost(ObjectId)
 	}
 	catch (e)
 	{
-		Popup.Alert(e.message); // await is not needed
+		ShowError(e);
 	}
 }
 
@@ -627,7 +660,7 @@ async function UpdatePost(ObjectId)
 	var Text = document.getElementById(Properties.TextId).value;
 	var Tags = GetTags(Properties);
 
-	var Response = await CallServer("/Community/Api/UpdatePost.ws", 
+	var Response = await CallService("/Community/Api/UpdatePost.ws", 
 		{
 			"objectId": ObjectId,
 			"title": Title,
@@ -653,7 +686,7 @@ function DoLogin()
 
 async function VotePost(ObjectId, Up)
 {
-	var Response = await CallServer("/Community/Api/VotePost.ws", 
+	var Response = await CallService("/Community/Api/VotePost.ws", 
 		{
 			"objectId": ObjectId,
 			"up": Up
@@ -668,7 +701,7 @@ async function VotePost(ObjectId, Up)
 
 async function VoteReply(ObjectId, Up)
 {
-	var Response = await CallServer("/Community/Api/VoteReply.ws", 
+	var Response = await CallService("/Community/Api/VoteReply.ws", 
 		{
 			"objectId": ObjectId,
 			"up": Up
@@ -708,6 +741,12 @@ async function PasteContent(Control, Properties, Event)
 				{
 					if (xhttp.readyState == 4)
 					{
+						if (xhttp.status !== 200)
+						{
+							ShowError({ "message": xhttp.responseText ? xhttp.responseText : "Unable to upload image." });
+							return;
+						}
+
 						var MarkdownImageReference = xhttp.responseText;
 
 						var Value = Control.value;
@@ -763,7 +802,7 @@ function FindElement(ParentElement, Loop, ElementType)
 
 async function EditReply(ObjectId)
 {
-	var Reply = await CallServer("/Community/Api/ReplyInfo.ws", 
+	var Reply = await CallService("/Community/Api/ReplyInfo.ws", 
 		{
 			"objectId": ObjectId
 		});
@@ -811,7 +850,7 @@ async function UpdateReply(ObjectId)
 	var Properties = ReplyProperties(ObjectId);
 	var Text = document.getElementById(Properties.TextId).value;
 
-	var Response = await CallServer("/Community/Api/UpdateReply.ws", 
+	var Response = await CallService("/Community/Api/UpdateReply.ws", 
 		{
 			"objectId": ObjectId,
 			"text": Text
@@ -860,7 +899,7 @@ function LoadPostReplies(Link, ObjectId)
 			var Button = FindNextChild(Fieldset, Legend, "BUTTON");
 			Button.className = "posButton";
 			Button.setAttribute("type", "button");
-			Button.setAttribute("onclick", "LoadMoreReplies(this,0,5,'" + Link + "','')");
+			Button.setAttribute("onclick", "LoadMoreReplies(this,0,5," + JSON.stringify(Link) + ",'')");
 			Button.innerText = "Load More";
 
 			if (Button.getAttribute("id") === "")
@@ -889,7 +928,7 @@ function LoadReplyReplies(Link, ReplyId)
 			var Button = FindNextChild(Fieldset, Legend, "BUTTON");
 			Button.className = "posButton";
 			Button.setAttribute("type", "button");
-			Button.setAttribute("onclick", "LoadMoreReplies(this,0,5,'" + Link + "','" + ReplyId + "')");
+			Button.setAttribute("onclick", "LoadMoreReplies(this,0,5," + JSON.stringify(Link) + "," + JSON.stringify(ReplyId) + ")");
 			Button.innerText = "Load More";
 
 			if (Button.getAttribute("id") === "")
@@ -947,7 +986,7 @@ function Reply(Link, ObjectId, ToPost)
 			{
 				if (ToPost)
 				{
-					await CallServer("/Community/Api/ReplyToPost.ws", 
+					await CallService("/Community/Api/ReplyToPost.ws", 
 						{
 							"link": Link,
 							"message": TextArea.value
@@ -955,7 +994,7 @@ function Reply(Link, ObjectId, ToPost)
 				}
 				else
 				{
-					await CallServer("/Community/Api/ReplyToReply.ws", 
+					await CallService("/Community/Api/ReplyToReply.ws", 
 						{
 							"replyId": ObjectId,
 							"message": TextArea.value
@@ -1041,6 +1080,9 @@ function RemoveButton(Id)
 
 function PostCreated(Data)
 {
+	if (Data.Host && Data.Host.toLowerCase() !== window.location.hostname.toLowerCase())
+		return;	// Every domain on the server has its own posts.
+
 	var Div = document.getElementById(Data.ObjectId);
 	if (!Div)
 	{
@@ -1089,7 +1131,7 @@ async function DeletePost(Link)
 {
 	if ((await Popup.Confirm("Are you sure you want to delete the post?")))
 	{
-		var Response = await CallServer("/Community/Api/DeletePost.ws", 
+		var Response = await CallService("/Community/Api/DeletePost.ws", 
 			{
 				"link": Link
 			});
@@ -1112,7 +1154,7 @@ function PostDeleted(Data)
 
 function UpdateLoadMorePostsOffset(Delta)
 {
-	var Button = document.getElementById("LoadMoreButton");
+	var Button = GetLoadMoreButton();
 	if (Button)
 	{
 		var Script = Button.getAttribute("onclick");
@@ -1131,7 +1173,7 @@ async function DeleteReply(ObjectId)
 {
 	if ((await Popup.Confirm("Are you sure you want to delete the reply?")))
 	{
-		await CallServer("/Community/Api/DeleteReply.ws", 
+		await CallService("/Community/Api/DeleteReply.ws", 
 			{
 				"objectId": ObjectId
 			});
@@ -1162,7 +1204,7 @@ function UpdateLoadMoreRepliesOffset(Delta, Data)
 {
 	var Button = document.getElementById("LoadMoreButton" + Data.ParentId);
 	if (!Button)
-		Button = document.getElementById("LoadMoreButton");
+		Button = GetLoadMoreButton();
 
 	if (Button)
 	{
@@ -1329,7 +1371,7 @@ function Search()
 
 async function DoSearch(Query, Source, Order, Strict, Offset, MaxCount)
 {
-	var Response = await CallServer("/Community/Api/Search.ws", 
+	var Response = await CallService("/Community/Api/Search.ws", 
 		{
 			"query": Query,
 			"source": Source,
@@ -1339,7 +1381,7 @@ async function DoSearch(Query, Source, Order, Strict, Offset, MaxCount)
 			"maxCount": MaxCount
 		});
 
-	var Button = document.getElementById("LoadMoreButton");
+	var Button = GetLoadMoreButton();
 	if (Button)
 		Button.parentNode.removeChild(Button);
 

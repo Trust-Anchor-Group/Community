@@ -3,6 +3,7 @@ Description: Page dedicated to an author.
 Date: 2022-12-22
 Author: Peter Waher
 Master: /Community/Master.md
+Script: Community.script
 Parameter: Author
 
 {{
@@ -48,6 +49,6 @@ Posts by user
 No more posts authored by the user could be found. You can go back to the main view by selecting *Home* in the menu above.
 
 {{if LoadMore then ]]
-<button id="LoadMoreButton" class='posButton' type="button" onclick='LoadMore(this,((N)),((N)),"((Author))","")'>Load More</button>
+<button id="LoadMoreButton" class='posButton' type="button" onclick="LoadMore(this,((N)),((N)),((HtmlAttributeEncode(JsonEncode(Author) ) )),'')">Load More</button>
 [[}}
 
