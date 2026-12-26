@@ -10,7 +10,7 @@ Waher.Content.Markdown.MarkdownDocument.CreateAsync("BodyOnly: 1\r\nAllowScriptT
 <hr/>
 <div class='footer'>
 <a href="/Community/Author/{{Post.UserId}}">
-<img alt="{{HtmlAttributeEncode(Post.UserName)}}" with='64' height='64' src='{{Post.AvatarUrl}}?Width=64&Height=64'/>
+<img alt="{{HtmlAttributeEncode(Post.UserName)}}" with='64' height='64' src="{{HtmlAttributeEncode(Post.AvatarUrl)}}?Width=64&Height=64"/>
 <div class='authorInfo'>
 <span class='author'>{{MarkdownEncode(Post.UserName)}}</span>
 <br/>
