@@ -55,6 +55,22 @@ Neuron can host several communities that look different.
 
 **Note**: The Neuron only searches for themes when it starts. Restart it after installing the package, to be able to select the new themes.
 
+## MCP Server
+
+The package also contains an [MCP server](https://modelcontextprotocol.io/), defined in the file `MCP/Models/Community.mcp`. It lets AI 
+assistants, and other MCP clients, search for posts and replies, in the same way as people do on the search page of the service.
+
+| Property   | Value                                                                               |
+|:-----------|:------------------------------------------------------------------------------------|
+| Address    | `/MCP/Community`. Open it in a browser to see a description of the server.          |
+| Tool       | `CommunitySearch`                                                                   |
+| Scope      | `MCP:Community:Tools`                                                               |
+| Privileges | `OAUTH.Scope.MCP.Community.Tools` and `OAUTH.Scope.MCP.Community.Tools.Search`      |
+
+Clients log in as users of the Neuron, and these users need both privileges. The page about 
+[MCP servers](https://lab.tagroot.io/Documentation/Neuron/Mcp/Introduction.md) describes how to create users and roles, and how to connect
+assistants. If the Neuron has alternative domain names, the server only returns posts and replies of the domain name used in its address.
+
 ## Development
 
 The community service runs on any [IoT Gateway Host](https://github.com/PeterWaher/IoTGateway). This includes the
@@ -77,6 +93,12 @@ Example:
 You will also need to copy the `Community.config` file to the Program Data folder of the gateway, to initialize the database, 
 indexes and full-text-search functions, and then restart the gateway. This configuration file contains initialization script
 that needs to be executed before the service can function properly.
+
+Copy the file `MCP\Models\Community.mcp` to the `MCP\Models` folder in the Program Data folder of the gateway, to make the MCP server
+available. The gateway detects when the file is added or changed. You do not need to restart it.
+
+Texts written by users are checked, both when they are stored and when they are shown. The functions doing this are available in
+`Community.script` and `CheckText.script`, in the `Root\Community` folder. Use them in new pages and services that receive or show such texts.
 
 Themes are not found through file folder references. To test a theme during development, copy its folder from `Root\Themes` to the
 `Root\Themes` folder in the Program Data folder of the gateway, and then restart the gateway.
