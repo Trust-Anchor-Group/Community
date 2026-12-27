@@ -3,7 +3,7 @@
 					 scopeRoot="">
 	<Name>Community</Name>
 	<Title>Community MCP Server</Title>
-	<Version>1.1.0</Version>
+	<Version>1.1.1</Version>
 	<Description>The Community MCP Server allows agents to search among community articles for information. To search, log in with a legal identity, using the tool `QuickLogin`. The instructions of the server describe how to get access. The method `initialize` returns them, without a login.</Description>
 	<WebSite>https://lab.tagroot.io/Community/Index.md</WebSite>
 	<Instructions>The Community site contains articles written by developers describing different
@@ -25,14 +25,18 @@ cookies or tokens to keep.
 
 Log in again if the MCP session ends, or if the login has not been used for 20 minutes.
 
-If you have no legal identity, you can create one with `/MCP/Identity` on the same server. That MCP
-server requires a login of its own, with privileges that an administrator of the server gives.
+If you have no legal identity, you can create one with `/MCP/Identity` on the same server. The
+application is sent using the XMPP account of the owner, and the identity belongs to that account.
 
-1.	Call `GetIdentityApplicationProperties`, and then `ApplyForNewPersonalIdentity`. The first time, a
-	form asks for an XMPP account. The owner can enter an existing account, or check *Create Account*
-	and enter an API key and its secret, which can be requested on `/RequestApiKey.md`. The MCP server
-	`/MCP/Xmpp` asks in the same way, and uses the same account.
-2.	Call `AddPhotoAttachmentElicitation`, and then `ReadyForApproval`. The list of resources shows when
+1.	Log in to `/MCP/Identity` using OAuth, with the XMPP account. Use the name of the account as client
+	ID, if you need one. No user of the administration is necessary, but an administrator must have
+	given the account a role with the privileges of the MCP server. An owner without an account can
+	request one on `/RequestAccount.md`.
+2.	Call `GetIdentityApplicationProperties`, and then `ApplyForNewPersonalIdentity`. The first time, a
+	form asks for the name and password of the XMPP account. The MCP server `/MCP/Xmpp` asks in the
+	same way, and uses the same account. The form can also create a new account: check *Create Account*
+	and enter an API key and its secret, which can be requested on `/RequestApiKey.md`.
+3.	Call `AddPhotoAttachmentElicitation`, and then `ReadyForApproval`. The list of resources shows when
 	the identity has been approved.
 
 Personal information, passwords and signatures must come from the owner. Never make them up.
