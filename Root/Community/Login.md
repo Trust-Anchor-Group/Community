@@ -28,7 +28,7 @@ Community Login
 Some features[^features] of the Community Portal require you to login. You do this using the *TAG Digital ID*[^tagid].
 You login by either scanning the code presented below, or, if viewing from the phone with the app, clicking on the code directly.
 
-<div id="quickLoginCode" data-mode="image" data-serviceId="{{QuickLoginServiceId(Request)}}" 
+<div id="quickLoginCode" data-mode="image" data-serviceId="{{QuickLoginServiceId(Request) ??? ServiceUnavailable("It is not possible to login at the moment. Please try again later.")}}" 
 data-purpose="To perform a quick login on {{Domain}}, to access protected functions of the Community Portal. This login request is valid for five (5) minutes."></div>
 
 Do you need to create an account on this server? Install the app, and when you get the option to choose server, select the
