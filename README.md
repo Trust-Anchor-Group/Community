@@ -63,13 +63,14 @@ assistants, and other MCP clients, search for posts and replies, in the same way
 | Property   | Value                                                                               |
 |:-----------|:------------------------------------------------------------------------------------|
 | Address    | `/MCP/Community`. Open it in a browser to see a description of the server.          |
-| Tool       | `CommunitySearch`                                                                   |
-| Scope      | `MCP:Community:Tools`                                                               |
-| Privileges | `OAUTH.Scope.MCP.Community.Tools` and `OAUTH.Scope.MCP.Community.Tools.Search`      |
+| Tools      | `QuickLogin` and `CommunitySearch`                                                  |
+| Login      | With a digital identity. No user, role or privilege is necessary.                   |
 
-Clients log in as users of the Neuron, and these users need both privileges. The page about 
-[MCP servers](https://lab.tagroot.io/Documentation/Neuron/Mcp/Introduction.md) describes how to create users and roles, and how to connect
-assistants. If the Neuron has alternative domain names, the server only returns posts and replies of the domain name used in its address.
+Clients can connect without logging in. To search, they log in with a digital identity, in the same way as people do on the site: The tool
+`QuickLogin` returns a code. The owner of the identity signs it, for instance by scanning it with an app. The login then belongs to the MCP
+session. The instructions of the server describe this to the client. The page about
+[MCP servers](https://lab.tagroot.io/Documentation/Neuron/Mcp/Introduction.md) describes how to connect assistants. If the Neuron has
+alternative domain names, the server only returns posts and replies of the domain name used in its address.
 
 ## Development
 
