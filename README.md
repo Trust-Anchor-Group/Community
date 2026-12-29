@@ -57,18 +57,20 @@ Neuron can host several communities that look different.
 
 ## MCP Server
 
-The package also contains an [MCP server](https://modelcontextprotocol.io/), defined in the file `MCP/Models/Community.mcp`. It lets AI 
-assistants, and other MCP clients, search for posts and replies, in the same way as people do on the search page of the service.
+The package also contains an [MCP server](https://modelcontextprotocol.io/), defined in the file `MCP/Models/Community.mcp`. It lets AI
+assistants, and other MCP clients, search for posts and replies, in the same way as people do on the search page of the service. They can
+also publish and change posts, for their authors.
 
 | Property   | Value                                                                               |
 |:-----------|:------------------------------------------------------------------------------------|
 | Address    | `/MCP/Community`. Open it in a browser to see a description of the server.          |
-| Tools      | `QuickLogin` and `CommunitySearch`                                                  |
+| Tools      | `QuickLogin`, `CommunitySearch`, `CreateArticle` and `UpdateArticle`                |
 | Login      | With a digital identity. No user, role or privilege is necessary.                   |
 
 Clients can connect without logging in. To search, they log in with a digital identity, in the same way as people do on the site: The tool
 `QuickLogin` returns a code. The owner of the identity signs it, for instance by scanning it with an app. The login then belongs to the MCP
-session. The instructions of the server describe this to the client. The page about
+session. To write, a client needs a login of its own for each new post, or for each post it changes. The owner of the identity sees what the
+login permits, before signing. The instructions of the server describe this to the client. The page about
 [MCP servers](https://lab.tagroot.io/Documentation/Neuron/Mcp/Introduction.md) describes how to connect assistants. If the Neuron has
 alternative domain names, the server only returns posts and replies of the domain name used in its address.
 
