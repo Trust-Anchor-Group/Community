@@ -15,7 +15,7 @@ CommunityCheckRequest(Request);
 Post:=select top 1 * from Community_Posts where ObjectId=PObjectId;
 if !exists(Post) then NotFound("Post not found.");
 
-Html:=CommunityUpdatePost(QuickLoginUser,Post,PTitle,PText,PTags);
+Html:=CommunityUpdatePost(QuickLoginUser,Post,PTitle,PText,PTags,false);
 
 {
 	"valid": true,

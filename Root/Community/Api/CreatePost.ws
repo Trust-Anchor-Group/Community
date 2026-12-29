@@ -12,7 +12,7 @@ CommunityCheckRequest(Request);
 	"tags":Required(Str(PTags)[])
 }:=Posted) ??? BadRequest("Invalid request.");
 
-Post:=CommunityCreatePost(QuickLoginUser,Request.Host,PLink,PTitle,PText,PTags);
+Post:=CommunityCreatePost(QuickLoginUser,Request.Host,PLink,PTitle,PText,PTags,false);
 
 {
 	"valid": true,

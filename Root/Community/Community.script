@@ -215,11 +215,31 @@ CommunityCreateLink(Title):=
 	PLink
 );
 
-/* Creates a post, and shows it on pages that are open. A link is created from the title, if not provided. Returns the post. The
-   post has not been created, if an exception is thrown. The template showing the post uses the variables QuickLoginUser, Post
-   and Request. */
+/* Notifies the operators of the Neuron, and the event log, that a post has been added or updated. Call it as soon as the post has been
+   stored, before anything else that can fail, so that no change passes unnoticed. */
 
-CommunityCreatePost(QuickLoginUser,Host,PLink,Title,Text,Tags):=
+CommunityNotify(Action,Post):=
+(
+	GW:=Waher.IoTGateway.Gateway;
+	FullLink:=GW.GetUrl("/Community/Post/"+Post.Link);
+	GW.SendNotification("Community post "+Action+" ["+MarkdownEncode(Post.Title)+"]("+FullLink+")");
+	LogNotice("Community post "+Action+".\r\n\r\n"+Post.Markdown,
+	{
+		"Object":Post.Link,
+		"Actor":Post.BareJid,
+		"UserName":Post.UserName,
+		"AvatarUrl":Post.AvatarUrl,
+		"Title":Post.Title,
+		"URL":FullLink,
+		"ByAgent":(Post.ByAgent ?? false)
+	})
+);
+
+/* Creates a post, and shows it on pages that are open. A link is created from the title, if not provided. ByAgent tells if an agent
+   creates the post, for its owner. Returns the post. The post has not been created, if an exception is thrown. The template showing
+   the post uses the variables QuickLoginUser, Post and Request. */
+
+CommunityCreatePost(QuickLoginUser,Host,PLink,Title,Text,Tags,ByAgent):=
 (
 	BareJid:=CommunityGetAuthor(QuickLoginUser);
 	Title:=CommunityPrepareTitle(Title);
@@ -262,6 +282,7 @@ CommunityCreatePost(QuickLoginUser,Host,PLink,Title,Text,Tags):=
 			Text:Text,
 			Tags:Tags,
 			Markdown:Markdown,
+			ByAgent:ByAgent,
 			NrUp:0,
 			NrDown:0,
 			Up:{},
@@ -273,6 +294,8 @@ CommunityCreatePost(QuickLoginUser,Host,PLink,Title,Text,Tags):=
 
 	try
 	(
+		CommunityNotify("added",Post);
+
 		IncCounter("Community.Posts.Created.Total");
 
 		foreach Tag in Tags do
@@ -289,18 +312,6 @@ CommunityCreatePost(QuickLoginUser,Host,PLink,Title,Text,Tags):=
 		);
 
 		GW:=Waher.IoTGateway.Gateway;
-		FullLink:=GW.GetUrl("/Community/Post/"+PLink);
-		GW.SendNotification("Community post added ["+MarkdownEncode(Title)+"]("+FullLink+")");
-		LogNotice("Community post added.\r\n\r\n"+Markdown,
-		{
-			"Object":PLink,
-			"Actor":BareJid,
-			"UserName":QuickLoginUser.UserName,
-			"AvatarUrl":QuickLoginUser.AvatarUrl,
-			"Title":Title,
-			"URL":FullLink
-		});
-
 		PostFileName:=null;
 		if GW.HttpServer.TryGetFileName("/Community/PostInline.md",PostFileName) then
 		(
@@ -328,13 +339,14 @@ CommunityCreatePost(QuickLoginUser,Host,PLink,Title,Text,Tags):=
 	Post
 );
 
-/* Updates a post, and shows the changes on pages that are open. Only the author of a post can update it. Returns the HTML of the
-   post. */
+/* Updates a post, and shows the changes on pages that are open. Nobody but the author of a post can update it. An agent (ByAgent) can
+   only update posts it has created itself, and not the ones its owner has written on the site. Returns the HTML of the post. */
 
-CommunityUpdatePost(QuickLoginUser,Post,Title,Text,Tags):=
+CommunityUpdatePost(QuickLoginUser,Post,Title,Text,Tags,ByAgent):=
 (
 	BareJid:=CommunityGetAuthor(QuickLoginUser);
 	if Post.BareJid!=BareJid then Forbidden("You can only update your own posts.");
+	if ByAgent and !(Post.ByAgent ?? false) then Forbidden("Agents can only update posts they have created themselves.");
 
 	Title:=CommunityPrepareTitle(Title);
 	Tags:=CommunityPrepareTags(Tags);
@@ -355,6 +367,8 @@ CommunityUpdatePost(QuickLoginUser,Post,Title,Text,Tags):=
 	Post.Tags:=Tags;
 	Post.Markdown:=Markdown;
 	UpdateObject(Post);
+
+	CommunityNotify("updated",Post);
 
 	foreach Tag in Tags do
 	(
@@ -377,19 +391,6 @@ CommunityUpdatePost(QuickLoginUser,Post,Title,Text,Tags):=
 		delete from Community_PostRef where Tag=Tag and Link=Post.Link;
 		DecCounter("Community.Posts.Created.Tag."+Tag);
 	);
-
-	GW:=Waher.IoTGateway.Gateway;
-	FullLink:=GW.GetUrl("/Community/Post/"+Post.Link);
-	GW.SendNotification("Community post updated ["+MarkdownEncode(Title)+"]("+FullLink+")");
-	LogNotice("Community post updated.\r\n\r\n"+Markdown,
-	{
-		"Object":Post.Link,
-		"Actor":BareJid,
-		"UserName":QuickLoginUser.UserName,
-		"AvatarUrl":QuickLoginUser.AvatarUrl,
-		"Title":Title,
-		"URL":FullLink
-	});
 
 	Html:=CommunityHtml(Markdown);
 

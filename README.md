@@ -69,8 +69,9 @@ also publish and change posts, for their authors.
 
 Clients can connect without logging in. To search, they log in with a digital identity, in the same way as people do on the site: The tool
 `QuickLogin` returns a code. The owner of the identity signs it, for instance by scanning it with an app. The login then belongs to the MCP
-session. To write, a client needs a login of its own for each new post, or for each post it changes. The owner of the identity sees what the
-login permits, before signing. The instructions of the server describe this to the client. The page about
+session. To write, a client needs a login of its own for each new post, or for each post it changes. It can only change posts that it has published
+itself, using the same account. The owner of the identity sees what the login permits, before signing. Operators of the Neuron are notified
+when a post is added, updated or deleted, also when an assistant adds or updates it. The instructions of the server describe this to the client. The page about
 [MCP servers](https://lab.tagroot.io/Documentation/Neuron/Mcp/Introduction.md) describes how to connect assistants. If the Neuron has
 alternative domain names, the server only returns posts and replies of the domain name used in its address.
 
