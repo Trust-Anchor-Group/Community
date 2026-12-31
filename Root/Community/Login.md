@@ -1,4 +1,4 @@
-Title: Community Login
+﻿Title: Community Login
 Description: This page allows you to login using your TAG ID.
 Date: 2022-12-16
 Author: Peter Waher
@@ -10,7 +10,7 @@ Parameter: from
 Neuron: {{
 if exists(from) then
 (
-	if !empty(from) and (len(from)>2048 || !(Str(from) like "https?://.+") || !Waher.IoTGateway.LocalContent.IsLocal(from,false)) then
+	if !empty(from) and (len(from)>2048 || !(Str(from) like "https?://.+") || !(Waher.IoTGateway.LocalContent.IsLocal(from,Request,false) ??? Waher.IoTGateway.LocalContent.IsLocal(from,false))) then
 	(
 		Destroy(from);
 		Waher.Security.LoginMonitor.LoginAuditor.Fail("Invalid from parameter.","",Request.RemoteEndPoint,"HTTP");
@@ -18,7 +18,8 @@ if exists(from) then
 	);
 	Destroy(from)
 );
-GW:=Waher.IoTGateway.Gateway;Domain:=!GW.HasDomain ? (x:=Before(After(GW.GetUrl("/"),"://"),"/");if contains(x,":") and exists(number(after(x,":"))) then "localhost:"+after(x,":") else "localhost") : GW.Domain}}
+GW:=Waher.IoTGateway.Gateway;Domain:=!GW.HasDomain ? (x:=Before(After(GW.GetUrl("/"),"://"),"/");if contains(x,":") and exists(number(after(x,":"))) then "localhost:"+after(x,":") else "localhost") : GW.Domain;
+GW.HasDomain and GW.IsDomain(Request.Header.Host?.Value,true) ? Domain : ""}}
 
 =====================================================================================
 
