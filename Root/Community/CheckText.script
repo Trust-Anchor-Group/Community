@@ -1,4 +1,4 @@
-/* Checks texts written by users. The script is evaluated by functions in Community.script, when a text is stored, and the first
+﻿/* Checks texts written by users. The script is evaluated by functions in Community.script, when a text is stored, and the first
    time it is shown. Results are remembered until this file is updated. */
 
 /* Texts can be written so that it takes a very long time to compare them with a regular expression. The time is therefore
@@ -175,7 +175,7 @@ RenderText(Text,Strict):=
 	if empty(Problem) then
 	(
 		Statistics:=Doc.GetStatistics();
-		Html:=Doc.GenerateHTML();
+		Html:=Doc.GenerateHTML().Replace("\r\n","\n").Replace("\n","\r\n");	/* Rows end with LF on Linux */
 
 		/* Footnotes can be used by other texts on the same page. */
 
