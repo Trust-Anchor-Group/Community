@@ -119,7 +119,10 @@ function SignatureReceivedBE(Empty)
         window.location.href = "/Community/Index.md";
 }
 
-var LoginTimer = window.setTimeout(function () { DisplayQuickLogin(); }, 100);
+var LoginTimer = null;
+
+// The page must be in place. The load event also waits for images, which takes long on slow connections.
+document.addEventListener("DOMContentLoaded", DisplayQuickLogin);
 
 setTimeout(() => {
     location.href = "/"
