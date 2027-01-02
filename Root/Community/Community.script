@@ -97,6 +97,31 @@ CommunityDocument(TemplateFileName):=
 	Waher.Content.Markdown.MarkdownDocument.CreateAsync("BodyOnly: 1\r\n\r\n"+System.IO.File.ReadAllText(TemplateFileName),Settings,[])
 );
 
+/* Returns the Markdown of a post or a reply, with replies placed below it. The template is PostInline.md or ReplyInline.md. It shows the variable
+   Post or Reply. The replies are sections, created using CommunitySection. */
+
+CommunityMarkdown(TemplateFileName,Sections):=
+(
+	EmbeddedReplies:=empty(Sections) ? "" :
+		"\r\n\r\n<fieldset class=\"responses\"><legend>Responses</legend>\r\n\r\n"+Sections+"</fieldset>\r\n\r\n";
+
+	LoadMarkdown(TemplateFileName)
+);
+
+/* Returns a section containing a reply. */
+
+CommunitySection(Class,Markdown):=
+	"<section"+(empty(Class) ? "" : " class=\""+Class+"\"")+">\r\n\r\n"+Markdown+"\r\n\r\n</section>\r\n\r\n";
+
+/* Returns the text of a reply that is placed in a section. Rows of equal signs in a text end the section, and begin a new one. To avoid that they
+   end the section of the reply, such a text is placed in a section of its own. */
+
+CommunitySectionText(Text):=
+(
+	Text:=CommunitySafeText(Text);
+	Text like "(?s)(?:.*\\n)?[ \\t\\u00A0]*=(?>[ \\t\\u00A0=]*)(?:\\r?\\n.*)?" ? CommunitySection("",Text) : Text
+);
+
 /* Prepares a text written by a user, so that it can be stored. */
 
 CommunityPrepareText(Text,MaxLength):=
@@ -339,6 +364,42 @@ CommunityCreatePost(QuickLoginUser,Host,PLink,Title,Text,Tags,ByAgent):=
 	Post
 );
 
+/* Returns the addresses of the pages that are open, and that belong to replies to a post. These pages also show the post, and the replies above
+   their own reply. If replies are deleted, call this function first. */
+
+CommunityReplyPages(PLink):=
+(
+	Pages:=[];
+
+	foreach Page in Waher.IoTGateway.ClientEvents.GetOpenLocations() do
+	(
+		if Page like "(?i)/Community/Reply/[\\w\\-]+" then
+		(
+			PageReplyId:=Page.Substring(17);
+			PageReply:=select top 1 * from Community_Replies where ObjectId=PageReplyId;
+			if exists(PageReply) and PageReply.Link=PLink then Pages:=join(Pages,[Page])
+		)
+	);
+
+	Pages
+);
+
+/* Sends an event about a post, or about a reply to it, to the pages that can show it, if they are open. The pages of its replies are returned
+   by CommunityReplyPages. */
+
+CommunityPushEvent(Type,Event,Post,ReplyPages):=
+(
+	PushEvent("/Community/Index.md",Type,Event);
+	PushEvent("/Community/Author/"+Post.UserId,Type,Event);
+	PushEvent("/Community/Post/"+Post.Link,Type,Event);
+
+	foreach Tag in Post.Tags do
+		PushEvent("/Community/Tag/"+Tag,Type,Event);
+
+	foreach Page in ReplyPages do
+		PushEvent(Page,Type,Event)
+);
+
 /* Updates a post, and shows the changes on pages that are open. Nobody but the author of a post can update it. An agent (ByAgent) can
    only update posts it has created itself, and not the ones its owner has written on the site. Returns the HTML of the post. */
 
@@ -401,15 +462,16 @@ CommunityUpdatePost(QuickLoginUser,Post,Title,Text,Tags,ByAgent):=
 		Html:Html
 	};
 
-	PushEvent("/Community/Index.md","PostUpdated",Event);
-	PushEvent("/Community/Author/"+Post.UserId,"PostUpdated",Event);
-	PushEvent("/Community/Post/"+Post.Link,"PostUpdated",Event);
-
-	foreach Tag in Tags do
-		PushEvent("/Community/Tag/"+Tag,"PostUpdated",Event);
+	ReplyPages:=CommunityReplyPages(Post.Link);
+	CommunityPushEvent("PostUpdated",Event,Post,ReplyPages);
 
 	if OldTitle!=Title then
+	(
 		PushEvent("/Community/Post/"+Post.Link,"TitleUpdated",Title);
+
+		foreach Page in ReplyPages do
+			PushEvent(Page,"TitleUpdated","Reply to "+Title)
+	);
 
 	Html
 );
@@ -456,21 +518,6 @@ CommunityParentChain(ParentId):=
 	Chain
 );
 
-/* Sends an event about a reply to the pages that can show it, if they are open: the ones showing its post, and the pages of the replies with
-   the given IDs. */
-
-CommunityPushReplyEvent(Type,Event,Post,ReplyIds):=
-(
-	PushEvent("/Community/Index.md",Type,Event);
-	PushEvent("/Community/Author/"+Post.UserId,Type,Event);
-	PushEvent("/Community/Post/"+Post.Link,Type,Event);
-
-	foreach Tag in Post.Tags do
-		PushEvent("/Community/Tag/"+Tag,Type,Event);
-
-	foreach Id in ReplyIds do
-		PushEvent("/Community/Reply/"+Id,Type,Event)
-);
 
 /* Creates a reply to a post, and shows it on pages that are open. ParentReply is the reply that is answered, if it is not the post itself, and
    otherwise null. It must be a reply to the same post. ByAgent tells if an agent creates the reply, for its owner. Returns the reply. The reply
@@ -527,7 +574,7 @@ CommunityCreateReply(QuickLoginUser,Post,ParentReply,Text,ByAgent):=
 				"Html":CommunityDocument(ReplyFileName).GenerateHTML()
 			};
 
-			CommunityPushReplyEvent("ReplyCreated",Event,Post,ParentChain)
+			CommunityPushEvent("ReplyCreated",Event,Post,CommunityReplyPages(Post.Link))
 		)
 	)
 	catch
@@ -581,8 +628,7 @@ CommunityUpdateReply(QuickLoginUser,Reply,Post,Text,ByAgent):=
 		Html:Html
 	};
 
-	PushEvent("/Community/Reply/"+PObjectId,"ReplyUpdated",Event);
-	CommunityPushReplyEvent("ReplyUpdated",Event,Post,CommunityParentChain(Reply.Reply));
+	CommunityPushEvent("ReplyUpdated",Event,Post,CommunityReplyPages(Post.Link));
 
 	Html
 );

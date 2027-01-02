@@ -35,5 +35,5 @@
 </div>
 <div id="editor{{PostId}}"></div>
 <div id="reply{{PostId}}"></div>
-<div id="replies{{PostId}}"></div>
+<div id="replies{{PostId}}">{{exists(EmbeddedReplies) ? EmbeddedReplies : ""}}</div>
 </div>

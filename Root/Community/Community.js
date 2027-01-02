@@ -888,6 +888,8 @@ function LoadPostReplies(Link, ObjectId)
 	var Replies = document.getElementById("replies" + ObjectId);
 	if (Replies)
 	{
+		RemoveLinkedReply(Replies);
+
 		if (Replies.firstChild === null)
 		{
 			var Fieldset = FindFirstChild(Replies, "FIELDSET");
@@ -902,9 +904,6 @@ function LoadPostReplies(Link, ObjectId)
 			Button.setAttribute("onclick", "LoadMoreReplies(this,0,5," + JSON.stringify(Link) + ",'')");
 			Button.innerText = "Load More";
 
-			if (Button.getAttribute("id") === "")
-				Button.setAttribute("id", "LoadMoreButton" + ObjectId);
-
 			Button.click();
 		}
 		else
@@ -912,11 +911,21 @@ function LoadPostReplies(Link, ObjectId)
 	}
 }
 
+function RemoveLinkedReply(Replies)
+{
+	// On the page of a reply, only the replies leading to it are shown above it. When the reader asks for the replies, all are loaded.
+
+	if (Replies.querySelector("section.linkedReply"))
+		Replies.innerHTML = "";
+}
+
 function LoadReplyReplies(Link, ReplyId)
 {
 	var Replies = document.getElementById("replies" + ReplyId);
 	if (Replies)
 	{
+		RemoveLinkedReply(Replies);
+
 		if (Replies.firstChild === null)
 		{
 			var Fieldset = FindFirstChild(Replies, "FIELDSET");
@@ -930,9 +939,6 @@ function LoadReplyReplies(Link, ReplyId)
 			Button.setAttribute("type", "button");
 			Button.setAttribute("onclick", "LoadMoreReplies(this,0,5," + JSON.stringify(Link) + "," + JSON.stringify(ReplyId) + ")");
 			Button.innerText = "Load More";
-
-			if (Button.getAttribute("id") === "")
-				Button.setAttribute("id", "LoadMoreButton" + ReplyId);
 
 			Button.click();
 		}
@@ -1186,9 +1192,10 @@ function ReplyDeleted(Data)
 	if (Div)
 	{
 		var Section = Div.parentNode;
-		Section.parentNode.removeChild(Section);
+		var Parent = Section.parentNode;
+		Parent.removeChild(Section);
 
-		UpdateLoadMoreRepliesOffset(-1, Data);
+		UpdateLoadMoreRepliesOffset(-1, Parent);
 	}
 
 	var i, c = Data.ParentChain.length;
@@ -1200,16 +1207,14 @@ function ReplyDeleted(Data)
 		IncNrReplies(Data.PostId, -1);
 }
 
-function UpdateLoadMoreRepliesOffset(Delta, Data)
+function UpdateLoadMoreRepliesOffset(Delta, Parent)
 {
-	var Button = document.getElementById("LoadMoreButton" + Data.ParentId);
-	if (!Button)
-		Button = GetLoadMoreButton();
+	var Button = Parent.querySelector(":scope > button");	// Every list of replies has its own button.
 
 	if (Button)
 	{
 		var Script = Button.getAttribute("onclick");
-		if (Script.substring(0, 21) === "LoadMoreReplies(this,")
+		if (Script && Script.substring(0, 21) === "LoadMoreReplies(this,")
 		{
 			var i = Script.indexOf(",", 21);
 			var N = parseInt(Script.substring(21, i));
@@ -1268,7 +1273,7 @@ function ReplyCreated(Data)
 				if (!IsLoggedIn())
 					RemoveProtectedButtons(Data.ObjectId);
 
-				UpdateLoadMoreRepliesOffset(1, Data);
+				UpdateLoadMoreRepliesOffset(1, Fieldset);
 			}
 		}
 	}
@@ -1428,6 +1433,39 @@ async function UpdateReferenceLink()
 
 	document.getElementById("ReferenceLink").value = Response.link;
 }
+
+document.addEventListener("DOMContentLoaded", function ()
+{
+	// The page of a reply also shows the post, and the replies above the reply. It opens at the reply.
+
+	var Section = document.querySelector("section.linkedReply");
+	if (!Section || window.location.hash)
+		return;
+
+	var Navigation = performance.getEntriesByType("navigation")[0];
+	if (Navigation && (Navigation.type === "reload" || Navigation.type === "back_forward"))
+		return;		// The browser returns to the position the reader had.
+
+	function ShowReply()
+	{
+		var Header = document.getElementById("native-header");
+		var Top = window.scrollY + Section.parentNode.getBoundingClientRect().top;
+
+		window.scrollTo({ "top": Top - (Header ? Header.offsetHeight : 0) - 16, "behavior": "instant" });
+	}
+
+	function KeepPosition()
+	{
+		window.removeEventListener("load", ShowReply);
+	}
+
+	ShowReply();
+
+	window.addEventListener("load", ShowReply);		// Pictures above the reply have been loaded.
+
+	for (var Type of ["wheel", "touchstart", "mousedown", "keydown"])
+		window.addEventListener(Type, KeepPosition, { "once": true, "passive": true });
+});
 
 window.addEventListener("load", function ()
 {

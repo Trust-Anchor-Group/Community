@@ -285,11 +285,48 @@ input#Strict + label
 	--surface: inherit;	/* The box is not seen, so replies to replies get every other color in themes that have a rule for nesting. */
 	padding: 0;
 	margin-bottom: 0;
+	clear: both;	/* Otherwise, the buttons above leave less room for it. */
+	container-type: inline-size;
 }
 
 .responses legend
 {
 	margin-left: 1em;
+}
+
+@container (max-width: 25em)	/* Where the texts would get too narrow, replies to replies have the same width as the replies above them. */
+{
+	.responses > section
+	{
+		margin-left: 0 !important;
+		margin-right: 0 !important;
+		padding-left: 0.6em !important;
+		padding-right: 0.6em !important;
+		border-left-width: 0 !important;
+		border-right-width: 0 !important;
+	}
+
+	.responses > section::before
+	{
+		display: none !important;
+	}
+
+	.responses .responses
+	{
+		max-width: none;
+		margin-left: -0.6em !important;
+		margin-right: -0.6em !important;
+		padding-left: 0 !important;
+		padding-right: 0 !important;
+		border-left-width: 0 !important;
+		border-right-width: 0 !important;
+	}
+}
+
+.linkedReply	/* The reply a link points to. Its page also shows the post, and the replies above it. */
+{
+	outline: 0.2em solid ¤Blend(PosColor,TextColor,0.35)¤;
+	outline-offset: 0.2em;
 }
 
 

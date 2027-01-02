@@ -1,7 +1,7 @@
 ﻿<div id="{{if exists(Request) and UrlDecode(Request.Header.Resource) like "(?i).*(Post|Reply)[^/]*e\\.md.*" then NotFound("Page not found.");ReplyId:=Reply.ObjectId}}">
 <div id="Content{{ReplyId}}">
 
-{{CommunitySafeText(Reply.Markdown)}}
+{{exists(EmbeddedReplies) ? CommunitySectionText(Reply.Markdown) : CommunitySafeText(Reply.Markdown)}}
 
 </div>
 <hr/>
@@ -35,5 +35,5 @@
 </div>
 <div id="editor{{ReplyId}}"></div>
 <div id="reply{{ReplyId}}"></div>
-<div id="replies{{ReplyId}}"></div>
+<div id="replies{{ReplyId}}">{{exists(EmbeddedReplies) ? EmbeddedReplies : ""}}</div>
 </div>

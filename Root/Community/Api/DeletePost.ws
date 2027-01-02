@@ -1,4 +1,4 @@
-AuthenticateSession(Request,"QuickLoginUser");
+﻿AuthenticateSession(Request,"QuickLoginUser");
 
 ScriptFileName:=null;
 if !Waher.IoTGateway.Gateway.HttpServer.TryGetFileName("/Community/Community.script",true,ScriptFileName) then ServiceUnavailable("Community Service not available.");
@@ -46,13 +46,12 @@ Event:=
 	ObjectId:PostId
 };
 
-PushEvent("/Community/Index.md","PostDeleted",Event);
-PushEvent("/Community/Author/"+Post.UserId,"PostDeleted",Event);
-PushEvent("/Community/Post/"+Post.Link,"PostDeleted",Event);
+ReplyPages:=CommunityReplyPages(PLink);
+CommunityPushEvent("PostDeleted",Event,Post,ReplyPages);
 PushEvent("/Community/Post/"+Post.Link,"TitleUpdated","-");
 
-foreach Tag in Post.Tags do
-	PushEvent("/Community/Tag/"+Tag,"PostDeleted",Event);
+foreach Page in ReplyPages do
+	PushEvent(Page,"TitleUpdated","-");
 
 Background(
 (

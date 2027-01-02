@@ -1,4 +1,4 @@
-AuthenticateSession(Request,"QuickLoginUser");
+﻿AuthenticateSession(Request,"QuickLoginUser");
 
 ScriptFileName:=null;
 if !Waher.IoTGateway.Gateway.HttpServer.TryGetFileName("/Community/Community.script",true,ScriptFileName) then ServiceUnavailable("Community Service not available.");
@@ -43,12 +43,7 @@ Event:=
 	NrDown:Post.NrDown
 };
 
-PushEvent("/Community/Index.md","VotesUpdated",Event);
-PushEvent("/Community/Author/"+Post.UserId,"VotesUpdated",Event);
-PushEvent("/Community/Post/"+Post.Link,"VotesUpdated",Event);
-
-foreach Tag in Post.Tags do
-	PushEvent("/Community/Tag/"+Tag,"VotesUpdated",Event);
+CommunityPushEvent("VotesUpdated",Event,Post,CommunityReplyPages(Post.Link));
 
 {
 	"nrUp": Post.NrUp,

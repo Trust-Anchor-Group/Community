@@ -1,4 +1,4 @@
-AuthenticateSession(Request,"QuickLoginUser");
+﻿AuthenticateSession(Request,"QuickLoginUser");
 
 ScriptFileName:=null;
 if !Waher.IoTGateway.Gateway.HttpServer.TryGetFileName("/Community/Community.script",true,ScriptFileName) then ServiceUnavailable("Community Service not available.");
@@ -16,6 +16,7 @@ Reply:=select top 1 * from Community_Replies where ObjectId=ReplyId;
 if !exists(Reply) then NotFound("Reply not found.");
 if Reply.BareJid!=BareJid then Forbidden("You can only delete your own replies.");
 
+ReplyPages:=CommunityReplyPages(Reply.Link);
 DeleteObject(Reply);
 
 DecCounter("Community.Reply.Views."+ReplyId,GetCounter("Community.Reply.Views."+ReplyId));
@@ -46,20 +47,8 @@ Event:=
 	PostId:Post?.ObjectId
 };
 
-PushEvent("/Community/Index.md","ReplyDeleted",Event);
-PushEvent("/Community/Reply/"+ReplyId,"ReplyDeleted",Event);
-
-foreach ParentId in ParentChain do
-	PushEvent("/Community/Reply/"+ParentId,"ReplyDeleted",Event);
-
 if exists(Post) then
-(
-	PushEvent("/Community/Author/"+Post.UserId,"ReplyDeleted",Event);
-	PushEvent("/Community/Post/"+Post.Link,"ReplyDeleted",Event);
-
-	foreach Tag in Post.Tags do
-		PushEvent("/Community/Tag/"+Tag,"ReplyDeleted",Event);
-);
+	CommunityPushEvent("ReplyDeleted",Event,Post,ReplyPages);
 
 Background(
 (
@@ -95,20 +84,8 @@ Background(
 			PostId:Post?.ObjectId
 		};
 
-		PushEvent("/Community/Index.md","ReplyDeleted",Event);
-		PushEvent("/Community/Reply/"+ReplyId,"ReplyDeleted",Event);
-
-		foreach ParentId in ParentChain do
-			PushEvent("/Community/Reply/"+ParentId,"ReplyDeleted",Event);
-
 		if exists(Post) then
-		(
-			PushEvent("/Community/Author/"+Post.UserId,"ReplyDeleted",Event);
-			PushEvent("/Community/Post/"+Post.Link,"ReplyDeleted",Event);
-
-			foreach Tag in Post.Tags do
-				PushEvent("/Community/Tag/"+Tag,"ReplyDeleted",Event);
-		);
+			CommunityPushEvent("ReplyDeleted",Event,Post,ReplyPages);
 	)
 ));
 

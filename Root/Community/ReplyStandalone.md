@@ -1,5 +1,5 @@
-﻿Title: Reply
-Description: Contains contents of a community reply.
+﻿Title: Reply to {{Post.Title.Replace("\r"," ").Replace("\n"," ")}}
+Description: Contains contents of a community reply, and of the post it belongs to.
 Date: {{Reply.Updated}}
 Author: {{Reply.UserName.Replace("\r"," ").Replace("\n"," ")}}
 Master: /Community/Master.md
@@ -7,92 +7,64 @@ Script: Community.script
 
 ===========
 
-<div id="{{if exists(Request) and UrlDecode(Request.Header.Resource) like "(?i).*(Post|Reply)[^/]*e\\.md.*" then NotFound("Page not found.");ReplyId:=Reply.ObjectId}}">
-<div id="Content{{ReplyId}}">
-
-{{CommunitySafeText(Reply.Markdown)}}
-
-</div>
-<hr/>
-<div class='footer'>
-<a href="/Community/Author/{{Reply.UserId}}">
-<img alt="{{HtmlAttributeEncode(Reply.UserName)}}" with='64' height='64' src="{{HtmlAttributeEncode(Reply.AvatarUrl)}}?Width=64&Height=64"/>
-<div class='authorInfo'>
-<span class='author'>{{MarkdownEncode(Reply.UserName)}}</span>
-<br/>
-<span class='created'>{{Reply.Created.ToLocalTime().ToString()}}</span>
-<span class='updated' id='updated{{ReplyId}}' {{if Reply.Updated=Reply.Created then ]] style="display:none"[[}}>{{Reply.Updated.ToLocalTime().ToString()}}</span>
-<br/>
-<span class='views'>{{IncCounter("Community.Reply.Views."+ReplyId)}}</span>
-<span class='replies' id="nrReplies{{ReplyId}}" onclick="LoadReplyReplies({{HtmlAttributeEncode(JsonEncode(Reply.Link))}},'{{ReplyId}}');event.preventDefault()">{{NrReplies:=GetCounter("Community.Reply.Replies."+ReplyId)}}</span>
-<span class='upvotes' id="up{{ReplyId}}" onclick="{{exists(QuickLoginUser) ? ]]VoteReply('((ReplyId))',true)[[ : ]]DoLogin()[[}};event.preventDefault()">{{Reply.NrUp}}</span>
-<span class='downvotes' id="down{{ReplyId}}" onclick="{{exists(QuickLoginUser) ? ]]VoteReply('((ReplyId))',false)[[ : ]]DoLogin()[[}};event.preventDefault()">{{Reply.NrDown}}</span>
-</div></a>
-<div class="toolbar">
-<button type="button" onclick="OpenLink('/Community/Reply/{{ReplyId}}')" title="Direct link to reply." class="unicodeChar">🔗</button>
-{{if exists(QuickLoginUser) then
-(
-	if QuickLoginUser.Properties.JID != Reply.BareJid then ]]<button id="messageButton((ReplyId))" type="button" onclick="OpenLink('/Community/Message.md?Reply=((ReplyId))')" title="Send Private Message to author." class="unicodeChar">✉</button>
-[[;
-	]]<button id="replyButton((ReplyId))" type="button" onclick="ReplyToReply( ((HtmlAttributeEncode(JsonEncode(Reply.Link) ) )),'((ReplyId))');event.preventDefault()" title="Write a public response to the reply." class="unicodeChar">↩</button>
-[[;
-	if QuickLoginUser.Properties.JID = Reply.BareJid then ]]<button id="editButton((ReplyId))" type="button" onclick="EditReply('((ReplyId))')" title="Edit the reply." class="unicodeChar">✎</button>
-<button id="deleteButton((ReplyId))" type="button" onclick="DeleteReply('((ReplyId))')" title="Delete reply." class="unicodeChar negButton">🗑</button>
-[[
-)}}
-</div>
-</div>
-<div id="editor{{ReplyId}}"></div>
-<div id="reply{{ReplyId}}"></div>
-<div id="replies{{ReplyId}}">
-
 {{
+if exists(Request) and UrlDecode(Request.Header.Resource) like "(?i).*(Post|Reply)[^/]*e\\.md.*" then NotFound("Page not found.");
+
+PostFileName:=null;
 ReplyFileName:=null;
 GW:=Waher.IoTGateway.Gateway;
+if !GW.HttpServer.TryGetFileName("/Community/PostInline.md",PostFileName) then ServiceUnavailable("Community Service not available.");
 if !GW.HttpServer.TryGetFileName("/Community/ReplyInline.md",ReplyFileName) then ServiceUnavailable("Community Service not available.");
 
+/* The newest replies to the reply are shown below it. */
+
+LinkedReply:=Reply;
+LinkedReplyId:=Reply.ObjectId;
+PLink:=Reply.Link;
 N:=5;
-ParentLink:=Reply.Link;
-ParentId:=ReplyId;
 Replies:=
 	select top N 
 		* 
 	from 
 		Community_Replies
 	where
-		Link=Reply.Link and
-		Reply=ReplyId
+		Link=PLink and
+		Reply=LinkedReplyId
 	order by 
 		Created desc;
 
-LoadMore:=count(Replies)=N;
-First:=true;
-
+Sections:="";
 foreach Reply in Replies do
+	Sections+=CommunitySection("",CommunityMarkdown(ReplyFileName,""));
+
+if count(Replies)=N then
+	Sections+="<button id=\"LoadMoreButton\" class=\"posButton\" type=\"button\" onclick=\"LoadMoreReplies(this,"+N+","+N+","+
+		HtmlAttributeEncode(JsonEncode(PLink))+",'"+LinkedReplyId+"')\">Load More</button>\r\n\r\n";
+
+Reply:=LinkedReply;
+Section:=CommunitySection("linkedReply",CommunityMarkdown(ReplyFileName,Sections));
+
+/* The reply is placed in the reply it answers, which is placed in the one that reply answers, and so on. The first one is placed in the post.
+   In long discussions, a link leads to the earlier replies. */
+
+ParentId:=LinkedReply.Reply;
+NrParents:=0;
+while !empty(ParentId) and NrParents<10 do
 (
-	if First then
+	Reply:=select top 1 * from Community_Replies where ObjectId=ParentId;
+
+	if exists(Reply) then
 	(
-		First:=false;
-		]]<fieldset class="responses"><legend>Responses</legend>[[
-	);
-
-	]]
-
-<section>
-
-((LoadMarkdown(ReplyFileName) ))
-
-</section>
-[[;
+		Section:=CommunitySection("",CommunityMarkdown(ReplyFileName,Section));
+		ParentId:=Reply.Reply;
+		NrParents++
+	)
+	else
+		ParentId:=null
 );
 
-if LoadMore then ]]
-<button id="LoadMoreButton" class='posButton' type="button" onclick="LoadMoreReplies(this,((N)),((N)),((HtmlAttributeEncode(JsonEncode(ParentLink) ) )),'((ParentId))')">Load More</button>
-[[;
+if !empty(ParentId) then
+	Section:="<p><a href=\"/Community/Reply/"+ParentId+"\">Earlier replies</a></p>\r\n\r\n"+Section;
 
-if !First then ]]</fieldset>[[;
-
+]]((CommunityMarkdown(PostFileName,Section) ))[[
 }}
-
-</div>
-</div>
