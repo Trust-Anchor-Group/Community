@@ -3,6 +3,7 @@ Description: Contains contents of a community reply, and of the post it belongs 
 Date: {{Reply.Updated}}
 Author: {{Reply.UserName.Replace("\r"," ").Replace("\n"," ")}}
 Master: /Community/Master.md
+JavaScript: /Community/ReplyStandalone.js
 Script: Community.script
 
 ===========

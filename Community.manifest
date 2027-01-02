@@ -25,6 +25,7 @@
 			<Content fileName="PostInline.md"/>
 			<Content fileName="PostStandalone.md"/>
 			<Content fileName="ReplyInline.md"/>
+			<Content fileName="ReplyStandalone.js"/>
 			<Content fileName="ReplyStandalone.md"/>
 			<Content fileName="ScalingMarkdownEditor.md"/>
 			<Content fileName="Search.md"/>

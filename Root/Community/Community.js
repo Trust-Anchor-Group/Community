@@ -1434,39 +1434,6 @@ async function UpdateReferenceLink()
 	document.getElementById("ReferenceLink").value = Response.link;
 }
 
-document.addEventListener("DOMContentLoaded", function ()
-{
-	// The page of a reply also shows the post, and the replies above the reply. It opens at the reply.
-
-	var Section = document.querySelector("section.linkedReply");
-	if (!Section || window.location.hash)
-		return;
-
-	var Navigation = performance.getEntriesByType("navigation")[0];
-	if (Navigation && (Navigation.type === "reload" || Navigation.type === "back_forward"))
-		return;		// The browser returns to the position the reader had.
-
-	function ShowReply()
-	{
-		var Header = document.getElementById("native-header");
-		var Top = window.scrollY + Section.parentNode.getBoundingClientRect().top;
-
-		window.scrollTo({ "top": Top - (Header ? Header.offsetHeight : 0) - 16, "behavior": "instant" });
-	}
-
-	function KeepPosition()
-	{
-		window.removeEventListener("load", ShowReply);
-	}
-
-	ShowReply();
-
-	window.addEventListener("load", ShowReply);		// Pictures above the reply have been loaded.
-
-	for (var Type of ["wheel", "touchstart", "mousedown", "keydown"])
-		window.addEventListener(Type, KeepPosition, { "once": true, "passive": true });
-});
-
 window.addEventListener("load", function ()
 {
 	// Posts on the front page and the message page are documents of their own. Code in them is colored here.

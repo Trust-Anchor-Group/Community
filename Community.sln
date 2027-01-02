@@ -56,6 +56,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Community", "Community", "{
 		Root\Community\PostInline.md = Root\Community\PostInline.md
 		Root\Community\PostStandalone.md = Root\Community\PostStandalone.md
 		Root\Community\ReplyInline.md = Root\Community\ReplyInline.md
+		Root\Community\ReplyStandalone.js = Root\Community\ReplyStandalone.js
 		Root\Community\ReplyStandalone.md = Root\Community\ReplyStandalone.md
 		Root\Community\ReplyToPost.md = Root\Community\ReplyToPost.md
 		Root\Community\ReplyToReply.md = Root\Community\ReplyToReply.md
