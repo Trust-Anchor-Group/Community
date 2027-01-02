@@ -1,4 +1,4 @@
-# Community
+﻿# Community
 
 Free Community Service that runs on any [TAG Neuron(R)](https://lab.tagroot.io/Documentation/Index.md). Allows anyone with a 
 [TAG ID](https://github.com/Trust-Anchor-Group/IdApp) to create posts and reply to posts. Viewing, linking to and browsing posts 
@@ -59,21 +59,24 @@ Neuron can host several communities that look different.
 
 The package also contains an [MCP server](https://modelcontextprotocol.io/), defined in the file `MCP/Models/Community.mcp`. It lets AI
 assistants, and other MCP clients, search for posts and replies, in the same way as people do on the search page of the service. They can
-also publish and change posts, for their authors.
+also publish and change posts and replies, for their authors.
 
-| Property   | Value                                                                               |
-|:-----------|:------------------------------------------------------------------------------------|
-| Address    | `/MCP/Community`. Open it in a browser to see a description of the server.          |
-| Tools      | `QuickLogin`, `CommunitySearch`, `CreateArticle` and `UpdateArticle`                |
-| Login      | With a digital identity. No user, role or privilege is necessary.                   |
+| Property   | Value                                                                                                |
+|:-----------|:-----------------------------------------------------------------------------------------------------|
+| Address    | `/MCP/Community`. Open it in a browser to see a description of the server.                           |
+| Tools      | `QuickLogin`, `CommunitySearch`, `CreateArticle`, `UpdateArticle`, `CreateReply` and `UpdateReply`   |
+| Login      | With a digital identity. No user, role or privilege is necessary.                                    |
 
 Clients can connect without logging in. To search, they log in with a digital identity, in the same way as people do on the site: The tool
 `QuickLogin` returns a code. The owner of the identity signs it, for instance by scanning it with an app. The login then belongs to the MCP
-session. To write, a client needs a login of its own for each new post, or for each post it changes. It can only change posts that it has published
-itself, using the same account. The owner of the identity sees what the login permits, before signing. Operators of the Neuron are notified
-when a post is added, updated or deleted, also when an assistant adds or updates it. The instructions of the server describe this to the client. The page about
-[MCP servers](https://lab.tagroot.io/Documentation/Neuron/Mcp/Introduction.md) describes how to connect assistants. If the Neuron has
-alternative domain names, the server only returns posts and replies of the domain name used in its address.
+session. To write, a client needs a login of its own for each new post or reply, or for each one it changes. It can only change posts and
+replies that it has published itself, using the same account. The owner of the identity sees what the login permits, before signing.
+Operators of the Neuron are notified when a post is added, updated or deleted, also when an assistant adds or updates it. They are also
+notified when an assistant adds or updates a reply, but not when people do so on the site. The instructions of the server describe how
+clients log in and write. The tools are described on the page about the
+[Community server](https://lab.tagroot.io/Documentation/Neuron/Mcp/Community.md), and how to connect assistants on the page about
+[MCP servers](https://lab.tagroot.io/Documentation/Neuron/Mcp/Introduction.md). If the Neuron has alternative domain names, the server
+only returns posts and replies of the domain name used in its address.
 
 ## Development
 

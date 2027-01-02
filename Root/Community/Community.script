@@ -1,4 +1,4 @@
-/* Functions shared by the pages, the services and the MCP server of the Community. Pages load them using the Script header, the others
+﻿/* Functions shared by the pages, the services and the MCP server of the Community. Pages load them using the Script header, the others
    by calling eval(LoadFile(...)). In this way, every request has its own functions. Do not place the functions in Global: Requests would
    then evaluate the same script at the same time, which older versions of the gateway do not support. */
 
@@ -410,6 +410,179 @@ CommunityUpdatePost(QuickLoginUser,Post,Title,Text,Tags,ByAgent):=
 
 	if OldTitle!=Title then
 		PushEvent("/Community/Post/"+Post.Link,"TitleUpdated",Title);
+
+	Html
+);
+
+/* Notifies the operators of the Neuron, and the event log, that an agent has added or updated a reply. Call it as soon as the reply has
+   been stored, before anything else that can fail, so that no change passes unnoticed. */
+
+CommunityNotifyReply(Action,Reply,Post):=
+(
+	GW:=Waher.IoTGateway.Gateway;
+	FullLink:=GW.GetUrl("/Community/Reply/"+Reply.ObjectId);
+	GW.SendNotification("Community reply "+Action+" by an agent: ["+MarkdownEncode(Post.Title)+"]("+FullLink+")");
+	LogNotice("Community reply "+Action+" by an agent.\r\n\r\n"+Reply.Markdown,
+	{
+		"Object":Post.Link,
+		"Actor":Reply.BareJid,
+		"UserName":Reply.UserName,
+		"AvatarUrl":Reply.AvatarUrl,
+		"Title":Post.Title,
+		"URL":FullLink,
+		"ByAgent":true
+	})
+);
+
+/* Returns the IDs of the replies above a reply: first the reply it answers (ParentId), then the one that reply answers, and so on. Replies
+   that answer a post have no ParentId. */
+
+CommunityParentChain(ParentId):=
+(
+	Chain:=[];
+
+	while !empty(ParentId) do
+	(
+		Parent:=select top 1 * from Community_Replies where ObjectId=ParentId;
+		if exists(Parent) then
+		(
+			Chain:=join(Chain,Parent.ObjectId);
+			ParentId:=Parent.Reply
+		)
+		else
+			ParentId:=null
+	);
+
+	Chain
+);
+
+/* Sends an event about a reply to the pages that can show it, if they are open: the ones showing its post, and the pages of the replies with
+   the given IDs. */
+
+CommunityPushReplyEvent(Type,Event,Post,ReplyIds):=
+(
+	PushEvent("/Community/Index.md",Type,Event);
+	PushEvent("/Community/Author/"+Post.UserId,Type,Event);
+	PushEvent("/Community/Post/"+Post.Link,Type,Event);
+
+	foreach Tag in Post.Tags do
+		PushEvent("/Community/Tag/"+Tag,Type,Event);
+
+	foreach Id in ReplyIds do
+		PushEvent("/Community/Reply/"+Id,Type,Event)
+);
+
+/* Creates a reply to a post, and shows it on pages that are open. ParentReply is the reply that is answered, if it is not the post itself, and
+   otherwise null. It must be a reply to the same post. ByAgent tells if an agent creates the reply, for its owner. Returns the reply. The reply
+   has not been created, if an exception is thrown. The template showing the reply uses the variables QuickLoginUser, Reply and Request. */
+
+CommunityCreateReply(QuickLoginUser,Post,ParentReply,Text,ByAgent):=
+(
+	BareJid:=CommunityGetAuthor(QuickLoginUser);
+	Text:=CommunityPrepareText(Text,50000);
+	ParentId:=exists(ParentReply) ? Str(ParentReply.ObjectId) : "";
+
+	TP:=NowUtc;
+	Reply:=insert into Community_Replies object
+	{
+		Created:TP,
+		Updated:TP,
+		Host:Post.Host,
+		Link:Post.Link,
+		Reply:ParentId,
+		BareJid:BareJid,
+		UserId:Base64UrlEncode(Sha3_256(Utf8Encode(BareJid))),
+		UserName:QuickLoginUser.UserName,
+		AvatarUrl:QuickLoginUser.AvatarUrl,
+		Markdown:Text,
+		ByAgent:ByAgent,
+		NrUp:0,
+		NrDown:0,
+		Up:{},
+		Down:{}
+	};
+
+	/* The reply exists from now on. If something else fails, the author must not be asked to create it again. */
+
+	try
+	(
+		if ByAgent then
+			CommunityNotifyReply("added",Reply,Post);
+
+		IncCounter("Community.Posts.Replies."+Post.Link);
+
+		ParentChain:=CommunityParentChain(ParentId);
+		foreach Id in ParentChain do
+			IncCounter("Community.Reply.Replies."+Id);
+
+		ReplyFileName:=null;
+		if Waher.IoTGateway.Gateway.HttpServer.TryGetFileName("/Community/ReplyInline.md",ReplyFileName) then
+		(
+			Event:=
+			{
+				"ParentId":(empty(ParentId) ? Post.ObjectId : ParentId),
+				"ObjectId":Reply.ObjectId,
+				"PostId":Post.ObjectId,
+				"ParentChain":ParentChain,
+				"Html":CommunityDocument(ReplyFileName).GenerateHTML()
+			};
+
+			CommunityPushReplyEvent("ReplyCreated",Event,Post,ParentChain)
+		)
+	)
+	catch
+		LogCritical("Community reply added, but it is not shown everywhere: "+Exception.Message,
+		{
+			"Object":Post.Link,
+			"Actor":BareJid
+		});
+
+	Reply
+);
+
+/* Updates a reply to a post, and shows the changes on pages that are open. Nobody but the author of a reply can update it. An agent (ByAgent)
+   can only update replies it has created itself, and not the ones its owner has written on the site. Returns the HTML of the reply. */
+
+CommunityUpdateReply(QuickLoginUser,Reply,Post,Text,ByAgent):=
+(
+	BareJid:=CommunityGetAuthor(QuickLoginUser);
+	if Reply.BareJid!=BareJid then Forbidden("You can only update your own replies.");
+	if ByAgent and !(Reply.ByAgent ?? false) then Forbidden("Agents can only update replies they have created themselves.");
+
+	Text:=CommunityPrepareText(Text,50000);
+
+	/* Only these properties are changed, so that votes received in the meantime are not lost. */
+
+	TP:=NowUtc;
+	PObjectId:=Reply.ObjectId;
+	update Community_Replies
+	set
+		Updated=TP,
+		UserName=QuickLoginUser.UserName,
+		AvatarUrl=QuickLoginUser.AvatarUrl,
+		Markdown=Text
+	where
+		ObjectId=PObjectId;
+
+	Reply.Updated:=TP;
+	Reply.UserName:=QuickLoginUser.UserName;
+	Reply.AvatarUrl:=QuickLoginUser.AvatarUrl;
+	Reply.Markdown:=Text;
+
+	if ByAgent then
+		CommunityNotifyReply("updated",Reply,Post);
+
+	Html:=CommunityHtml(Text);
+
+	Event:=
+	{
+		ObjectId:PObjectId,
+		Updated:TP.ToLocalTime().ToString(),
+		Html:Html
+	};
+
+	PushEvent("/Community/Reply/"+PObjectId,"ReplyUpdated",Event);
+	CommunityPushReplyEvent("ReplyUpdated",Event,Post,CommunityParentChain(Reply.Reply));
 
 	Html
 );
